@@ -396,20 +396,6 @@ export default function ProjectDetailPage() {
                       </div>
                     </div>
                   </div>
-                  {(img.title || img.description) && (
-                    <div className="p-4 sm:p-5 border-t border-gray-800/50">
-                      {img.title && (
-                        <h3 className="text-white font-bold mb-1 text-sm sm:text-base">
-                          {img.title}
-                        </h3>
-                      )}
-                      {img.description && (
-                        <p className="text-xs sm:text-sm text-gray-400 line-clamp-2 leading-relaxed">
-                          {img.description}
-                        </p>
-                      )}
-                    </div>
-                  )}
                 </div>
               ))}
             </div>
