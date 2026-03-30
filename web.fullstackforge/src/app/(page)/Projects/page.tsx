@@ -367,11 +367,6 @@ export default function ProjectsPage() {
                                 </div>
                               </div>
                             )}
-
-                          {/* View Button */}
-                          <button className="w-full mt-auto px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-all group-hover:shadow-lg group-hover:shadow-red-600/20 active:scale-95">
-                            Посмотреть проект
-                          </button>
                         </div>
                       </div>
                     </Link>
