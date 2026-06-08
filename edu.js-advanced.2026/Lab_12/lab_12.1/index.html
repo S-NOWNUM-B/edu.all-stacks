@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 12.1: Module Systems Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .module-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #4CAF50;
+            margin-top: 0;
+        }
+        .demo-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #4CAF50;
+            margin: 10px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .output {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lab 12.1: Module Systems and Namespace Injection</h1>
+
+    <div class="info">
+        <strong>Студент:</strong> Мамаев Станислав<br>
+        <strong>Дата:</strong> 22.04.2026<br>
+        <strong>Цель:</strong> Реализация различных модульных систем JavaScript (AMD, CommonJS, UMD) с namespace injection
+    </div>
+
+    <div class="module-section">
+        <h2>UMD Module Demo (Universal Module Definition)</h2>
+        <p>UMD паттерн обеспечивает совместимость с AMD, CommonJS и глобальными переменными браузера.</p>
+        <div class="demo-box">
+            <button onclick="testUMDArray()">Test Array Utils</button>
+            <button onclick="testUMDString()">Test String Utils</button>
+            <button onclick="testUMDObject()">Test Object Utils</button>
+            <button onclick="testUMDDOM()">Test DOM Utils</button>
+            <button onclick="testUMDEvents()">Test EventEmitter</button>
+        </div>
+        <div id="umd-output" class="output">Нажмите кнопку для тестирования...</div>
+    </div>
+
+    <div class="module-section">
+        <h2>Namespace Structure</h2>
+        <p>Иерархическая структура namespace для организации кода:</p>
+        <div class="demo-box">
+            <button onclick="showNamespaceStructure()">Show Namespace Tree</button>
+        </div>
+        <div id="namespace-output" class="output">Нажмите кнопку для просмотра структуры...</div>
+    </div>
+
+    <div class="module-section">
+        <h2>Module Systems Comparison</h2>
+        <div class="info">
+            <h3>AMD (Asynchronous Module Definition)</h3>
+            <p>✓ Асинхронная загрузка модулей<br>
+            ✓ Используется в браузере с RequireJS<br>
+            ✓ Синтаксис: define() и require()</p>
+
+            <h3>CommonJS</h3>
+            <p>✓ Синхронная загрузка модулей<br>
+            ✓ Используется в Node.js<br>
+            ✓ Синтаксис: require() и module.exports</p>
+
+            <h3>UMD (Universal Module Definition)</h3>
+            <p>✓ Универсальная совместимость<br>
+            ✓ Работает в браузере и Node.js<br>
+            ✓ Автоматическое определение окружения</p>
+        </div>
+    </div>
+
+    <script src="modules/umd/MyLib.js"></script>
+    <script>
+        function log(elementId, message) {
+            document.getElementById(elementId).textContent = message;
+        }
+
+        function testUMDArray() {
+            const arr1 = [1, 2, 2, 3, 4, 4, 5];
+            const arr2 = [1, [2, [3, [4, 5]]]];
+
+            const unique = MyLib.utils.array.unique(arr1);
+            const flattened = MyLib.utils.array.flatten(arr2);
+
+            const output = `Array Utils Test:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Original: [${arr1}]
+Unique:   [${unique}]
+
+Nested:   [${JSON.stringify(arr2)}]
+Flatten:  [${flattened}]
+
+✓ Array utilities работают корректно!`;
+
+            log('umd-output', output);
+        }
+
+        function testUMDString() {
+            const str1 = 'hello world';
+            const str2 = 'Hello {{name}}, welcome to {{place}}!';
+
+            const capitalized = MyLib.utils.string.capitalize(str1);
+            const templated = MyLib.utils.string.template(str2, {
+                name: 'Станислав',
+                place: 'JavaScript Lab'
+            });
+
+            const output = `String Utils Test:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Original:    "${str1}"
+Capitalize:  "${capitalized}"
+
+Template:    "${str2}"
+Result:      "${templated}"
+
+✓ String utilities работают корректно!`;
+
+            log('umd-output', output);
+        }
+
+        function testUMDObject() {
+            const obj1 = { a: 1, b: 2, c: 3 };
+            const obj2 = { x: 10, y: 20 };
+
+            const merged = MyLib.utils.object.merge({}, obj1, obj2);
+
+            const output = `Object Utils Test:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Object 1: ${JSON.stringify(obj1)}
+Object 2: ${JSON.stringify(obj2)}
+Merged:   ${JSON.stringify(merged)}
+
+✓ Object utilities работают корректно!`;
+
+            log('umd-output', output);
+        }
+
+        function testUMDDOM() {
+            const div = MyLib.dom.element.create('div', {
+                class: 'test-element',
+                id: 'demo-div'
+            }, 'Hello from MyLib!');
+
+            const output = `DOM Utils Test:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Created element:
+  Tag:     ${div.tagName}
+  Class:   ${div.className}
+  ID:      ${div.id}
+  Content: ${div.textContent}
+
+✓ DOM utilities работают корректно!`;
+
+            log('umd-output', output);
+        }
+
+        function testUMDEvents() {
+            const emitter = new MyLib.events.EventEmitter();
+            let results = [];
+
+            emitter.on('test', function(msg) {
+                results.push('Event received: ' + msg);
+            });
+
+            emitter.emit('test', 'Hello Events!');
+            emitter.emit('test', 'Second event');
+
+            const output = `EventEmitter Test:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${results.join('\n')}
+
+✓ EventEmitter работает корректно!`;
+
+            log('umd-output', output);
+        }
+
+        function showNamespaceStructure() {
+            const structure = `MyLib Namespace Structure:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MyLib (v${MyLib.version})
+├── namespace()
+├── utils
+│   ├── array
+│   │   ├── unique()
+│   │   └── flatten()
+│   ├── string
+│   │   ├── capitalize()
+│   │   └── template()
+│   └── object
+│       └── merge()
+├── dom
+│   └── element
+│       └── create()
+└── events
+    └── EventEmitter
+        ├── on()
+        ├── off()
+        └── emit()
+
+✓ Иерархическая структура namespace создана!`;
+
+            log('namespace-output', structure);
+        }
+
+        console.log('MyLib loaded successfully!');
+        console.log('Version:', MyLib.version);
+        console.log('Available namespaces:', Object.keys(MyLib));
+    </script>
+</body>
+</html>

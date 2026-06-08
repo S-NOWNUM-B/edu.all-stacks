@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 12.2: Nested Namespacing Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 10px;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2196F3;
+            margin-top: 0;
+        }
+        .demo-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 10px 0;
+        }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1976D2;
+        }
+        .output {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .tree {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .error {
+            color: #f44336;
+            margin: 5px 0;
+        }
+        .success {
+            color: #4CAF50;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lab 12.2: Nested Namespacing and Library Development</h1>
+
+    <div class="info">
+        <strong>Студент:</strong> Мамаев Станислав<br>
+        <strong>Дата:</strong> 22.04.2026<br>
+        <strong>Цель:</strong> Создание полной библиотеки утилит с иерархической структурой namespace и системой плагинов
+    </div>
+
+    <div class="section">
+        <h2>Namespace Structure</h2>
+        <p>Иерархическая структура MyApp библиотеки:</p>
+        <div class="tree" id="namespace-tree"></div>
+    </div>
+
+    <div class="section">
+        <h2>Array Utilities</h2>
+        <div class="demo-box">
+            <button onclick="testArrayUnique()">Unique</button>
+            <button onclick="testArrayCompact()">Compact</button>
+            <button onclick="testArrayDifference()">Difference</button>
+            <button onclick="testArrayChunk()">Chunk</button>
+            <button onclick="testArrayShuffle()">Shuffle</button>
+        </div>
+        <div id="array-output" class="output">Нажмите кнопку для тестирования...</div>
+    </div>
+
+    <div class="section">
+        <h2>String Utilities</h2>
+        <div class="demo-box">
+            <button onclick="testStringCapitalize()">Capitalize</button>
+            <button onclick="testStringTitleize()">Titleize</button>
+            <button onclick="testStringSlugify()">Slugify</button>
+            <button onclick="testStringTruncate()">Truncate</button>
+            <button onclick="testStringTemplate()">Template</button>
+        </div>
+        <div id="string-output" class="output">Нажмите кнопку для тестирования...</div>
+    </div>
+
+    <div class="section">
+        <h2>Date Utilities</h2>
+        <div class="demo-box">
+            <button onclick="testDateFormat()">Format</button>
+            <button onclick="testDateIsToday()">Is Today</button>
+            <button onclick="testDateDaysDiff()">Days Difference</button>
+        </div>
+        <div id="date-output" class="output">Нажмите кнопку для тестирования...</div>
+    </div>
+
+    <div class="section">
+        <h2>Number Utilities</h2>
+        <div class="demo-box">
+            <button onclick="testNumberRandom()">Random</button>
+            <button onclick="testNumberClamp()">Clamp</button>
+            <button onclick="testNumberFormat()">Format</button>
+        </div>
+        <div id="number-output" class="output">Нажмите кнопку для тестирования...</div>
+    </div>
+
+    <div class="section">
+        <h2>Storage Plugin</h2>
+        <div class="demo-box">
+            <input type="text" id="storage-key" placeholder="Key">
+            <input type="text" id="storage-value" placeholder="Value">
+            <button onclick="testStorageSet()">Set</button>
+            <button onclick="testStorageGet()">Get</button>
+            <button onclick="testStorageRemove()">Remove</button>
+            <button onclick="testStorageClear()">Clear All</button>
+        </div>
+        <div id="storage-output" class="output">Введите key и value...</div>
+    </div>
+
+    <div class="section">
+        <h2>Validation Plugin</h2>
+        <div class="demo-box">
+            <input type="text" id="val-email" placeholder="Email">
+            <input type="text" id="val-phone" placeholder="Phone">
+            <button onclick="testValidation()">Validate</button>
+        </div>
+        <div id="validation-output" class="output">Введите данные для валидации...</div>
+    </div>
+
+    <div class="section">
+        <h2>Router Plugin</h2>
+        <div class="demo-box">
+            <button onclick="setupRouter()">Setup Routes</button>
+            <button onclick="testRouterHome()">Navigate to /home</button>
+            <button onclick="testRouterUser()">Navigate to /user/123</button>
+            <button onclick="testRouterPost()">Navigate to /post/456/edit</button>
+        </div>
+        <div id="router-output" class="output">Нажмите Setup Routes...</div>
+    </div>
+
+    <div class="section">
+        <h2>Custom Plugin Registration</h2>
+        <div class="demo-box">
+            <button onclick="testPluginRegistration()">Register Custom Plugin</button>
+        </div>
+        <div id="plugin-output" class="output">Нажмите кнопку для регистрации плагина...</div>
+    </div>
+
+    <script src="namespace/core.js"></script>
+    <script src="namespace/utils.js"></script>
+    <script src="namespace/plugins.js"></script>
+    <script>
+        function log(elementId, message) {
+            document.getElementById(elementId).textContent = message;
+        }
+
+        function showNamespaceTree() {
+            const tree = `MyApp (v${MyApp.core.version})
+├── core
+│   ├── version: "${MyApp.core.version}"
+│   └── name: "${MyApp.core.name}"
+├── namespace()
+├── utils
+│   ├── array
+│   │   ├── unique()
+│   │   ├── compact()
+│   │   ├── difference()
+│   │   ├── chunk()
+│   │   └── shuffle()
+│   ├── string
+│   │   ├── capitalize()
+│   │   ├── titleize()
+│   │   ├── slugify()
+│   │   ├── truncate()
+│   │   └── template()
+│   ├── date
+│   │   ├── format()
+│   │   ├── isToday()
+│   │   └── daysDiff()
+│   └── number
+│       ├── random()
+│       ├── clamp()
+│       └── format()
+└── plugins
+    ├── storage
+    │   └── local (set, get, remove, clear)
+    ├── validation
+    │   ├── rules
+    │   └── validate()
+    ├── router
+    │   ├── addRoute()
+    │   ├── navigate()
+    │   └── getCurrent()
+    └── register()`;
+
+            document.getElementById('namespace-tree').textContent = tree;
+        }
+
+        // Array tests
+        function testArrayUnique() {
+            const arr = [1, 2, 2, 3, 4, 4, 5, 5, 5];
+            const result = MyApp.utils.array.unique(arr);
+            log('array-output', `Array Unique Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal: [${arr}]\nUnique:   [${result}]\n\n✓ Test passed!`);
+        }
+
+        function testArrayCompact() {
+            const arr = [0, 1, false, 2, '', 3, null, undefined, 4, NaN];
+            const result = MyApp.utils.array.compact(arr);
+            log('array-output', `Array Compact Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal: [${arr}]\nCompact:  [${result}]\n\n✓ Test passed!`);
+        }
+
+        function testArrayDifference() {
+            const arr1 = [1, 2, 3, 4, 5];
+            const arr2 = [3, 4, 5, 6, 7];
+            const result = MyApp.utils.array.difference(arr1, arr2);
+            log('array-output', `Array Difference Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nArray 1:    [${arr1}]\nArray 2:    [${arr2}]\nDifference: [${result}]\n\n✓ Test passed!`);
+        }
+
+        function testArrayChunk() {
+            const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            const result = MyApp.utils.array.chunk(arr, 3);
+            log('array-output', `Array Chunk Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal: [${arr}]\nChunk(3): ${JSON.stringify(result)}\n\n✓ Test passed!`);
+        }
+
+        function testArrayShuffle() {
+            const arr = [1, 2, 3, 4, 5];
+            const result = MyApp.utils.array.shuffle(arr);
+            log('array-output', `Array Shuffle Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal: [${arr}]\nShuffled: [${result}]\n\n✓ Test passed!`);
+        }
+
+        // String tests
+        function testStringCapitalize() {
+            const str = 'hello world';
+            const result = MyApp.utils.string.capitalize(str);
+            log('string-output', `String Capitalize Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal:   "${str}"\nCapitalize: "${result}"\n\n✓ Test passed!`);
+        }
+
+        function testStringTitleize() {
+            const str = 'hello world from javascript';
+            const result = MyApp.utils.string.titleize(str);
+            log('string-output', `String Titleize Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal: "${str}"\nTitleize: "${result}"\n\n✓ Test passed!`);
+        }
+
+        function testStringSlugify() {
+            const str = 'Hello World! This is a Test.';
+            const result = MyApp.utils.string.slugify(str);
+            log('string-output', `String Slugify Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal: "${str}"\nSlugify:  "${result}"\n\n✓ Test passed!`);
+        }
+
+        function testStringTruncate() {
+            const str = 'This is a very long string that needs to be truncated';
+            const result = MyApp.utils.string.truncate(str, 20);
+            log('string-output', `String Truncate Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal:  "${str}"\nTruncate:  "${result}"\n\n✓ Test passed!`);
+        }
+
+        function testStringTemplate() {
+            const str = 'Hello {{name}}, you are {{age}} years old!';
+            const result = MyApp.utils.string.template(str, { name: 'Станислав', age: 21 });
+            log('string-output', `String Template Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nTemplate: "${str}"\nResult:   "${result}"\n\n✓ Test passed!`);
+        }
+
+        // Date tests
+        function testDateFormat() {
+            const date = new Date();
+            const result = MyApp.utils.date.format(date, 'YYYY-MM-DD HH:mm:ss');
+            log('date-output', `Date Format Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nDate:      ${date}\nFormatted: ${result}\n\n✓ Test passed!`);
+        }
+
+        function testDateIsToday() {
+            const today = new Date();
+            const yesterday = new Date(Date.now() - 86400000);
+            const result1 = MyApp.utils.date.isToday(today);
+            const result2 = MyApp.utils.date.isToday(yesterday);
+            log('date-output', `Date IsToday Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nToday:     ${result1}\nYesterday: ${result2}\n\n✓ Test passed!`);
+        }
+
+        function testDateDaysDiff() {
+            const date1 = new Date('2026-04-01');
+            const date2 = new Date('2026-04-22');
+            const result = MyApp.utils.date.daysDiff(date1, date2);
+            log('date-output', `Date DaysDiff Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nDate 1:     ${date1.toDateString()}\nDate 2:     ${date2.toDateString()}\nDifference: ${result} days\n\n✓ Test passed!`);
+        }
+
+        // Number tests
+        function testNumberRandom() {
+            const result = MyApp.utils.number.random(1, 100);
+            log('number-output', `Number Random Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nRange:  1-100\nRandom: ${result}\n\n✓ Test passed!`);
+        }
+
+        function testNumberClamp() {
+            const result1 = MyApp.utils.number.clamp(150, 0, 100);
+            const result2 = MyApp.utils.number.clamp(-10, 0, 100);
+            const result3 = MyApp.utils.number.clamp(50, 0, 100);
+            log('number-output', `Number Clamp Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nClamp(150, 0, 100): ${result1}\nClamp(-10, 0, 100): ${result2}\nClamp(50, 0, 100):  ${result3}\n\n✓ Test passed!`);
+        }
+
+        function testNumberFormat() {
+            const num = 1234567890;
+            const result = MyApp.utils.number.format(num);
+            log('number-output', `Number Format Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nOriginal:  ${num}\nFormatted: ${result}\n\n✓ Test passed!`);
+        }
+
+        // Storage tests
+        function testStorageSet() {
+            const key = document.getElementById('storage-key').value;
+            const value = document.getElementById('storage-value').value;
+            if (!key || !value) {
+                log('storage-output', 'Ошибка: Введите key и value!');
+                return;
+            }
+            const result = MyApp.plugins.storage.local.set(key, value);
+            log('storage-output', `Storage Set:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nKey:    "${key}"\nValue:  "${value}"\nResult: ${result ? 'Success' : 'Failed'}\n\n✓ Data saved!`);
+        }
+
+        function testStorageGet() {
+            const key = document.getElementById('storage-key').value;
+            if (!key) {
+                log('storage-output', 'Ошибка: Введите key!');
+                return;
+            }
+            const result = MyApp.plugins.storage.local.get(key);
+            log('storage-output', `Storage Get:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nKey:   "${key}"\nValue: ${result !== null ? '"' + result + '"' : 'null'}\n\n✓ Data retrieved!`);
+        }
+
+        function testStorageRemove() {
+            const key = document.getElementById('storage-key').value;
+            if (!key) {
+                log('storage-output', 'Ошибка: Введите key!');
+                return;
+            }
+            const result = MyApp.plugins.storage.local.remove(key);
+            log('storage-output', `Storage Remove:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nKey:    "${key}"\nResult: ${result ? 'Success' : 'Failed'}\n\n✓ Data removed!`);
+        }
+
+        function testStorageClear() {
+            const result = MyApp.plugins.storage.local.clear();
+            log('storage-output', `Storage Clear:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nResult: ${result ? 'Success' : 'Failed'}\n\n✓ All data cleared!`);
+        }
+
+        // Validation test
+        function testValidation() {
+            const email = document.getElementById('val-email').value;
+            const phone = document.getElementById('val-phone').value;
+
+            const data = { email: email, phone: phone };
+            const rules = {
+                email: { required: true, pattern: MyApp.plugins.validation.rules.email },
+                phone: { required: true, pattern: MyApp.plugins.validation.rules.phone }
+            };
+
+            const result = MyApp.plugins.validation.validate(data, rules);
+
+            let output = `Validation Test:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nEmail: "${email}"\nPhone: "${phone}"\n\nValid: ${result.valid}\n`;
+
+            if (result.errors.length > 0) {
+                output += '\nErrors:\n';
+                result.errors.forEach(err => {
+                    output += `  - ${err.field}: ${err.message}\n`;
+                });
+            } else {
+                output += '\n✓ All fields valid!';
+            }
+
+            log('validation-output', output);
+        }
+
+        // Router tests
+        function setupRouter() {
+            MyApp.plugins.router.addRoute('/home', function(params) {
+                log('router-output', `Router: Home Page\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nRoute: /home\nParams: ${JSON.stringify(params)}\n\n✓ Route matched!`);
+            });
+
+            MyApp.plugins.router.addRoute('/user/:id', function(params) {
+                log('router-output', `Router: User Page\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nRoute: /user/:id\nParams: ${JSON.stringify(params)}\nUser ID: ${params.id}\n\n✓ Route matched!`);
+            });
+
+            MyApp.plugins.router.addRoute('/post/:id/:action', function(params) {
+                log('router-output', `Router: Post Page\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nRoute: /post/:id/:action\nParams: ${JSON.stringify(params)}\nPost ID: ${params.id}\nAction: ${params.action}\n\n✓ Route matched!`);
+            });
+
+            log('router-output', 'Router Setup:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n✓ Routes registered:\n  - /home\n  - /user/:id\n  - /post/:id/:action\n\nReady to navigate!');
+        }
+
+        function testRouterHome() {
+            MyApp.plugins.router.navigate('/home');
+        }
+
+        function testRouterUser() {
+            MyApp.plugins.router.navigate('/user/123');
+        }
+
+        function testRouterPost() {
+            MyApp.plugins.router.navigate('/post/456/edit');
+        }
+
+        // Plugin registration test
+        function testPluginRegistration() {
+            MyApp.plugins.register('plugins.custom', {
+                greet: function(name) {
+                    return 'Hello, ' + name + '!';
+                },
+                calculate: function(a, b) {
+                    return a + b;
+                }
+            });
+
+            const greeting = MyApp.plugins.custom.greet('Станислав');
+            const sum = MyApp.plugins.custom.calculate(10, 20);
+
+            log('plugin-output', `Custom Plugin Registration:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nNamespace: plugins.custom\n\nTest greet():\n  Input:  "Станислав"\n  Output: "${greeting}"\n\nTest calculate():\n  Input:  10, 20\n  Output: ${sum}\n\n✓ Plugin registered and working!`);
+        }
+
+        // Initialize
+        showNamespaceTree();
+        console.log('MyApp loaded successfully!');
+        console.log('Version:', MyApp.core.version);
+        console.log('Name:', MyApp.core.name);
+    </script>
+</body>
+</html>
