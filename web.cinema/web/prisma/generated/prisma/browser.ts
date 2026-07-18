@@ -24,3 +24,9 @@ export * from './enums';
 export type Episode = Prisma.EpisodeModel
 /**
  * Model Genre
+ * 
+ */
+export type Genre = Prisma.GenreModel
+/**
+ * Model Season
+ * 
