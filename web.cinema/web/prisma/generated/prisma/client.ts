@@ -54,3 +54,10 @@ export type Genre = Prisma.GenreModel
 /**
  * Model Season
  * 
+ */
+export type Season = Prisma.SeasonModel
+/**
+ * Model Series
+ * 
+ */
+export type Series = Prisma.SeriesModel
