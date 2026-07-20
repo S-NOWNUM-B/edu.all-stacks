@@ -31,3 +31,10 @@ export class AdminAuthService {
 
   /**
    * Проверяет пароль
+   */
+  static async verifyPassword(password: string): Promise<boolean> {
+    const settings = await this.getSettings();
+    if (!settings) {
+      // Если настроек в БД нет, пробуем сравнить с ENV (для обратной совместимости)
+      const envHash = process.env.ADMIN_PASSWORD_HASH;
+      if (envHash) {
