@@ -18,3 +18,9 @@ export class AdminAuthService {
     try {
       if (!db) return null;
       const doc = await db
+        .collection(COLLECTIONS.ADMIN_SETTINGS)
+        .doc(this.DOC_ID)
+        .get();
+      if (!doc.exists) return null;
+      return doc.data() as AdminSettings;
+    } catch (error) {
