@@ -24,3 +24,10 @@ export class AdminAuthService {
       if (!doc.exists) return null;
       return doc.data() as AdminSettings;
     } catch (error) {
+      console.error("[AdminAuthService] Ошибка при получении настроек:", error);
+      return null;
+    }
+  }
+
+  /**
+   * Проверяет пароль
