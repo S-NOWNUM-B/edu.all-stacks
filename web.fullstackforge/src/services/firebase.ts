@@ -4,3 +4,10 @@ import { getFirestore, Firestore } from "firebase-admin/firestore";
 // Проверка наличия валидных credentials
 const hasValidCredentials = () => {
   const projectId = process.env.FIREBASE_PROJECT_ID;
+  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY;
+
+  if (!projectId || projectId === "your-project-id") return false;
+  if (!clientEmail || clientEmail.includes("your-project-id")) return false;
+  if (!privateKey || privateKey.includes("Your-Private-Key-Here")) return false;
+
