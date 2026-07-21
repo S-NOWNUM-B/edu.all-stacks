@@ -38,3 +38,9 @@ export class AdminAuthService {
       // Если настроек в БД нет, пробуем сравнить с ENV (для обратной совместимости)
       const envHash = process.env.ADMIN_PASSWORD_HASH;
       if (envHash) {
+        return bcryptjs.compare(
+          password,
+          envHash.trim().replace(/^["']|["']$/g, ""),
+        );
+      }
+      return false;
