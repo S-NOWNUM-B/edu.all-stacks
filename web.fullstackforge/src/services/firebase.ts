@@ -18,3 +18,10 @@ let firestoreInstance: Firestore | null = null;
 
 // Инициализация Firebase Admin SDK только если есть валидные credentials
 if (!getApps().length && hasValidCredentials()) {
+  try {
+    const projectId = process.env.FIREBASE_PROJECT_ID;
+    const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+    let privateKey = process.env.FIREBASE_PRIVATE_KEY || "";
+
+    // Очистка приватного ключа от лишних кавычек и обработка переносов строк
+    // Это критически важно для корректной работы на Vercel
