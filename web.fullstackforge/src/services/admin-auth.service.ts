@@ -91,3 +91,10 @@ export class AdminAuthService {
       return true;
     } catch (error) {
       console.error(
+        "[AdminAuthService] Ошибка при обновлении настроек:",
+        error,
+      );
+      return false;
+    }
+  }
+}
