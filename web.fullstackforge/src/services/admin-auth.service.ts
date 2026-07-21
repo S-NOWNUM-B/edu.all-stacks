@@ -78,3 +78,9 @@ export class AdminAuthService {
         data.securityAnswerHash &&
         !data.securityAnswerHash.startsWith("$2")
       ) {
+        updateData.securityAnswerHash = await bcryptjs.hash(
+          data.securityAnswerHash.toLowerCase().trim(),
+          10,
+        );
+      }
+
