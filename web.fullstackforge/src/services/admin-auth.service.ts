@@ -44,3 +44,10 @@ export class AdminAuthService {
         );
       }
       return false;
+    }
+    return bcryptjs.compare(password, settings.passwordHash);
+  }
+
+  /**
+   * Проверяет секретный ответ
+   */
