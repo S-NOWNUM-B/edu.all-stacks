@@ -64,3 +64,10 @@ export class AdminAuthService {
    * Сохраняет новые настройки (первичная настройка или сброс)
    */
   static async updateSettings(data: Partial<AdminSettings>): Promise<boolean> {
+    try {
+      if (!db) return false;
+
+      const updateData: Record<string, unknown> = { ...data };
+
+      // Если переданы открытые данные, хешируем их
+      if (data.passwordHash && !data.passwordHash.startsWith("$2")) {
