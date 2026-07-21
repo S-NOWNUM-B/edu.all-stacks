@@ -71,3 +71,10 @@ export class AdminAuthService {
 
       // Если переданы открытые данные, хешируем их
       if (data.passwordHash && !data.passwordHash.startsWith("$2")) {
+        updateData.passwordHash = await bcryptjs.hash(data.passwordHash, 10);
+      }
+
+      if (
+        data.securityAnswerHash &&
+        !data.securityAnswerHash.startsWith("$2")
+      ) {
