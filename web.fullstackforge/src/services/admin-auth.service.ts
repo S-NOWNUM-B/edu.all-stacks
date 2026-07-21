@@ -51,3 +51,10 @@ export class AdminAuthService {
   /**
    * Проверяет секретный ответ
    */
+  static async verifySecurityAnswer(answer: string): Promise<boolean> {
+    const settings = await this.getSettings();
+    if (!settings) return false;
+    return bcryptjs.compare(
+      answer.toLowerCase().trim(),
+      settings.securityAnswerHash,
+    );
