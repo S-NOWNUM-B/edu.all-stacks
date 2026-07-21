@@ -11,3 +11,10 @@ const hasValidCredentials = () => {
   if (!clientEmail || clientEmail.includes("your-project-id")) return false;
   if (!privateKey || privateKey.includes("Your-Private-Key-Here")) return false;
 
+  return true;
+};
+
+let firestoreInstance: Firestore | null = null;
+
+// Инициализация Firebase Admin SDK только если есть валидные credentials
+if (!getApps().length && hasValidCredentials()) {
