@@ -84,3 +84,10 @@ export class AdminAuthService {
         );
       }
 
+      await db
+        .collection(COLLECTIONS.ADMIN_SETTINGS)
+        .doc(this.DOC_ID)
+        .set({ ...updateData, isSetup: true }, { merge: true });
+      return true;
+    } catch (error) {
+      console.error(
