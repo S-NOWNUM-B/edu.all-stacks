@@ -58,3 +58,9 @@ export class AdminAuthService {
       answer.toLowerCase().trim(),
       settings.securityAnswerHash,
     );
+  }
+
+  /**
+   * Сохраняет новые настройки (первичная настройка или сброс)
+   */
+  static async updateSettings(data: Partial<AdminSettings>): Promise<boolean> {
