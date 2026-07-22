@@ -32,3 +32,10 @@ if (!getApps().length && hasValidCredentials()) {
 
     // Гарантируем, что заголовки на своих местах и нет лишних пробелов внутри
     if (!privateKey.includes("-----BEGIN PRIVATE KEY-----")) {
+      privateKey = `-----BEGIN PRIVATE KEY-----\n${privateKey}`;
+    }
+    if (!privateKey.includes("-----END PRIVATE KEY-----")) {
+      privateKey = `${privateKey}\n-----END PRIVATE KEY-----`;
+    }
+
+    console.log("[Firebase Admin] Инициализация для проекта:", projectId);
