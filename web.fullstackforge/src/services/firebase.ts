@@ -66,3 +66,10 @@ if (!getApps().length && hasValidCredentials()) {
 } else if (!hasValidCredentials()) {
   console.warn(
     "[Firebase Admin] Credentials не настроены или содержат placeholder-значения.",
+  );
+}
+
+export const db = firestoreInstance as Firestore;
+
+// Названия коллекций
+export const COLLECTIONS = {
