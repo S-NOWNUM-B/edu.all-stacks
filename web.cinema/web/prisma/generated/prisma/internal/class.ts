@@ -87,3 +87,14 @@ export interface PrismaClientConstructor {
 
 /**
  * ## Prisma Client
+ * 
+ * Type-safe database client for TypeScript
+ * @example
+ * ```
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
+ * // Fetch zero or more Episodes
+ * const episodes = await prisma.episode.findMany()
+ * ```
+ * 
