@@ -59,3 +59,10 @@ if (!getApps().length && hasValidCredentials()) {
   } catch (error) {
     console.error("[Firebase Admin] Критическая ошибка инициализации:", error);
     if (error instanceof Error) {
+      console.error("[Firebase Admin] Сообщение:", error.message);
+      console.error("[Firebase Admin] Stack:", error.stack);
+    }
+  }
+} else if (!hasValidCredentials()) {
+  console.warn(
+    "[Firebase Admin] Credentials не настроены или содержат placeholder-значения.",
