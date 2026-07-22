@@ -52,3 +52,10 @@ if (!getApps().length && hasValidCredentials()) {
         clientEmail,
         privateKey,
       }),
+    });
+
+    firestoreInstance = getFirestore();
+    console.log("[Firebase Admin] Успешно инициализировано");
+  } catch (error) {
+    console.error("[Firebase Admin] Критическая ошибка инициализации:", error);
+    if (error instanceof Error) {
