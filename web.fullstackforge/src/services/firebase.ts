@@ -73,3 +73,10 @@ export const db = firestoreInstance as Firestore;
 
 // Названия коллекций
 export const COLLECTIONS = {
+  PROJECTS: "projects",
+  CONFIG: "config",
+  WORK_INFO: "workInfo",
+  SOCIAL_LINKS: "socialLinks",
+  ADMIN_SETTINGS: "admin_settings",
+  TECHNOLOGIES: "technologies",
+} as const;
