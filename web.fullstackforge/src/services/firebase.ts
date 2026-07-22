@@ -39,3 +39,9 @@ if (!getApps().length && hasValidCredentials()) {
     }
 
     console.log("[Firebase Admin] Инициализация для проекта:", projectId);
+    console.log("[Firebase Admin] Длина ключа:", privateKey.length);
+    console.log(
+      "[Firebase Admin] Формат корректен (headers):",
+      privateKey.startsWith("-----BEGIN PRIVATE KEY-----") &&
+        privateKey.trim().endsWith("-----END PRIVATE KEY-----"),
+    );
