@@ -45,3 +45,10 @@ if (!getApps().length && hasValidCredentials()) {
       privateKey.startsWith("-----BEGIN PRIVATE KEY-----") &&
         privateKey.trim().endsWith("-----END PRIVATE KEY-----"),
     );
+
+    initializeApp({
+      credential: cert({
+        projectId,
+        clientEmail,
+        privateKey,
+      }),
