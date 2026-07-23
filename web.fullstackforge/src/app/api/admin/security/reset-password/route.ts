@@ -4,3 +4,10 @@ import { AdminAuthService } from "@/services/admin-auth.service";
 export async function POST(request: Request) {
   try {
     const { answer, newPassword } = await request.json();
+
+    if (!answer || !newPassword) {
+      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+    }
+
+    // Проверяем ответ на секретный вопрос
+    const isAnswerCorrect = await AdminAuthService.verifySecurityAnswer(answer);
