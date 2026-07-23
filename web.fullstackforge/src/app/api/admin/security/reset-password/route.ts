@@ -11,3 +11,10 @@ export async function POST(request: Request) {
 
     // Проверяем ответ на секретный вопрос
     const isAnswerCorrect = await AdminAuthService.verifySecurityAnswer(answer);
+
+    if (!isAnswerCorrect) {
+      return NextResponse.json(
+        { error: "Неверный ответ на секретный вопрос" },
+        { status: 403 },
+      );
+    }
