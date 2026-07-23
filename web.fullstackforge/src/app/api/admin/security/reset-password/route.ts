@@ -18,3 +18,10 @@ export async function POST(request: Request) {
         { status: 403 },
       );
     }
+
+    // Если ответ верный, обновляем пароль
+    const success = await AdminAuthService.updateSettings({
+      passwordHash: newPassword, // Сервис сам захеширует
+    });
+
+    if (success) {
