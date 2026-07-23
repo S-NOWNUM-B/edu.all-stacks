@@ -198,3 +198,14 @@ export interface PrismaClient<
     */
   get episode(): Prisma.EpisodeDelegate<ExtArgs, { omit: OmitOpts }>;
 
+  /**
+   * `prisma.genre`: Exposes CRUD operations for the **Genre** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Genres
+    * const genres = await prisma.genre.findMany()
+    * ```
+    */
+  get genre(): Prisma.GenreDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
