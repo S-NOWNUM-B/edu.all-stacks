@@ -209,3 +209,14 @@ export interface PrismaClient<
   get genre(): Prisma.GenreDelegate<ExtArgs, { omit: OmitOpts }>;
 
   /**
+   * `prisma.season`: Exposes CRUD operations for the **Season** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Seasons
+    * const seasons = await prisma.season.findMany()
+    * ```
+    */
+  get season(): Prisma.SeasonDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.series`: Exposes CRUD operations for the **Series** model.
