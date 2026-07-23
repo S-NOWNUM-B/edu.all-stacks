@@ -25,3 +25,10 @@ export async function POST(request: Request) {
     });
 
     if (success) {
+      return NextResponse.json({ success: true });
+    } else {
+      return NextResponse.json(
+        { error: "Ошибка при обновлении пароля" },
+        { status: 500 },
+      );
+    }
