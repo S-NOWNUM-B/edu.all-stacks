@@ -4,3 +4,10 @@ use anchor_spl::{
     token_2022::{self, spl_token_2022},
     token_interface::{Mint, TokenAccount, TokenInterface},
 };
+
+#[derive(Accounts)]
+pub struct InitializePool<'info> {
+    #[account(mut)]
+    pub user: Signer<'info>,
+    #[account(mint::token_program = token_program,
+        constraint = mint_a.key().to_bytes() < mint_b.key().to_bytes() @ AmmError::InvalidMintPair,
