@@ -52,3 +52,10 @@ pub struct Trade<'info> {
         token::mint = mint_a, token::authority = pool, token::token_program = token_program)]
     pub vault_a: Box<InterfaceAccount<'info, TokenAccount>>,
     #[account(mut, seeds = [b"vault_b", pool.key().as_ref()], bump,
+        token::mint = mint_b, token::authority = pool, token::token_program = token_program)]
+    pub vault_b: Box<InterfaceAccount<'info, TokenAccount>>,
+    #[account(mut, seeds = [b"lp_mint", pool.key().as_ref()], bump,
+        mint::authority = pool, mint::token_program = token_program)]
+    pub lp_mint: Box<InterfaceAccount<'info, Mint>>,
+    #[account(mut, token::mint = mint_a, token::authority = user, token::token_program = token_program)]
+    pub user_a: Box<InterfaceAccount<'info, TokenAccount>>,
