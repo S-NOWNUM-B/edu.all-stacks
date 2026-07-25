@@ -32,3 +32,9 @@ pub struct InitializePool<'info> {
     pub lp_mint: Box<InterfaceAccount<'info, Mint>>,
     #[account(address = token_2022::ID @ AmmError::InvalidTokenProgram)]
     pub token_program: Interface<'info, TokenInterface>,
+    pub system_program: Program<'info, System>,
+}
+
+// Общие ограничения всех финансовых операций. Box удерживает SBF-стек в пределах 4 KiB.
+#[derive(Accounts)]
+pub struct Trade<'info> {
