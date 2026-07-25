@@ -11,3 +11,10 @@ export async function POST(request: Request) {
     if (settings?.isSetup && !session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
+    const { password, question, answer } = await request.json();
+
+    if (!password || !question || !answer) {
+      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+    }
+
