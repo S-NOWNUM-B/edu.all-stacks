@@ -25,3 +25,10 @@ pub struct InitializePool<'info> {
         token::mint = mint_a, token::authority = pool, token::token_program = token_program)]
     pub vault_a: Box<InterfaceAccount<'info, TokenAccount>>,
     #[account(init, payer = user, seeds = [b"vault_b", pool.key().as_ref()], bump,
+        token::mint = mint_b, token::authority = pool, token::token_program = token_program)]
+    pub vault_b: Box<InterfaceAccount<'info, TokenAccount>>,
+    #[account(init, payer = user, seeds = [b"lp_mint", pool.key().as_ref()], bump,
+        mint::decimals = 6, mint::authority = pool, mint::token_program = token_program)]
+    pub lp_mint: Box<InterfaceAccount<'info, Mint>>,
+    #[account(address = token_2022::ID @ AmmError::InvalidTokenProgram)]
+    pub token_program: Interface<'info, TokenInterface>,
