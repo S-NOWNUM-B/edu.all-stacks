@@ -4,3 +4,10 @@ import { auth } from "@/config/auth";
 
 export async function POST(request: Request) {
   try {
+    const session = await auth();
+    const settings = await AdminAuthService.getSettings();
+
+    // Разрешаем установку, если она еще не была сделана, ИЛИ если пользователь уже авторизован
+    if (settings?.isSetup && !session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
