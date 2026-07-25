@@ -38,3 +38,10 @@ pub struct InitializePool<'info> {
 // Общие ограничения всех финансовых операций. Box удерживает SBF-стек в пределах 4 KiB.
 #[derive(Accounts)]
 pub struct Trade<'info> {
+    pub user: Signer<'info>,
+    #[account(seeds = [b"pool", pool.mint_a.as_ref(), pool.mint_b.as_ref()], bump = pool.bump,
+        has_one = mint_a @ AmmError::InvalidMint, has_one = mint_b @ AmmError::InvalidMint,
+        has_one = vault_a @ AmmError::InvalidVault, has_one = vault_b @ AmmError::InvalidVault,
+        has_one = lp_mint @ AmmError::InvalidLpMint)]
+    pub pool: Box<Account<'info, PoolState>>,
+    #[account(mint::token_program = token_program)]
