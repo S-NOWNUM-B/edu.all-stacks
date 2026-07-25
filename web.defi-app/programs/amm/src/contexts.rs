@@ -45,3 +45,10 @@ pub struct Trade<'info> {
         has_one = lp_mint @ AmmError::InvalidLpMint)]
     pub pool: Box<Account<'info, PoolState>>,
     #[account(mint::token_program = token_program)]
+    pub mint_a: Box<InterfaceAccount<'info, Mint>>,
+    #[account(mint::token_program = token_program)]
+    pub mint_b: Box<InterfaceAccount<'info, Mint>>,
+    #[account(mut, seeds = [b"vault_a", pool.key().as_ref()], bump,
+        token::mint = mint_a, token::authority = pool, token::token_program = token_program)]
+    pub vault_a: Box<InterfaceAccount<'info, TokenAccount>>,
+    #[account(mut, seeds = [b"vault_b", pool.key().as_ref()], bump,
