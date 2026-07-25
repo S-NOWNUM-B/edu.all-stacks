@@ -18,3 +18,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
+    const success = await AdminAuthService.updateSettings({
+      passwordHash: password,
+      securityQuestion: question,
+      securityAnswerHash: answer,
+    });
+
+    if (success) {
