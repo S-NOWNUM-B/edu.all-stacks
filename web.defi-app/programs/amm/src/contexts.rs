@@ -59,3 +59,10 @@ pub struct Trade<'info> {
     pub lp_mint: Box<InterfaceAccount<'info, Mint>>,
     #[account(mut, token::mint = mint_a, token::authority = user, token::token_program = token_program)]
     pub user_a: Box<InterfaceAccount<'info, TokenAccount>>,
+    #[account(mut, token::mint = mint_b, token::authority = user, token::token_program = token_program)]
+    pub user_b: Box<InterfaceAccount<'info, TokenAccount>>,
+    #[account(mut, token::mint = lp_mint, token::authority = user, token::token_program = token_program)]
+    pub user_lp: Box<InterfaceAccount<'info, TokenAccount>>,
+    #[account(address = token_2022::ID @ AmmError::InvalidTokenProgram)]
+    pub token_program: Interface<'info, TokenInterface>,
+}
