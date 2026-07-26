@@ -48,3 +48,10 @@ export const JsonNull = runtime.JsonNull
  * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
  */
 export const AnyNull = runtime.AnyNull
+
+
+export const ModelName = {
+  Episode: 'Episode',
+  Genre: 'Genre',
+  Season: 'Season',
+  Series: 'Series'
