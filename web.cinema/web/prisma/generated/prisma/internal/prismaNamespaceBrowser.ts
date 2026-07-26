@@ -77,3 +77,10 @@ export const EpisodeScalarFieldEnum = {
   id: 'id',
   title: 'title',
   number: 'number',
+  durationSec: 'durationSec',
+  thumbnailUrl: 'thumbnailUrl',
+  videoUrl: 'videoUrl',
+  seasonId: 'seasonId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
