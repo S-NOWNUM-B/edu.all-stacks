@@ -32,3 +32,10 @@ export async function POST(request: Request) {
         { status: 500 },
       );
     }
+  } catch {
+    return NextResponse.json(
+      { error: "Internal Server Error" },
+      { status: 500 },
+    );
+  }
+}
