@@ -55,3 +55,10 @@ export const ModelName = {
   Genre: 'Genre',
   Season: 'Season',
   Series: 'Series'
+} as const
+
+export type ModelName = (typeof ModelName)[keyof typeof ModelName]
+
+/*
+ * Enums
+ */
