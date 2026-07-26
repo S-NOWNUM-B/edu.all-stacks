@@ -98,3 +98,10 @@ export const GenreScalarFieldEnum = {
 
 export type GenreScalarFieldEnum = (typeof GenreScalarFieldEnum)[keyof typeof GenreScalarFieldEnum]
 
+
+export const SeasonScalarFieldEnum = {
+  id: 'id',
+  number: 'number',
+  seriesId: 'seriesId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
