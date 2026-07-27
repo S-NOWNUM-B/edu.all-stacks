@@ -26,3 +26,13 @@ pub mod amm {
             bump: ctx.bumps.pool,
         });
         Ok(())
+    }
+
+    pub fn add_liquidity(ctx: Context<Trade>, max_a: u64, max_b: u64, min_lp: u64) -> Result<()> {
+        let a = ctx.accounts;
+        let (amount_a, amount_b, shares) = math::deposit(
+            max_a,
+            max_b,
+            a.vault_a.amount,
+            a.vault_b.amount,
+            a.lp_mint.supply,
