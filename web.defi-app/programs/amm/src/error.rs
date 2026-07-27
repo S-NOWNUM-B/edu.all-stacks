@@ -18,3 +18,10 @@ pub enum AmmError {
     SlippageExceeded,
     #[msg("Output rounds to zero")]
     ZeroOutput,
+    #[msg("Invalid pool mint")]
+    InvalidMint,
+    #[msg("Invalid pool vault")]
+    InvalidVault,
+    #[msg("Invalid LP mint")]
+    InvalidLpMint,
+}
