@@ -6,3 +6,12 @@ export async function GET() {
     const settings = await AdminAuthService.getSettings();
     return NextResponse.json({
       isSetup: !!settings?.isSetup,
+      question: settings?.securityQuestion || null,
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "Internal Server Error" },
+      { status: 500 },
+    );
+  }
+}
