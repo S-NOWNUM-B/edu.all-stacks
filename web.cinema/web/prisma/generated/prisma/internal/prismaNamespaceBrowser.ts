@@ -120,3 +120,10 @@ export const SeriesScalarFieldEnum = {
   imageUrl: 'imageUrl',
   posterUrl: 'posterUrl',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SeriesScalarFieldEnum = (typeof SeriesScalarFieldEnum)[keyof typeof SeriesScalarFieldEnum]
+
+
+export const SortOrder = {
