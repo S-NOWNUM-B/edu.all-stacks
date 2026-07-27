@@ -113,3 +113,10 @@ export type SeasonScalarFieldEnum = (typeof SeasonScalarFieldEnum)[keyof typeof 
 export const SeriesScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  slug: 'slug',
+  description: 'description',
+  year: 'year',
+  ratingAge: 'ratingAge',
+  imageUrl: 'imageUrl',
+  posterUrl: 'posterUrl',
+  createdAt: 'createdAt',
