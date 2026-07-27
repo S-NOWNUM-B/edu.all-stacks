@@ -11,3 +11,10 @@ pub enum AmmError {
     #[msg("Invalid Token-2022 program")]
     InvalidTokenProgram,
     #[msg("Arithmetic overflow or division by zero")]
+    ArithmeticOverflow,
+    #[msg("Not enough pool liquidity")]
+    InsufficientLiquidity,
+    #[msg("Minimum output not met")]
+    SlippageExceeded,
+    #[msg("Output rounds to zero")]
+    ZeroOutput,
