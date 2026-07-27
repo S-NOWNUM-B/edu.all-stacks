@@ -5,3 +5,11 @@
 // @ts-nocheck 
 /*
  * This is a barrel export file for all models and their related types.
+ *
+ * 🟢 You can import this file directly.
+ */
+export type * from './models/Episode'
+export type * from './models/Genre'
+export type * from './models/Season'
+export type * from './models/Series'
+export type * from './commonInputTypes'
