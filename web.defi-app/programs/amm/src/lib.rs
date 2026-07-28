@@ -121,3 +121,13 @@ pub mod amm {
             a.token_program.key(),
             &a.vault_b,
             &a.mint_b,
+            &a.user_b,
+            &a.pool.to_account_info(),
+            out_b,
+            &[seeds],
+        )
+    }
+
+    pub fn swap_exact_in(
+        ctx: Context<Trade>,
+        a_to_b: bool,
