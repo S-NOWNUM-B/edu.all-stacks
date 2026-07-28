@@ -188,3 +188,13 @@ fn transfer<'info>(
             program,
             TransferChecked {
                 from: from.to_account_info(),
+                mint: mint.to_account_info(),
+                to: to.to_account_info(),
+                authority: authority.clone(),
+            },
+            seeds,
+        ),
+        amount,
+        mint.decimals,
+    )
+}
