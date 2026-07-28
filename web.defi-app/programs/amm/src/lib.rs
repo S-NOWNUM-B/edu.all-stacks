@@ -93,3 +93,12 @@ pub mod amm {
         token_interface::burn_checked(
             CpiContext::new(
                 a.token_program.key(),
+                BurnChecked {
+                    mint: a.lp_mint.to_account_info(),
+                    from: a.user_lp.to_account_info(),
+                    authority: a.user.to_account_info(),
+                },
+            ),
+            lp_amount,
+            a.lp_mint.decimals,
+        )?;
