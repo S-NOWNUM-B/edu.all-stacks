@@ -64,3 +64,13 @@ pub mod amm {
         ];
         token_interface::mint_to(
             CpiContext::new_with_signer(
+                a.token_program.key(),
+                MintTo {
+                    mint: a.lp_mint.to_account_info(),
+                    to: a.user_lp.to_account_info(),
+                    authority: a.pool.to_account_info(),
+                },
+                &[seeds],
+            ),
+            shares,
+        )
