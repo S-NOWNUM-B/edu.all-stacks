@@ -159,3 +159,13 @@ pub mod amm {
         let seeds: &[&[u8]] = &[
             b"pool",
             a.pool.mint_a.as_ref(),
+            a.pool.mint_b.as_ref(),
+            &[a.pool.bump],
+        ];
+        transfer(
+            a.token_program.key(),
+            vault_out,
+            mint_out,
+            destination,
+            &a.pool.to_account_info(),
+            output,
