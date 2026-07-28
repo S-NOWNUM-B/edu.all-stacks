@@ -102,3 +102,13 @@ pub mod amm {
             lp_amount,
             a.lp_mint.decimals,
         )?;
+        let seeds: &[&[u8]] = &[
+            b"pool",
+            a.pool.mint_a.as_ref(),
+            a.pool.mint_b.as_ref(),
+            &[a.pool.bump],
+        ];
+        transfer(
+            a.token_program.key(),
+            &a.vault_a,
+            &a.mint_a,
