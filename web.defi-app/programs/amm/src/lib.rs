@@ -45,3 +45,13 @@ pub mod amm {
             &a.vault_a,
             &a.user.to_account_info(),
             amount_a,
+            &[],
+        )?;
+        transfer(
+            a.token_program.key(),
+            &a.user_b,
+            &a.mint_b,
+            &a.vault_b,
+            &a.user.to_account_info(),
+            amount_b,
+            &[],
