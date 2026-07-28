@@ -112,3 +112,12 @@ pub mod amm {
             a.token_program.key(),
             &a.vault_a,
             &a.mint_a,
+            &a.user_a,
+            &a.pool.to_account_info(),
+            out_a,
+            &[seeds],
+        )?;
+        transfer(
+            a.token_program.key(),
+            &a.vault_b,
+            &a.mint_b,
