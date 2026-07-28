@@ -36,3 +36,12 @@ pub mod amm {
             a.vault_a.amount,
             a.vault_b.amount,
             a.lp_mint.supply,
+        )?;
+        require!(shares >= min_lp, AmmError::SlippageExceeded);
+        transfer(
+            a.token_program.key(),
+            &a.user_a,
+            &a.mint_a,
+            &a.vault_a,
+            &a.user.to_account_info(),
+            amount_a,
