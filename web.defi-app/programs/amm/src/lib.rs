@@ -83,3 +83,13 @@ pub mod amm {
         min_b: u64,
     ) -> Result<()> {
         let a = ctx.accounts;
+        let (out_a, out_b) = math::withdraw(
+            lp_amount,
+            a.vault_a.amount,
+            a.vault_b.amount,
+            a.lp_mint.supply,
+        )?;
+        require!(out_a >= min_a && out_b >= min_b, AmmError::SlippageExceeded);
+        token_interface::burn_checked(
+            CpiContext::new(
+                a.token_program.key(),
