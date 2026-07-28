@@ -140,3 +140,13 @@ pub mod amm {
             (
                 &a.user_a, &a.user_b, &a.vault_a, &a.vault_b, &a.mint_a, &a.mint_b,
             )
+        } else {
+            (
+                &a.user_b, &a.user_a, &a.vault_b, &a.vault_a, &a.mint_b, &a.mint_a,
+            )
+        };
+        let output = math::swap(amount_in, vault_in.amount, vault_out.amount)?;
+        require!(output >= min_amount_out, AmmError::SlippageExceeded);
+        transfer(
+            a.token_program.key(),
+            source,
