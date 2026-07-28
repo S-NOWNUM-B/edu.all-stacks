@@ -74,3 +74,12 @@ pub mod amm {
             ),
             shares,
         )
+    }
+
+    pub fn remove_liquidity(
+        ctx: Context<Trade>,
+        lp_amount: u64,
+        min_a: u64,
+        min_b: u64,
+    ) -> Result<()> {
+        let a = ctx.accounts;
