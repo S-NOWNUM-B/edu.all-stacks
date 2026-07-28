@@ -55,3 +55,12 @@ pub mod amm {
             &a.user.to_account_info(),
             amount_b,
             &[],
+        )?;
+        let seeds: &[&[u8]] = &[
+            b"pool",
+            a.pool.mint_a.as_ref(),
+            a.pool.mint_b.as_ref(),
+            &[a.pool.bump],
+        ];
+        token_interface::mint_to(
+            CpiContext::new_with_signer(
