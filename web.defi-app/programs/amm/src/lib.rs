@@ -131,3 +131,12 @@ pub mod amm {
     pub fn swap_exact_in(
         ctx: Context<Trade>,
         a_to_b: bool,
+        amount_in: u64,
+        min_amount_out: u64,
+    ) -> Result<()> {
+        let a = ctx.accounts;
+        require!(a.lp_mint.supply > 0, AmmError::InsufficientLiquidity);
+        let (source, destination, vault_in, vault_out, mint_in, mint_out) = if a_to_b {
+            (
+                &a.user_a, &a.user_b, &a.vault_a, &a.vault_b, &a.mint_a, &a.mint_b,
+            )
