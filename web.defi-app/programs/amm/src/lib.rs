@@ -178,3 +178,13 @@ fn transfer<'info>(
     program: Pubkey,
     from: &InterfaceAccount<'info, token_interface::TokenAccount>,
     mint: &InterfaceAccount<'info, token_interface::Mint>,
+    to: &InterfaceAccount<'info, token_interface::TokenAccount>,
+    authority: &AccountInfo<'info>,
+    amount: u64,
+    seeds: &[&[&[u8]]],
+) -> Result<()> {
+    token_interface::transfer_checked(
+        CpiContext::new_with_signer(
+            program,
+            TransferChecked {
+                from: from.to_account_info(),
