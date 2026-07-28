@@ -169,3 +169,12 @@ pub mod amm {
             destination,
             &a.pool.to_account_info(),
             output,
+            &[seeds],
+        )
+    }
+}
+
+fn transfer<'info>(
+    program: Pubkey,
+    from: &InterfaceAccount<'info, token_interface::TokenAccount>,
+    mint: &InterfaceAccount<'info, token_interface::Mint>,
