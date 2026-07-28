@@ -150,3 +150,12 @@ pub mod amm {
         transfer(
             a.token_program.key(),
             source,
+            mint_in,
+            vault_in,
+            &a.user.to_account_info(),
+            amount_in,
+            &[],
+        )?;
+        let seeds: &[&[u8]] = &[
+            b"pool",
+            a.pool.mint_a.as_ref(),
