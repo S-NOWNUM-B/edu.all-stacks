@@ -97,3 +97,10 @@ export async function PUT(request: NextRequest) {
 
     const updatedDoc = await docRef.get();
 
+    revalidatePath("/api/technologies");
+    revalidatePath("/About");
+    return NextResponse.json({
+      success: true,
+      data: { _id: updatedDoc.id, ...updatedDoc.data() },
+      message: "Technology updated successfully",
+    });
