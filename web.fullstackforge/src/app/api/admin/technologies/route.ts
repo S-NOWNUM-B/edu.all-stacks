@@ -26,3 +26,10 @@ export async function GET() {
       success: true,
       data: technologies,
     });
+  } catch (error) {
+    console.error("[API/Admin/Technologies GET] Error:", error);
+    return NextResponse.json(
+      { success: false, error: "Failed to fetch technologies" },
+      { status: 500 },
+    );
+  }
