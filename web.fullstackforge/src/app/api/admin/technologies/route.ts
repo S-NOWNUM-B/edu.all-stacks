@@ -118,3 +118,10 @@ export async function DELETE(request: NextRequest) {
     if (!db)
       return NextResponse.json(
         { success: false, error: "Firebase not initialized" },
+        { status: 500 },
+      );
+
+    const body = await request.json();
+    const id = body.id || body._id;
+
+    if (!id) {
