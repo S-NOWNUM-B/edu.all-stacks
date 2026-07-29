@@ -104,3 +104,10 @@ export async function PUT(request: NextRequest) {
       data: { _id: updatedDoc.id, ...updatedDoc.data() },
       message: "Technology updated successfully",
     });
+  } catch (error) {
+    console.error("[API/Admin/Technologies PUT] Error:", error);
+    return NextResponse.json(
+      { success: false, error: "Failed to update technology" },
+      { status: 500 },
+    );
+  }
