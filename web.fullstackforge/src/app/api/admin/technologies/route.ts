@@ -47,3 +47,10 @@ export async function POST(request: NextRequest) {
     const techData: Omit<Technology, "_id"> = {
       ...body,
       updatedAt: new Date().toISOString(),
+    };
+
+    const docRef = await db.collection(COLLECTIONS.TECHNOLOGIES).add(techData);
+    const doc = await docRef.get();
+
+    revalidatePath("/api/technologies");
+    revalidatePath("/About");
