@@ -111,3 +111,10 @@ export async function PUT(request: NextRequest) {
       { status: 500 },
     );
   }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    if (!db)
+      return NextResponse.json(
+        { success: false, error: "Firebase not initialized" },
