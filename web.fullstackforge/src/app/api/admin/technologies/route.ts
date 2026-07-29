@@ -83,3 +83,10 @@ export async function PUT(request: NextRequest) {
     const { _id, ...updateData } = body;
 
     if (!_id) {
+      return NextResponse.json(
+        { success: false, error: "ID is required" },
+        { status: 400 },
+      );
+    }
+
+    const docRef = db.collection(COLLECTIONS.TECHNOLOGIES).doc(_id);
