@@ -5,3 +5,10 @@ import { Technology } from "@/types/api";
 
 export async function GET() {
   try {
+    if (!db) {
+      return NextResponse.json(
+        { success: false, error: "Firebase not initialized" },
+        { status: 500 },
+      );
+    }
+
