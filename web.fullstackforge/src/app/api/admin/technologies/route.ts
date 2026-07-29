@@ -68,3 +68,11 @@ export async function POST(request: NextRequest) {
       { success: false, error: "Failed to create technology" },
       { status: 500 },
     );
+  }
+}
+
+export async function PUT(request: NextRequest) {
+  try {
+    if (!db)
+      return NextResponse.json(
+        { success: false, error: "Firebase not initialized" },
