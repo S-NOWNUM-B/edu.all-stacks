@@ -61,3 +61,10 @@ export async function POST(request: NextRequest) {
         message: "Technology created successfully",
       },
       { status: 201 },
+    );
+  } catch (error) {
+    console.error("[API/Admin/Technologies POST] Error:", error);
+    return NextResponse.json(
+      { success: false, error: "Failed to create technology" },
+      { status: 500 },
+    );
