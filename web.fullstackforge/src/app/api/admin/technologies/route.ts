@@ -40,3 +40,10 @@ export async function POST(request: NextRequest) {
     if (!db)
       return NextResponse.json(
         { success: false, error: "Firebase not initialized" },
+        { status: 500 },
+      );
+
+    const body = await request.json();
+    const techData: Omit<Technology, "_id"> = {
+      ...body,
+      updatedAt: new Date().toISOString(),
