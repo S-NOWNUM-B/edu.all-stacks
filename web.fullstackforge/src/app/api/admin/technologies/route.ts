@@ -54,3 +54,10 @@ export async function POST(request: NextRequest) {
 
     revalidatePath("/api/technologies");
     revalidatePath("/About");
+    return NextResponse.json(
+      {
+        success: true,
+        data: { _id: doc.id, ...doc.data() },
+        message: "Technology created successfully",
+      },
+      { status: 201 },
