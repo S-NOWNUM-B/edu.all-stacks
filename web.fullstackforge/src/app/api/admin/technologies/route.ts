@@ -33,3 +33,10 @@ export async function GET() {
       { status: 500 },
     );
   }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    if (!db)
+      return NextResponse.json(
+        { success: false, error: "Firebase not initialized" },
