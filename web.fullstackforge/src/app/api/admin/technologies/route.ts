@@ -76,3 +76,10 @@ export async function PUT(request: NextRequest) {
     if (!db)
       return NextResponse.json(
         { success: false, error: "Firebase not initialized" },
+        { status: 500 },
+      );
+
+    const body = await request.json();
+    const { _id, ...updateData } = body;
+
+    if (!_id) {
