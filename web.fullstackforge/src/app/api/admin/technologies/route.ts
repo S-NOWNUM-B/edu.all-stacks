@@ -90,3 +90,10 @@ export async function PUT(request: NextRequest) {
     }
 
     const docRef = db.collection(COLLECTIONS.TECHNOLOGIES).doc(_id);
+    await docRef.update({
+      ...updateData,
+      updatedAt: new Date().toISOString(),
+    });
+
+    const updatedDoc = await docRef.get();
+
