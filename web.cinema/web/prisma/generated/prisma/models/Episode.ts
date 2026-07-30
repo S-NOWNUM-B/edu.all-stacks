@@ -146,3 +146,77 @@ export type EpisodeAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` Episodes.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Episodes
+  **/
+  _count?: true | EpisodeCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: EpisodeAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: EpisodeSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: EpisodeMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: EpisodeMaxAggregateInputType
+}
+
+export type GetEpisodeAggregateType<T extends EpisodeAggregateArgs> = {
+      [P in keyof T & keyof AggregateEpisode]: P extends '_count' | 'count'
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType<T[P], AggregateEpisode[P]>
+    : Prisma.GetScalarType<T[P], AggregateEpisode[P]>
+}
+
+
+
+
+export type EpisodeGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EpisodeWhereInput
+  orderBy?: Prisma.EpisodeOrderByWithAggregationInput | Prisma.EpisodeOrderByWithAggregationInput[]
+  by: Prisma.EpisodeScalarFieldEnum[] | Prisma.EpisodeScalarFieldEnum
+  having?: Prisma.EpisodeScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: EpisodeCountAggregateInputType | true
+  _avg?: EpisodeAvgAggregateInputType
+  _sum?: EpisodeSumAggregateInputType
+  _min?: EpisodeMinAggregateInputType
+  _max?: EpisodeMaxAggregateInputType
+}
+
+export type EpisodeGroupByOutputType = {
+  id: string
+  title: string
+  number: number
+  durationSec: number
+  thumbnailUrl: string
+  videoUrl: string
+  seasonId: string
+  createdAt: Date
+  updatedAt: Date
+  _count: EpisodeCountAggregateOutputType | null
+  _avg: EpisodeAvgAggregateOutputType | null
+  _sum: EpisodeSumAggregateOutputType | null
