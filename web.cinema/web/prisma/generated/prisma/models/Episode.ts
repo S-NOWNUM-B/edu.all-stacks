@@ -72,3 +72,77 @@ export type EpisodeCountAggregateOutputType = {
   updatedAt: number
   _all: number
 }
+
+
+export type EpisodeAvgAggregateInputType = {
+  number?: true
+  durationSec?: true
+}
+
+export type EpisodeSumAggregateInputType = {
+  number?: true
+  durationSec?: true
+}
+
+export type EpisodeMinAggregateInputType = {
+  id?: true
+  title?: true
+  number?: true
+  durationSec?: true
+  thumbnailUrl?: true
+  videoUrl?: true
+  seasonId?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type EpisodeMaxAggregateInputType = {
+  id?: true
+  title?: true
+  number?: true
+  durationSec?: true
+  thumbnailUrl?: true
+  videoUrl?: true
+  seasonId?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type EpisodeCountAggregateInputType = {
+  id?: true
+  title?: true
+  number?: true
+  durationSec?: true
+  thumbnailUrl?: true
+  videoUrl?: true
+  seasonId?: true
+  createdAt?: true
+  updatedAt?: true
+  _all?: true
+}
+
+export type EpisodeAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Filter which Episode to aggregate.
+   */
+  where?: Prisma.EpisodeWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Episodes to fetch.
+   */
+  orderBy?: Prisma.EpisodeOrderByWithRelationInput | Prisma.EpisodeOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.EpisodeWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` Episodes from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
