@@ -368,3 +368,77 @@ export type EpisodeUncheckedUpdateInput = {
 export type EpisodeCreateManyInput = {
   id?: string
   title: string
+  number: number
+  durationSec: number
+  thumbnailUrl: string
+  videoUrl: string
+  seasonId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EpisodeUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSec?: Prisma.IntFieldUpdateOperationsInput | number
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  videoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EpisodeUncheckedUpdateManyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSec?: Prisma.IntFieldUpdateOperationsInput | number
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  videoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  seasonId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EpisodeSeasonIdNumberCompoundUniqueInput = {
+  seasonId: string
+  number: number
+}
+
+export type EpisodeCountOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  durationSec?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type EpisodeAvgOrderByAggregateInput = {
+  number?: Prisma.SortOrder
+  durationSec?: Prisma.SortOrder
+}
+
+export type EpisodeMaxOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  durationSec?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type EpisodeMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  durationSec?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
