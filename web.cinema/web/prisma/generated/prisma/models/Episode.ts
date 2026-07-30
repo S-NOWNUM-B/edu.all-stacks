@@ -591,3 +591,77 @@ export type EpisodeCreateManySeasonInput = {
   videoUrl: string
   createdAt?: Date | string
   updatedAt?: Date | string
+}
+
+export type EpisodeUpdateWithoutSeasonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSec?: Prisma.IntFieldUpdateOperationsInput | number
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  videoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EpisodeUncheckedUpdateWithoutSeasonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSec?: Prisma.IntFieldUpdateOperationsInput | number
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  videoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EpisodeUncheckedUpdateManyWithoutSeasonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSec?: Prisma.IntFieldUpdateOperationsInput | number
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  videoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+
+export type EpisodeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  title?: boolean
+  number?: boolean
+  durationSec?: boolean
+  thumbnailUrl?: boolean
+  videoUrl?: boolean
+  seasonId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["episode"]>
+
+export type EpisodeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  title?: boolean
+  number?: boolean
+  durationSec?: boolean
+  thumbnailUrl?: boolean
+  videoUrl?: boolean
+  seasonId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["episode"]>
+
+export type EpisodeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  title?: boolean
+  number?: boolean
+  durationSec?: boolean
+  thumbnailUrl?: boolean
+  videoUrl?: boolean
+  seasonId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
