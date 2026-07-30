@@ -517,3 +517,77 @@ export type EpisodeUncheckedUpdateManyWithoutSeasonNestedInput = {
   update?: Prisma.EpisodeUpdateWithWhereUniqueWithoutSeasonInput | Prisma.EpisodeUpdateWithWhereUniqueWithoutSeasonInput[]
   updateMany?: Prisma.EpisodeUpdateManyWithWhereWithoutSeasonInput | Prisma.EpisodeUpdateManyWithWhereWithoutSeasonInput[]
   deleteMany?: Prisma.EpisodeScalarWhereInput | Prisma.EpisodeScalarWhereInput[]
+}
+
+export type EpisodeCreateWithoutSeasonInput = {
+  id?: string
+  title: string
+  number: number
+  durationSec: number
+  thumbnailUrl: string
+  videoUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EpisodeUncheckedCreateWithoutSeasonInput = {
+  id?: string
+  title: string
+  number: number
+  durationSec: number
+  thumbnailUrl: string
+  videoUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EpisodeCreateOrConnectWithoutSeasonInput = {
+  where: Prisma.EpisodeWhereUniqueInput
+  create: Prisma.XOR<Prisma.EpisodeCreateWithoutSeasonInput, Prisma.EpisodeUncheckedCreateWithoutSeasonInput>
+}
+
+export type EpisodeCreateManySeasonInputEnvelope = {
+  data: Prisma.EpisodeCreateManySeasonInput | Prisma.EpisodeCreateManySeasonInput[]
+  skipDuplicates?: boolean
+}
+
+export type EpisodeUpsertWithWhereUniqueWithoutSeasonInput = {
+  where: Prisma.EpisodeWhereUniqueInput
+  update: Prisma.XOR<Prisma.EpisodeUpdateWithoutSeasonInput, Prisma.EpisodeUncheckedUpdateWithoutSeasonInput>
+  create: Prisma.XOR<Prisma.EpisodeCreateWithoutSeasonInput, Prisma.EpisodeUncheckedCreateWithoutSeasonInput>
+}
+
+export type EpisodeUpdateWithWhereUniqueWithoutSeasonInput = {
+  where: Prisma.EpisodeWhereUniqueInput
+  data: Prisma.XOR<Prisma.EpisodeUpdateWithoutSeasonInput, Prisma.EpisodeUncheckedUpdateWithoutSeasonInput>
+}
+
+export type EpisodeUpdateManyWithWhereWithoutSeasonInput = {
+  where: Prisma.EpisodeScalarWhereInput
+  data: Prisma.XOR<Prisma.EpisodeUpdateManyMutationInput, Prisma.EpisodeUncheckedUpdateManyWithoutSeasonInput>
+}
+
+export type EpisodeScalarWhereInput = {
+  AND?: Prisma.EpisodeScalarWhereInput | Prisma.EpisodeScalarWhereInput[]
+  OR?: Prisma.EpisodeScalarWhereInput[]
+  NOT?: Prisma.EpisodeScalarWhereInput | Prisma.EpisodeScalarWhereInput[]
+  id?: Prisma.StringFilter<"Episode"> | string
+  title?: Prisma.StringFilter<"Episode"> | string
+  number?: Prisma.IntFilter<"Episode"> | number
+  durationSec?: Prisma.IntFilter<"Episode"> | number
+  thumbnailUrl?: Prisma.StringFilter<"Episode"> | string
+  videoUrl?: Prisma.StringFilter<"Episode"> | string
+  seasonId?: Prisma.StringFilter<"Episode"> | string
+  createdAt?: Prisma.DateTimeFilter<"Episode"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Episode"> | Date | string
+}
+
+export type EpisodeCreateManySeasonInput = {
+  id?: string
+  title: string
+  number: number
+  durationSec: number
+  thumbnailUrl: string
+  videoUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
