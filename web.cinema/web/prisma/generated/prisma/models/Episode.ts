@@ -739,3 +739,77 @@ export interface EpisodeDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * // Get one Episode
    * const episode = await prisma.episode.findUniqueOrThrow({
    *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow<T extends EpisodeFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, EpisodeFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__EpisodeClient<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Episode that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EpisodeFindFirstArgs} args - Arguments to find a Episode
+   * @example
+   * // Get one Episode
+   * const episode = await prisma.episode.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst<T extends EpisodeFindFirstArgs>(args?: Prisma.SelectSubset<T, EpisodeFindFirstArgs<ExtArgs>>): Prisma.Prisma__EpisodeClient<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Episode that matches the filter or
+   * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EpisodeFindFirstOrThrowArgs} args - Arguments to find a Episode
+   * @example
+   * // Get one Episode
+   * const episode = await prisma.episode.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow<T extends EpisodeFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, EpisodeFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__EpisodeClient<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find zero or more Episodes that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EpisodeFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Episodes
+   * const episodes = await prisma.episode.findMany()
+   * 
+   * // Get first 10 Episodes
+   * const episodes = await prisma.episode.findMany({ take: 10 })
+   * 
+   * // Only select the `id`
+   * const episodeWithIdOnly = await prisma.episode.findMany({ select: { id: true } })
+   * 
+   */
+  findMany<T extends EpisodeFindManyArgs>(args?: Prisma.SelectSubset<T, EpisodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+  /**
+   * Create a Episode.
+   * @param {EpisodeCreateArgs} args - Arguments to create a Episode.
+   * @example
+   * // Create one Episode
+   * const Episode = await prisma.episode.create({
+   *   data: {
+   *     // ... data to create a Episode
+   *   }
+   * })
+   * 
+   */
+  create<T extends EpisodeCreateArgs>(args: Prisma.SelectSubset<T, EpisodeCreateArgs<ExtArgs>>): Prisma.Prisma__EpisodeClient<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Create many Episodes.
+   * @param {EpisodeCreateManyArgs} args - Arguments to create many Episodes.
+   * @example
+   * // Create many Episodes
