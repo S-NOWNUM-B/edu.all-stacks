@@ -813,3 +813,77 @@ export interface EpisodeDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * @param {EpisodeCreateManyArgs} args - Arguments to create many Episodes.
    * @example
    * // Create many Episodes
+   * const episode = await prisma.episode.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany<T extends EpisodeCreateManyArgs>(args?: Prisma.SelectSubset<T, EpisodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Create many Episodes and returns the data saved in the database.
+   * @param {EpisodeCreateManyAndReturnArgs} args - Arguments to create many Episodes.
+   * @example
+   * // Create many Episodes
+   * const episode = await prisma.episode.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Episodes and only return the `id`
+   * const episodeWithIdOnly = await prisma.episode.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends EpisodeCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, EpisodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Delete a Episode.
+   * @param {EpisodeDeleteArgs} args - Arguments to delete one Episode.
+   * @example
+   * // Delete one Episode
+   * const Episode = await prisma.episode.delete({
+   *   where: {
+   *     // ... filter to delete one Episode
+   *   }
+   * })
+   * 
+   */
+  delete<T extends EpisodeDeleteArgs>(args: Prisma.SelectSubset<T, EpisodeDeleteArgs<ExtArgs>>): Prisma.Prisma__EpisodeClient<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Update one Episode.
+   * @param {EpisodeUpdateArgs} args - Arguments to update one Episode.
+   * @example
+   * // Update one Episode
+   * const episode = await prisma.episode.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update<T extends EpisodeUpdateArgs>(args: Prisma.SelectSubset<T, EpisodeUpdateArgs<ExtArgs>>): Prisma.Prisma__EpisodeClient<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Delete zero or more Episodes.
+   * @param {EpisodeDeleteManyArgs} args - Arguments to filter Episodes to delete.
+   * @example
+   * // Delete a few Episodes
+   * const { count } = await prisma.episode.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
