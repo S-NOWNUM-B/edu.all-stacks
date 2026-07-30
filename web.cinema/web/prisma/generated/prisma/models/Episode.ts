@@ -220,3 +220,77 @@ export type EpisodeGroupByOutputType = {
   _count: EpisodeCountAggregateOutputType | null
   _avg: EpisodeAvgAggregateOutputType | null
   _sum: EpisodeSumAggregateOutputType | null
+  _min: EpisodeMinAggregateOutputType | null
+  _max: EpisodeMaxAggregateOutputType | null
+}
+
+export type GetEpisodeGroupByPayload<T extends EpisodeGroupByArgs> = Prisma.PrismaPromise<
+  Array<
+    Prisma.PickEnumerable<EpisodeGroupByOutputType, T['by']> &
+      {
+        [P in ((keyof T) & (keyof EpisodeGroupByOutputType))]: P extends '_count'
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType<T[P], EpisodeGroupByOutputType[P]>
+          : Prisma.GetScalarType<T[P], EpisodeGroupByOutputType[P]>
+      }
+    >
+  >
+
+
+
+export type EpisodeWhereInput = {
+  AND?: Prisma.EpisodeWhereInput | Prisma.EpisodeWhereInput[]
+  OR?: Prisma.EpisodeWhereInput[]
+  NOT?: Prisma.EpisodeWhereInput | Prisma.EpisodeWhereInput[]
+  id?: Prisma.StringFilter<"Episode"> | string
+  title?: Prisma.StringFilter<"Episode"> | string
+  number?: Prisma.IntFilter<"Episode"> | number
+  durationSec?: Prisma.IntFilter<"Episode"> | number
+  thumbnailUrl?: Prisma.StringFilter<"Episode"> | string
+  videoUrl?: Prisma.StringFilter<"Episode"> | string
+  seasonId?: Prisma.StringFilter<"Episode"> | string
+  createdAt?: Prisma.DateTimeFilter<"Episode"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Episode"> | Date | string
+  season?: Prisma.XOR<Prisma.SeasonScalarRelationFilter, Prisma.SeasonWhereInput>
+}
+
+export type EpisodeOrderByWithRelationInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  durationSec?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  season?: Prisma.SeasonOrderByWithRelationInput
+}
+
+export type EpisodeWhereUniqueInput = Prisma.AtLeast<{
+  id?: string
+  seasonId_number?: Prisma.EpisodeSeasonIdNumberCompoundUniqueInput
+  AND?: Prisma.EpisodeWhereInput | Prisma.EpisodeWhereInput[]
+  OR?: Prisma.EpisodeWhereInput[]
+  NOT?: Prisma.EpisodeWhereInput | Prisma.EpisodeWhereInput[]
+  title?: Prisma.StringFilter<"Episode"> | string
+  number?: Prisma.IntFilter<"Episode"> | number
+  durationSec?: Prisma.IntFilter<"Episode"> | number
+  thumbnailUrl?: Prisma.StringFilter<"Episode"> | string
+  videoUrl?: Prisma.StringFilter<"Episode"> | string
+  seasonId?: Prisma.StringFilter<"Episode"> | string
+  createdAt?: Prisma.DateTimeFilter<"Episode"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Episode"> | Date | string
+  season?: Prisma.XOR<Prisma.SeasonScalarRelationFilter, Prisma.SeasonWhereInput>
+}, "id" | "seasonId_number">
+
+export type EpisodeOrderByWithAggregationInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  durationSec?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
+  videoUrl?: Prisma.SortOrder
+  seasonId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
