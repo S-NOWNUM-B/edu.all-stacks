@@ -125,3 +125,10 @@ export async function DELETE(request: NextRequest) {
     const id = body.id || body._id;
 
     if (!id) {
+      return NextResponse.json(
+        { success: false, error: "ID is required" },
+        { status: 400 },
+      );
+    }
+
+    await db.collection(COLLECTIONS.TECHNOLOGIES).doc(id).delete();
