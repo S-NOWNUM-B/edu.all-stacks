@@ -665,3 +665,77 @@ export type EpisodeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["episode"]>
+
+export type EpisodeSelectScalar = {
+  id?: boolean
+  title?: boolean
+  number?: boolean
+  durationSec?: boolean
+  thumbnailUrl?: boolean
+  videoUrl?: boolean
+  seasonId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}
+
+export type EpisodeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "number" | "durationSec" | "thumbnailUrl" | "videoUrl" | "seasonId" | "createdAt" | "updatedAt", ExtArgs["result"]["episode"]>
+export type EpisodeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
+}
+export type EpisodeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
+}
+export type EpisodeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  season?: boolean | Prisma.SeasonDefaultArgs<ExtArgs>
+}
+
+export type $EpisodePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "Episode"
+  objects: {
+    season: Prisma.$SeasonPayload<ExtArgs>
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult<{
+    id: string
+    title: string
+    number: number
+    durationSec: number
+    thumbnailUrl: string
+    videoUrl: string
+    seasonId: string
+    createdAt: Date
+    updatedAt: Date
+  }, ExtArgs["result"]["episode"]>
+  composites: {}
+}
+
+export type EpisodeGetPayload<S extends boolean | null | undefined | EpisodeDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$EpisodePayload, S>
+
+export type EpisodeCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<EpisodeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+    select?: EpisodeCountAggregateInputType | true
+  }
+
+export interface EpisodeDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Episode'], meta: { name: 'Episode' } }
+  /**
+   * Find zero or one Episode that matches the filter.
+   * @param {EpisodeFindUniqueArgs} args - Arguments to find a Episode
+   * @example
+   * // Get one Episode
+   * const episode = await prisma.episode.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique<T extends EpisodeFindUniqueArgs>(args: Prisma.SelectSubset<T, EpisodeFindUniqueArgs<ExtArgs>>): Prisma.Prisma__EpisodeClient<runtime.Types.Result.GetResult<Prisma.$EpisodePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find one Episode that matches the filter or throw an error with `error.code='P2025'`
+   * if no matches were found.
+   * @param {EpisodeFindUniqueOrThrowArgs} args - Arguments to find a Episode
+   * @example
+   * // Get one Episode
+   * const episode = await prisma.episode.findUniqueOrThrow({
+   *   where: {
