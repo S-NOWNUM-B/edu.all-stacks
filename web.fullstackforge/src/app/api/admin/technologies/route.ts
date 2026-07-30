@@ -132,3 +132,10 @@ export async function DELETE(request: NextRequest) {
     }
 
     await db.collection(COLLECTIONS.TECHNOLOGIES).doc(id).delete();
+
+    revalidatePath("/api/technologies");
+    revalidatePath("/About");
+    return NextResponse.json({
+      success: true,
+      message: "Technology deleted successfully",
+    });
