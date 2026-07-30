@@ -294,3 +294,77 @@ export type EpisodeOrderByWithAggregationInput = {
   videoUrl?: Prisma.SortOrder
   seasonId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.EpisodeCountOrderByAggregateInput
+  _avg?: Prisma.EpisodeAvgOrderByAggregateInput
+  _max?: Prisma.EpisodeMaxOrderByAggregateInput
+  _min?: Prisma.EpisodeMinOrderByAggregateInput
+  _sum?: Prisma.EpisodeSumOrderByAggregateInput
+}
+
+export type EpisodeScalarWhereWithAggregatesInput = {
+  AND?: Prisma.EpisodeScalarWhereWithAggregatesInput | Prisma.EpisodeScalarWhereWithAggregatesInput[]
+  OR?: Prisma.EpisodeScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.EpisodeScalarWhereWithAggregatesInput | Prisma.EpisodeScalarWhereWithAggregatesInput[]
+  id?: Prisma.StringWithAggregatesFilter<"Episode"> | string
+  title?: Prisma.StringWithAggregatesFilter<"Episode"> | string
+  number?: Prisma.IntWithAggregatesFilter<"Episode"> | number
+  durationSec?: Prisma.IntWithAggregatesFilter<"Episode"> | number
+  thumbnailUrl?: Prisma.StringWithAggregatesFilter<"Episode"> | string
+  videoUrl?: Prisma.StringWithAggregatesFilter<"Episode"> | string
+  seasonId?: Prisma.StringWithAggregatesFilter<"Episode"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Episode"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Episode"> | Date | string
+}
+
+export type EpisodeCreateInput = {
+  id?: string
+  title: string
+  number: number
+  durationSec: number
+  thumbnailUrl: string
+  videoUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  season: Prisma.SeasonCreateNestedOneWithoutEpisodesInput
+}
+
+export type EpisodeUncheckedCreateInput = {
+  id?: string
+  title: string
+  number: number
+  durationSec: number
+  thumbnailUrl: string
+  videoUrl: string
+  seasonId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EpisodeUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSec?: Prisma.IntFieldUpdateOperationsInput | number
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  videoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  season?: Prisma.SeasonUpdateOneRequiredWithoutEpisodesNestedInput
+}
+
+export type EpisodeUncheckedUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSec?: Prisma.IntFieldUpdateOperationsInput | number
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  videoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  seasonId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EpisodeCreateManyInput = {
+  id?: string
+  title: string
