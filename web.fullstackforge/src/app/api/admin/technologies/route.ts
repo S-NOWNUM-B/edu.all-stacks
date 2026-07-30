@@ -139,3 +139,11 @@ export async function DELETE(request: NextRequest) {
       success: true,
       message: "Technology deleted successfully",
     });
+  } catch (error) {
+    console.error("[API/Admin/Technologies DELETE] Error:", error);
+    return NextResponse.json(
+      { success: false, error: "Failed to delete technology" },
+      { status: 500 },
+    );
+  }
+}
