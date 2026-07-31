@@ -1480,3 +1480,78 @@ export type EpisodeUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Select specific fields to fetch from the Episode
    */
   select?: Prisma.EpisodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Episode
+   */
+  omit?: Prisma.EpisodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpisodeInclude<ExtArgs> | null
+  /**
+   * The filter to search for the Episode to update in case it exists.
+   */
+  where: Prisma.EpisodeWhereUniqueInput
+  /**
+   * In case the Episode found by the `where` argument doesn't exist, create a new Episode with this data.
+   */
+  create: Prisma.XOR<Prisma.EpisodeCreateInput, Prisma.EpisodeUncheckedCreateInput>
+  /**
+   * In case the Episode was found with the provided `where` argument, update it with this data.
+   */
+  update: Prisma.XOR<Prisma.EpisodeUpdateInput, Prisma.EpisodeUncheckedUpdateInput>
+}
+
+/**
+ * Episode delete
+ */
+export type EpisodeDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Episode
+   */
+  select?: Prisma.EpisodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Episode
+   */
+  omit?: Prisma.EpisodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpisodeInclude<ExtArgs> | null
+  /**
+   * Filter which Episode to delete.
+   */
+  where: Prisma.EpisodeWhereUniqueInput
+}
+
+/**
+ * Episode deleteMany
+ */
+export type EpisodeDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Filter which Episodes to delete
+   */
+  where?: Prisma.EpisodeWhereInput
+  /**
+   * Limit how many Episodes to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Episode without action
+ */
+export type EpisodeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Episode
+   */
+  select?: Prisma.EpisodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Episode
+   */
+  omit?: Prisma.EpisodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpisodeInclude<ExtArgs> | null
+}
