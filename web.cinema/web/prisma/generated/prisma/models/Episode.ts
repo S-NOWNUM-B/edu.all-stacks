@@ -1406,3 +1406,77 @@ export type EpisodeUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Select specific fields to fetch from the Episode
    */
   select?: Prisma.EpisodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Episode
+   */
+  omit?: Prisma.EpisodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpisodeInclude<ExtArgs> | null
+  /**
+   * The data needed to update a Episode.
+   */
+  data: Prisma.XOR<Prisma.EpisodeUpdateInput, Prisma.EpisodeUncheckedUpdateInput>
+  /**
+   * Choose, which Episode to update.
+   */
+  where: Prisma.EpisodeWhereUniqueInput
+}
+
+/**
+ * Episode updateMany
+ */
+export type EpisodeUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update Episodes.
+   */
+  data: Prisma.XOR<Prisma.EpisodeUpdateManyMutationInput, Prisma.EpisodeUncheckedUpdateManyInput>
+  /**
+   * Filter which Episodes to update
+   */
+  where?: Prisma.EpisodeWhereInput
+  /**
+   * Limit how many Episodes to update.
+   */
+  limit?: number
+}
+
+/**
+ * Episode updateManyAndReturn
+ */
+export type EpisodeUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Episode
+   */
+  select?: Prisma.EpisodeSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Episode
+   */
+  omit?: Prisma.EpisodeOmit<ExtArgs> | null
+  /**
+   * The data used to update Episodes.
+   */
+  data: Prisma.XOR<Prisma.EpisodeUpdateManyMutationInput, Prisma.EpisodeUncheckedUpdateManyInput>
+  /**
+   * Filter which Episodes to update
+   */
+  where?: Prisma.EpisodeWhereInput
+  /**
+   * Limit how many Episodes to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpisodeIncludeUpdateManyAndReturn<ExtArgs> | null
+}
+
+/**
+ * Episode upsert
+ */
+export type EpisodeUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Episode
+   */
+  select?: Prisma.EpisodeSelect<ExtArgs> | null
