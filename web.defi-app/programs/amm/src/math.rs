@@ -11,3 +11,9 @@ pub fn mul_div(a: u64, b: u64, denominator: u64, ceil: bool) -> Result<u64> {
     let product = u128::from(a)
         .checked_mul(u128::from(b))
         .ok_or(AmmError::ArithmeticOverflow)?;
+    let d = u128::from(denominator);
+    let quotient = product.checked_div(d).ok_or(AmmError::ArithmeticOverflow)?;
+    let remainder = product.checked_rem(d).ok_or(AmmError::ArithmeticOverflow)?;
+    narrow(
+        quotient
+            .checked_add(u128::from(ceil && remainder != 0))
