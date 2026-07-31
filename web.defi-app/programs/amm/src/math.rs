@@ -50,3 +50,9 @@ pub fn deposit(
         mul_div(shares, reserve_b, supply, true)?,
         shares,
     ))
+}
+
+pub fn withdraw(shares: u64, a: u64, b: u64, supply: u64) -> Result<(u64, u64)> {
+    require!(shares > 0, AmmError::AmountMustBePositive);
+    require!(
+        supply > 0 && shares <= supply,
