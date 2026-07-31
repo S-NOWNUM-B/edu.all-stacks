@@ -37,3 +37,9 @@ pub fn deposit(
         let shares = narrow(product.isqrt())?;
         require!(shares > 0, AmmError::ZeroOutput);
         return Ok((a, b, shares));
+    }
+    require!(
+        reserve_a > 0 && reserve_b > 0,
+        AmmError::InsufficientLiquidity
+    );
+    let shares = mul_div(a, supply, reserve_a, false)?.min(mul_div(b, supply, reserve_b, false)?);
