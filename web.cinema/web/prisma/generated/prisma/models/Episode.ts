@@ -1110,3 +1110,77 @@ export interface Prisma__EpisodeClient<T, Null = never, ExtArgs extends runtime.
   /**
    * Attaches a callback for only the rejection of the Promise.
    * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>
+}
+
+
+
+
+/**
+ * Fields of the Episode model
+ */
+export interface EpisodeFieldRefs {
+  readonly id: Prisma.FieldRef<"Episode", 'String'>
+  readonly title: Prisma.FieldRef<"Episode", 'String'>
+  readonly number: Prisma.FieldRef<"Episode", 'Int'>
+  readonly durationSec: Prisma.FieldRef<"Episode", 'Int'>
+  readonly thumbnailUrl: Prisma.FieldRef<"Episode", 'String'>
+  readonly videoUrl: Prisma.FieldRef<"Episode", 'String'>
+  readonly seasonId: Prisma.FieldRef<"Episode", 'String'>
+  readonly createdAt: Prisma.FieldRef<"Episode", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Episode", 'DateTime'>
+}
+    
+
+// Custom InputTypes
+/**
+ * Episode findUnique
+ */
+export type EpisodeFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Episode
+   */
+  select?: Prisma.EpisodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Episode
+   */
+  omit?: Prisma.EpisodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpisodeInclude<ExtArgs> | null
+  /**
+   * Filter, which Episode to fetch.
+   */
+  where: Prisma.EpisodeWhereUniqueInput
+}
+
+/**
+ * Episode findUniqueOrThrow
+ */
+export type EpisodeFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Episode
+   */
+  select?: Prisma.EpisodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Episode
+   */
+  omit?: Prisma.EpisodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpisodeInclude<ExtArgs> | null
+  /**
+   * Filter, which Episode to fetch.
+   */
+  where: Prisma.EpisodeWhereUniqueInput
