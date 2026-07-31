@@ -56,3 +56,10 @@ pub fn withdraw(shares: u64, a: u64, b: u64, supply: u64) -> Result<(u64, u64)> 
     require!(shares > 0, AmmError::AmountMustBePositive);
     require!(
         supply > 0 && shares <= supply,
+        AmmError::InsufficientLiquidity
+    );
+    let out_a = mul_div(shares, a, supply, false)?;
+    let out_b = mul_div(shares, b, supply, false)?;
+    require!(out_a > 0 && out_b > 0, AmmError::ZeroOutput);
+    Ok((out_a, out_b))
+}
