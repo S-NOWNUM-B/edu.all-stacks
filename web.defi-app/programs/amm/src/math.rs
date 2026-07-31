@@ -17,3 +17,10 @@ pub fn mul_div(a: u64, b: u64, denominator: u64, ceil: bool) -> Result<u64> {
     narrow(
         quotient
             .checked_add(u128::from(ceil && remainder != 0))
+            .ok_or(AmmError::ArithmeticOverflow)?,
+    )
+}
+
+pub fn deposit(
+    a: u64,
+    b: u64,
