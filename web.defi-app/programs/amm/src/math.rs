@@ -24,3 +24,9 @@ pub fn mul_div(a: u64, b: u64, denominator: u64, ceil: bool) -> Result<u64> {
 pub fn deposit(
     a: u64,
     b: u64,
+    reserve_a: u64,
+    reserve_b: u64,
+    supply: u64,
+) -> Result<(u64, u64, u64)> {
+    require!(a > 0 && b > 0, AmmError::AmountMustBePositive);
+    if supply == 0 {
