@@ -43,3 +43,10 @@ pub fn deposit(
         AmmError::InsufficientLiquidity
     );
     let shares = mul_div(a, supply, reserve_a, false)?.min(mul_div(b, supply, reserve_b, false)?);
+    require!(shares > 0, AmmError::ZeroOutput);
+    // Округление входа вверх не позволяет размывать долю существующих LP.
+    Ok((
+        mul_div(shares, reserve_a, supply, true)?,
+        mul_div(shares, reserve_b, supply, true)?,
+        shares,
+    ))
