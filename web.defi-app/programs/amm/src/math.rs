@@ -30,3 +30,10 @@ pub fn deposit(
 ) -> Result<(u64, u64, u64)> {
     require!(a > 0 && b > 0, AmmError::AmountMustBePositive);
     if supply == 0 {
+        let product = u128::from(a)
+            .checked_mul(u128::from(b))
+            .ok_or(AmmError::ArithmeticOverflow)?;
+        // Целочисленный корень округляется вниз; максимальное произведение u64 помещается в u128.
+        let shares = narrow(product.isqrt())?;
+        require!(shares > 0, AmmError::ZeroOutput);
+        return Ok((a, b, shares));
