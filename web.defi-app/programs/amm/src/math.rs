@@ -63,3 +63,9 @@ pub fn withdraw(shares: u64, a: u64, b: u64, supply: u64) -> Result<(u64, u64)> 
     require!(out_a > 0 && out_b > 0, AmmError::ZeroOutput);
     Ok((out_a, out_b))
 }
+
+pub fn swap(input: u64, reserve_in: u64, reserve_out: u64) -> Result<u64> {
+    require!(input > 0, AmmError::AmountMustBePositive);
+    require!(
+        reserve_in > 0 && reserve_out > 0,
+        AmmError::InsufficientLiquidity
