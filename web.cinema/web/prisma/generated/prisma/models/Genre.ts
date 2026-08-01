@@ -589,3 +589,69 @@ export interface GenreDelegate<ExtArgs extends runtime.Types.Extensions.Internal
 
   /**
    * Find zero or more Genres that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {GenreFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Genres
+   * const genres = await prisma.genre.findMany()
+   * 
+   * // Get first 10 Genres
+   * const genres = await prisma.genre.findMany({ take: 10 })
+   * 
+   * // Only select the `id`
+   * const genreWithIdOnly = await prisma.genre.findMany({ select: { id: true } })
+   * 
+   */
+  findMany<T extends GenreFindManyArgs>(args?: Prisma.SelectSubset<T, GenreFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+  /**
+   * Create a Genre.
+   * @param {GenreCreateArgs} args - Arguments to create a Genre.
+   * @example
+   * // Create one Genre
+   * const Genre = await prisma.genre.create({
+   *   data: {
+   *     // ... data to create a Genre
+   *   }
+   * })
+   * 
+   */
+  create<T extends GenreCreateArgs>(args: Prisma.SelectSubset<T, GenreCreateArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Create many Genres.
+   * @param {GenreCreateManyArgs} args - Arguments to create many Genres.
+   * @example
+   * // Create many Genres
+   * const genre = await prisma.genre.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany<T extends GenreCreateManyArgs>(args?: Prisma.SelectSubset<T, GenreCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Create many Genres and returns the data saved in the database.
+   * @param {GenreCreateManyAndReturnArgs} args - Arguments to create many Genres.
+   * @example
+   * // Create many Genres
+   * const genre = await prisma.genre.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Genres and only return the `id`
+   * const genreWithIdOnly = await prisma.genre.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
