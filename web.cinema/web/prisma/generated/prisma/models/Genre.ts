@@ -392,3 +392,69 @@ export type GenreUpdateWithWhereUniqueWithoutSeriesInput = {
   data: Prisma.XOR<Prisma.GenreUpdateWithoutSeriesInput, Prisma.GenreUncheckedUpdateWithoutSeriesInput>
 }
 
+export type GenreUpdateManyWithWhereWithoutSeriesInput = {
+  where: Prisma.GenreScalarWhereInput
+  data: Prisma.XOR<Prisma.GenreUpdateManyMutationInput, Prisma.GenreUncheckedUpdateManyWithoutSeriesInput>
+}
+
+export type GenreScalarWhereInput = {
+  AND?: Prisma.GenreScalarWhereInput | Prisma.GenreScalarWhereInput[]
+  OR?: Prisma.GenreScalarWhereInput[]
+  NOT?: Prisma.GenreScalarWhereInput | Prisma.GenreScalarWhereInput[]
+  id?: Prisma.StringFilter<"Genre"> | string
+  name?: Prisma.StringFilter<"Genre"> | string
+  slug?: Prisma.StringFilter<"Genre"> | string
+  createdAt?: Prisma.DateTimeFilter<"Genre"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Genre"> | Date | string
+}
+
+export type GenreUpdateWithoutSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type GenreUncheckedUpdateWithoutSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type GenreUncheckedUpdateManyWithoutSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type GenreCountOutputType
+ */
+
+export type GenreCountOutputType = {
+  series: number
+}
+
+export type GenreCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  series?: boolean | GenreCountOutputTypeCountSeriesArgs
+}
+
+/**
+ * GenreCountOutputType without action
+ */
+export type GenreCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GenreCountOutputType
+   */
+  select?: Prisma.GenreCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * GenreCountOutputType without action
+ */
