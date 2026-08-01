@@ -69,3 +69,10 @@ pub fn swap(input: u64, reserve_in: u64, reserve_out: u64) -> Result<u64> {
     require!(
         reserve_in > 0 && reserve_out > 0,
         AmmError::InsufficientLiquidity
+    );
+    let net = mul_div(input, 10_000 - u64::from(FEE_BPS), 10_000, false)?;
+    let denominator = u128::from(reserve_in)
+        .checked_add(u128::from(net))
+        .ok_or(AmmError::ArithmeticOverflow)?;
+    let output = narrow(
+        u128::from(reserve_out)
