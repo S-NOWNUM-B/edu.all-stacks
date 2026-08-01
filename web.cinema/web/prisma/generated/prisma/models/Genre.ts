@@ -129,3 +129,69 @@ export type GetGenreAggregateType<T extends GenreAggregateArgs> = {
     ? T[P] extends true
       ? number
       : Prisma.GetScalarType<T[P], AggregateGenre[P]>
+    : Prisma.GetScalarType<T[P], AggregateGenre[P]>
+}
+
+
+
+
+export type GenreGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GenreWhereInput
+  orderBy?: Prisma.GenreOrderByWithAggregationInput | Prisma.GenreOrderByWithAggregationInput[]
+  by: Prisma.GenreScalarFieldEnum[] | Prisma.GenreScalarFieldEnum
+  having?: Prisma.GenreScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: GenreCountAggregateInputType | true
+  _min?: GenreMinAggregateInputType
+  _max?: GenreMaxAggregateInputType
+}
+
+export type GenreGroupByOutputType = {
+  id: string
+  name: string
+  slug: string
+  createdAt: Date
+  updatedAt: Date
+  _count: GenreCountAggregateOutputType | null
+  _min: GenreMinAggregateOutputType | null
+  _max: GenreMaxAggregateOutputType | null
+}
+
+export type GetGenreGroupByPayload<T extends GenreGroupByArgs> = Prisma.PrismaPromise<
+  Array<
+    Prisma.PickEnumerable<GenreGroupByOutputType, T['by']> &
+      {
+        [P in ((keyof T) & (keyof GenreGroupByOutputType))]: P extends '_count'
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType<T[P], GenreGroupByOutputType[P]>
+          : Prisma.GetScalarType<T[P], GenreGroupByOutputType[P]>
+      }
+    >
+  >
+
+
+
+export type GenreWhereInput = {
+  AND?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
+  OR?: Prisma.GenreWhereInput[]
+  NOT?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
+  id?: Prisma.StringFilter<"Genre"> | string
+  name?: Prisma.StringFilter<"Genre"> | string
+  slug?: Prisma.StringFilter<"Genre"> | string
+  createdAt?: Prisma.DateTimeFilter<"Genre"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Genre"> | Date | string
+  series?: Prisma.SeriesListRelationFilter
+}
+
+export type GenreOrderByWithRelationInput = {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  series?: Prisma.SeriesOrderByRelationAggregateInput
+}
+
+export type GenreWhereUniqueInput = Prisma.AtLeast<{
