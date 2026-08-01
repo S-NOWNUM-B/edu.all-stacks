@@ -76,3 +76,10 @@ pub fn swap(input: u64, reserve_in: u64, reserve_out: u64) -> Result<u64> {
         .ok_or(AmmError::ArithmeticOverflow)?;
     let output = narrow(
         u128::from(reserve_out)
+            .checked_mul(u128::from(net))
+            .and_then(|n| n.checked_div(denominator))
+            .ok_or(AmmError::ArithmeticOverflow)?,
+    )?;
+    require!(output > 0, AmmError::ZeroOutput);
+    Ok(output)
+}
