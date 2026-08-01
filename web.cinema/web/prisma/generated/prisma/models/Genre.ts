@@ -720,3 +720,69 @@ export interface GenreDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * 
    */
   updateMany<T extends GenreUpdateManyArgs>(args: Prisma.SelectSubset<T, GenreUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Genres and returns the data updated in the database.
+   * @param {GenreUpdateManyAndReturnArgs} args - Arguments to update many Genres.
+   * @example
+   * // Update many Genres
+   * const genre = await prisma.genre.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Genres and only return the `id`
+   * const genreWithIdOnly = await prisma.genre.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends GenreUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, GenreUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Create or update one Genre.
+   * @param {GenreUpsertArgs} args - Arguments to update or create a Genre.
+   * @example
+   * // Update or create a Genre
+   * const genre = await prisma.genre.upsert({
+   *   create: {
+   *     // ... data to create a Genre
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Genre we want to update
+   *   }
+   * })
+   */
+  upsert<T extends GenreUpsertArgs>(args: Prisma.SelectSubset<T, GenreUpsertArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+  /**
+   * Count the number of Genres.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {GenreCountArgs} args - Arguments to filter Genres to count.
+   * @example
+   * // Count the number of Genres
+   * const count = await prisma.genre.count({
+   *   where: {
+   *     // ... the filter for the Genres we want to count
+   *   }
+   * })
+  **/
+  count<T extends GenreCountArgs>(
+    args?: Prisma.Subset<T, GenreCountArgs>,
