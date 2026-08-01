@@ -195,3 +195,68 @@ export type GenreOrderByWithRelationInput = {
 }
 
 export type GenreWhereUniqueInput = Prisma.AtLeast<{
+  id?: string
+  slug?: string
+  AND?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
+  OR?: Prisma.GenreWhereInput[]
+  NOT?: Prisma.GenreWhereInput | Prisma.GenreWhereInput[]
+  name?: Prisma.StringFilter<"Genre"> | string
+  createdAt?: Prisma.DateTimeFilter<"Genre"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Genre"> | Date | string
+  series?: Prisma.SeriesListRelationFilter
+}, "id" | "slug">
+
+export type GenreOrderByWithAggregationInput = {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.GenreCountOrderByAggregateInput
+  _max?: Prisma.GenreMaxOrderByAggregateInput
+  _min?: Prisma.GenreMinOrderByAggregateInput
+}
+
+export type GenreScalarWhereWithAggregatesInput = {
+  AND?: Prisma.GenreScalarWhereWithAggregatesInput | Prisma.GenreScalarWhereWithAggregatesInput[]
+  OR?: Prisma.GenreScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.GenreScalarWhereWithAggregatesInput | Prisma.GenreScalarWhereWithAggregatesInput[]
+  id?: Prisma.StringWithAggregatesFilter<"Genre"> | string
+  name?: Prisma.StringWithAggregatesFilter<"Genre"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"Genre"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Genre"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Genre"> | Date | string
+}
+
+export type GenreCreateInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  series?: Prisma.SeriesCreateNestedManyWithoutGenresInput
+}
+
+export type GenreUncheckedCreateInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  series?: Prisma.SeriesUncheckedCreateNestedManyWithoutGenresInput
+}
+
+export type GenreUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  series?: Prisma.SeriesUpdateManyWithoutGenresNestedInput
+}
+
+export type GenreUncheckedUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
