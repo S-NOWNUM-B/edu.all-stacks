@@ -655,3 +655,68 @@ export interface GenreDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * Read more here: https://pris.ly/d/null-undefined
    * 
    */
+  createManyAndReturn<T extends GenreCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, GenreCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Delete a Genre.
+   * @param {GenreDeleteArgs} args - Arguments to delete one Genre.
+   * @example
+   * // Delete one Genre
+   * const Genre = await prisma.genre.delete({
+   *   where: {
+   *     // ... filter to delete one Genre
+   *   }
+   * })
+   * 
+   */
+  delete<T extends GenreDeleteArgs>(args: Prisma.SelectSubset<T, GenreDeleteArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Update one Genre.
+   * @param {GenreUpdateArgs} args - Arguments to update one Genre.
+   * @example
+   * // Update one Genre
+   * const genre = await prisma.genre.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update<T extends GenreUpdateArgs>(args: Prisma.SelectSubset<T, GenreUpdateArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Delete zero or more Genres.
+   * @param {GenreDeleteManyArgs} args - Arguments to filter Genres to delete.
+   * @example
+   * // Delete a few Genres
+   * const { count } = await prisma.genre.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany<T extends GenreDeleteManyArgs>(args?: Prisma.SelectSubset<T, GenreDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Genres.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {GenreUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Genres
+   * const genre = await prisma.genre.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany<T extends GenreUpdateManyArgs>(args: Prisma.SelectSubset<T, GenreUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
