@@ -523,3 +523,69 @@ export type $GenrePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type GenreGetPayload<S extends boolean | null | undefined | GenreDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$GenrePayload, S>
 
 export type GenreCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<GenreFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+    select?: GenreCountAggregateInputType | true
+  }
+
+export interface GenreDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Genre'], meta: { name: 'Genre' } }
+  /**
+   * Find zero or one Genre that matches the filter.
+   * @param {GenreFindUniqueArgs} args - Arguments to find a Genre
+   * @example
+   * // Get one Genre
+   * const genre = await prisma.genre.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique<T extends GenreFindUniqueArgs>(args: Prisma.SelectSubset<T, GenreFindUniqueArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find one Genre that matches the filter or throw an error with `error.code='P2025'`
+   * if no matches were found.
+   * @param {GenreFindUniqueOrThrowArgs} args - Arguments to find a Genre
+   * @example
+   * // Get one Genre
+   * const genre = await prisma.genre.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow<T extends GenreFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, GenreFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Genre that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {GenreFindFirstArgs} args - Arguments to find a Genre
+   * @example
+   * // Get one Genre
+   * const genre = await prisma.genre.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst<T extends GenreFindFirstArgs>(args?: Prisma.SelectSubset<T, GenreFindFirstArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Genre that matches the filter or
+   * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {GenreFindFirstOrThrowArgs} args - Arguments to find a Genre
+   * @example
+   * // Get one Genre
+   * const genre = await prisma.genre.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow<T extends GenreFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, GenreFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__GenreClient<runtime.Types.Result.GetResult<Prisma.$GenrePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find zero or more Genres that matches the filter.
