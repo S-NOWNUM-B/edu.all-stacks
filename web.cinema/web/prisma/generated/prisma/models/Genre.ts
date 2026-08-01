@@ -326,3 +326,69 @@ export type GenreCreateNestedManyWithoutSeriesInput = {
   create?: Prisma.XOR<Prisma.GenreCreateWithoutSeriesInput, Prisma.GenreUncheckedCreateWithoutSeriesInput> | Prisma.GenreCreateWithoutSeriesInput[] | Prisma.GenreUncheckedCreateWithoutSeriesInput[]
   connectOrCreate?: Prisma.GenreCreateOrConnectWithoutSeriesInput | Prisma.GenreCreateOrConnectWithoutSeriesInput[]
   connect?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+}
+
+export type GenreUncheckedCreateNestedManyWithoutSeriesInput = {
+  create?: Prisma.XOR<Prisma.GenreCreateWithoutSeriesInput, Prisma.GenreUncheckedCreateWithoutSeriesInput> | Prisma.GenreCreateWithoutSeriesInput[] | Prisma.GenreUncheckedCreateWithoutSeriesInput[]
+  connectOrCreate?: Prisma.GenreCreateOrConnectWithoutSeriesInput | Prisma.GenreCreateOrConnectWithoutSeriesInput[]
+  connect?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+}
+
+export type GenreUpdateManyWithoutSeriesNestedInput = {
+  create?: Prisma.XOR<Prisma.GenreCreateWithoutSeriesInput, Prisma.GenreUncheckedCreateWithoutSeriesInput> | Prisma.GenreCreateWithoutSeriesInput[] | Prisma.GenreUncheckedCreateWithoutSeriesInput[]
+  connectOrCreate?: Prisma.GenreCreateOrConnectWithoutSeriesInput | Prisma.GenreCreateOrConnectWithoutSeriesInput[]
+  upsert?: Prisma.GenreUpsertWithWhereUniqueWithoutSeriesInput | Prisma.GenreUpsertWithWhereUniqueWithoutSeriesInput[]
+  set?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  disconnect?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  delete?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  connect?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  update?: Prisma.GenreUpdateWithWhereUniqueWithoutSeriesInput | Prisma.GenreUpdateWithWhereUniqueWithoutSeriesInput[]
+  updateMany?: Prisma.GenreUpdateManyWithWhereWithoutSeriesInput | Prisma.GenreUpdateManyWithWhereWithoutSeriesInput[]
+  deleteMany?: Prisma.GenreScalarWhereInput | Prisma.GenreScalarWhereInput[]
+}
+
+export type GenreUncheckedUpdateManyWithoutSeriesNestedInput = {
+  create?: Prisma.XOR<Prisma.GenreCreateWithoutSeriesInput, Prisma.GenreUncheckedCreateWithoutSeriesInput> | Prisma.GenreCreateWithoutSeriesInput[] | Prisma.GenreUncheckedCreateWithoutSeriesInput[]
+  connectOrCreate?: Prisma.GenreCreateOrConnectWithoutSeriesInput | Prisma.GenreCreateOrConnectWithoutSeriesInput[]
+  upsert?: Prisma.GenreUpsertWithWhereUniqueWithoutSeriesInput | Prisma.GenreUpsertWithWhereUniqueWithoutSeriesInput[]
+  set?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  disconnect?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  delete?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  connect?: Prisma.GenreWhereUniqueInput | Prisma.GenreWhereUniqueInput[]
+  update?: Prisma.GenreUpdateWithWhereUniqueWithoutSeriesInput | Prisma.GenreUpdateWithWhereUniqueWithoutSeriesInput[]
+  updateMany?: Prisma.GenreUpdateManyWithWhereWithoutSeriesInput | Prisma.GenreUpdateManyWithWhereWithoutSeriesInput[]
+  deleteMany?: Prisma.GenreScalarWhereInput | Prisma.GenreScalarWhereInput[]
+}
+
+export type GenreCreateWithoutSeriesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type GenreUncheckedCreateWithoutSeriesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type GenreCreateOrConnectWithoutSeriesInput = {
+  where: Prisma.GenreWhereUniqueInput
+  create: Prisma.XOR<Prisma.GenreCreateWithoutSeriesInput, Prisma.GenreUncheckedCreateWithoutSeriesInput>
+}
+
+export type GenreUpsertWithWhereUniqueWithoutSeriesInput = {
+  where: Prisma.GenreWhereUniqueInput
+  update: Prisma.XOR<Prisma.GenreUpdateWithoutSeriesInput, Prisma.GenreUncheckedUpdateWithoutSeriesInput>
+  create: Prisma.XOR<Prisma.GenreCreateWithoutSeriesInput, Prisma.GenreUncheckedCreateWithoutSeriesInput>
+}
+
+export type GenreUpdateWithWhereUniqueWithoutSeriesInput = {
+  where: Prisma.GenreWhereUniqueInput
+  data: Prisma.XOR<Prisma.GenreUpdateWithoutSeriesInput, Prisma.GenreUncheckedUpdateWithoutSeriesInput>
+}
+
