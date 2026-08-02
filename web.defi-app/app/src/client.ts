@@ -27,3 +27,12 @@ export const RPC_URL = "https://api.devnet.solana.com";
 export const rpc = createSolanaRpc(RPC_URL);
 export const explorer = (value: string, type: "tx" | "address" = "tx") =>
   `https://explorer.solana.com/${type}/${value}?cluster=devnet`;
+export const short = (value: string) =>
+  `${value.slice(0, 4)}…${value.slice(-4)}`;
+const SYSTEM = address("11111111111111111111111111111111");
+export type PoolAddresses = Awaited<ReturnType<typeof derivePool>>;
+export async function derivePool(first: string, second: string) {
+  const enc = getAddressEncoder();
+  const sorted = [address(first.trim()), address(second.trim())].sort(
+    (a, b) => {
+      const x = enc.encode(a),
