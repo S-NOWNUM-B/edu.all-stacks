@@ -46,3 +46,13 @@ export async function derivePool(first: string, second: string) {
   const pda = async (seeds: readonly Uint8Array[]) =>
     (
       await getProgramDerivedAddress({
+        programAddress: PROGRAM_ID,
+        seeds: [...seeds],
+      })
+    )[0];
+  const bytes = (a: Address) => new Uint8Array(enc.encode(a));
+  const text = (s: string) => new Uint8Array(getUtf8Encoder().encode(s));
+  const pool = await pda([text("pool"), bytes(mintA), bytes(mintB)]);
+  const [vaultA, vaultB, lpMint] = await Promise.all(
+    ["vault_a", "vault_b", "lp_mint"].map((seed) =>
+      pda([text(seed), bytes(pool)]),
