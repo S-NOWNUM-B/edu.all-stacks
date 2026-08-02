@@ -75,3 +75,13 @@ export async function userAccounts(p: PoolAddresses, owner: Address) {
   );
 }
 export async function ensureAccounts(
+  p: PoolAddresses,
+  signer: TransactionSigner,
+) {
+  return Promise.all(
+    [p.mintA, p.mintB, p.lpMint].map((mint) =>
+      getCreateAssociatedTokenIdempotentInstructionAsync({
+        payer: signer,
+        owner: signer.address,
+        mint,
+        tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
