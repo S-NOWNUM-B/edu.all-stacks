@@ -1180,3 +1180,69 @@ export type GenreCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   data: Prisma.GenreCreateManyInput | Prisma.GenreCreateManyInput[]
   skipDuplicates?: boolean
+}
+
+/**
+ * Genre createManyAndReturn
+ */
+export type GenreCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Genre
+   */
+  select?: Prisma.GenreSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Genre
+   */
+  omit?: Prisma.GenreOmit<ExtArgs> | null
+  /**
+   * The data used to create many Genres.
+   */
+  data: Prisma.GenreCreateManyInput | Prisma.GenreCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Genre update
+ */
+export type GenreUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Genre
+   */
+  select?: Prisma.GenreSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Genre
+   */
+  omit?: Prisma.GenreOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GenreInclude<ExtArgs> | null
+  /**
+   * The data needed to update a Genre.
+   */
+  data: Prisma.XOR<Prisma.GenreUpdateInput, Prisma.GenreUncheckedUpdateInput>
+  /**
+   * Choose, which Genre to update.
+   */
+  where: Prisma.GenreWhereUniqueInput
+}
+
+/**
+ * Genre updateMany
+ */
+export type GenreUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update Genres.
+   */
+  data: Prisma.XOR<Prisma.GenreUpdateManyMutationInput, Prisma.GenreUncheckedUpdateManyInput>
+  /**
+   * Filter which Genres to update
+   */
+  where?: Prisma.GenreWhereInput
+  /**
+   * Limit how many Genres to update.
+   */
+  limit?: number
+}
+
+/**
