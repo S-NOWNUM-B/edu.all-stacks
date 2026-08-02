@@ -94,3 +94,13 @@ export async function ammInstruction(
     "initialize_pool" | "add_liquidity" | "remove_liquidity" | "swap_exact_in",
   p: PoolAddresses,
   user: Address,
+  args: readonly (bigint | boolean)[] = [],
+): Promise<Instruction> {
+  const def = idl.instructions.find((i) => i.name === name)!;
+  const [userA, userB, userLp] = await userAccounts(p, user);
+  const keys: Record<string, Address> = {
+    user,
+    pool: p.pool,
+    mint_a: p.mintA,
+    mint_b: p.mintB,
+    vault_a: p.vaultA,
