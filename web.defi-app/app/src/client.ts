@@ -65,3 +65,13 @@ export async function userAccounts(p: PoolAddresses, owner: Address) {
     [p.mintA, p.mintB, p.lpMint].map(
       async (mint) =>
         (
+          await findAssociatedTokenPda({
+            owner,
+            mint,
+            tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
+          })
+        )[0],
+    ),
+  );
+}
+export async function ensureAccounts(
