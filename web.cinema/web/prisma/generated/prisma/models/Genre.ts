@@ -1246,3 +1246,69 @@ export type GenreUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Genre updateManyAndReturn
+ */
+export type GenreUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Genre
+   */
+  select?: Prisma.GenreSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Genre
+   */
+  omit?: Prisma.GenreOmit<ExtArgs> | null
+  /**
+   * The data used to update Genres.
+   */
+  data: Prisma.XOR<Prisma.GenreUpdateManyMutationInput, Prisma.GenreUncheckedUpdateManyInput>
+  /**
+   * Filter which Genres to update
+   */
+  where?: Prisma.GenreWhereInput
+  /**
+   * Limit how many Genres to update.
+   */
+  limit?: number
+}
+
+/**
+ * Genre upsert
+ */
+export type GenreUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Genre
+   */
+  select?: Prisma.GenreSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Genre
+   */
+  omit?: Prisma.GenreOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GenreInclude<ExtArgs> | null
+  /**
+   * The filter to search for the Genre to update in case it exists.
+   */
+  where: Prisma.GenreWhereUniqueInput
+  /**
+   * In case the Genre found by the `where` argument doesn't exist, create a new Genre with this data.
+   */
+  create: Prisma.XOR<Prisma.GenreCreateInput, Prisma.GenreUncheckedCreateInput>
+  /**
+   * In case the Genre was found with the provided `where` argument, update it with this data.
+   */
+  update: Prisma.XOR<Prisma.GenreUpdateInput, Prisma.GenreUncheckedUpdateInput>
+}
+
+/**
+ * Genre delete
+ */
+export type GenreDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Genre
+   */
+  select?: Prisma.GenreSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Genre
+   */
