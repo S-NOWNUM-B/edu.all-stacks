@@ -56,3 +56,12 @@ export async function derivePool(first: string, second: string) {
   const [vaultA, vaultB, lpMint] = await Promise.all(
     ["vault_a", "vault_b", "lp_mint"].map((seed) =>
       pda([text(seed), bytes(pool)]),
+    ),
+  );
+  return { pool, mintA, mintB, vaultA, vaultB, lpMint };
+}
+export async function userAccounts(p: PoolAddresses, owner: Address) {
+  return Promise.all(
+    [p.mintA, p.mintB, p.lpMint].map(
+      async (mint) =>
+        (
