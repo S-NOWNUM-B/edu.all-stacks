@@ -36,3 +36,13 @@ export async function derivePool(first: string, second: string) {
   const sorted = [address(first.trim()), address(second.trim())].sort(
     (a, b) => {
       const x = enc.encode(a),
+        y = enc.encode(b);
+      for (let i = 0; i < 32; i++) if (x[i] !== y[i]) return x[i] - y[i];
+      return 0;
+    },
+  );
+  const [mintA, mintB] = sorted;
+  if (mintA === mintB) throw new Error("Выберите два разных mint.");
+  const pda = async (seeds: readonly Uint8Array[]) =>
+    (
+      await getProgramDerivedAddress({
