@@ -85,3 +85,12 @@ export async function ensureAccounts(
         owner: signer.address,
         mint,
         tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
+      }),
+    ),
+  );
+}
+export async function ammInstruction(
+  name:
+    "initialize_pool" | "add_liquidity" | "remove_liquidity" | "swap_exact_in",
+  p: PoolAddresses,
+  user: Address,
