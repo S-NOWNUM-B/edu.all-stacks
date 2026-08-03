@@ -181,3 +181,13 @@ export async function loadPool(p: PoolAddresses, owner?: Address) {
         throw new Error("Аккаунты пула не совпадают.");
     });
   }
+  const balance = (i: number) => {
+    if (!raw[i]) return 0n;
+    if (response.value[i]?.owner !== TOKEN_2022_PROGRAM_ADDRESS)
+      throw new Error("Некорректный владелец токен-аккаунта.");
+    return getTokenDecoder().decode(raw[i]!).amount;
+  };
+  return {
+    initialized: !!raw[0],
+    decimalsA: getMintDecoder().decode(raw[1]!).decimals,
+    decimalsB: getMintDecoder().decode(raw[2]!).decimals,
