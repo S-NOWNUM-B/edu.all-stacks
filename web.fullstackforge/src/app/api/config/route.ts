@@ -44,3 +44,13 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({
         success: true,
         data: configs,
+        count: configs.length,
+      });
+    }
+  } catch (error: unknown) {
+    console.error('Ошибка при получении конфигурации:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: error instanceof Error ? error.message : 'Ошибка сервера при получении конфигурации',
+      },
