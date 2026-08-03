@@ -133,3 +133,13 @@ export async function ammInstruction(
             : AccountRole.READONLY_SIGNER
           : "writable" in a && a.writable
             ? AccountRole.WRITABLE
+            : AccountRole.READONLY,
+    })),
+  };
+}
+export async function loadPool(p: PoolAddresses, owner?: Address) {
+  const users = owner ? await userAccounts(p, owner) : [];
+  const keys = [
+    p.pool,
+    p.mintA,
+    p.mintB,
