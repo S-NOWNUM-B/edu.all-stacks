@@ -35,3 +35,12 @@ export async function GET(request: NextRequest) {
       });
     } else {
       // Получить все конфигурации
+      const snapshot = await db.collection(COLLECTIONS.CONFIG).get();
+      const configs = snapshot.docs.map(doc => ({
+        _id: doc.id,
+        ...doc.data(),
+      }));
+      
+      return NextResponse.json({
+        success: true,
+        data: configs,
