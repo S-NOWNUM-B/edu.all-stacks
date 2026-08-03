@@ -172,3 +172,12 @@ export async function loadPool(p: PoolAddresses, owner?: Address) {
     )!.discriminator;
     if (!discriminator.every((v, i) => raw[0]![i] === v))
       throw new Error("Некорректный тип аккаунта пула.");
+    const stored = [p.mintA, p.mintB, p.vaultA, p.vaultB, p.lpMint];
+    stored.forEach((key, i) => {
+      if (
+        getAddressDecoder().decode(raw[0]!.slice(8 + i * 32, 40 + i * 32)) !==
+        key
+      )
+        throw new Error("Аккаунты пула не совпадают.");
+    });
+  }
