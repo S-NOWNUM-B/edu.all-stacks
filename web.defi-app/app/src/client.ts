@@ -143,3 +143,12 @@ export async function loadPool(p: PoolAddresses, owner?: Address) {
     p.pool,
     p.mintA,
     p.mintB,
+    p.vaultA,
+    p.vaultB,
+    p.lpMint,
+    ...users,
+  ];
+  const response = await rpc
+    .getMultipleAccounts(keys, { encoding: "base64", commitment: "confirmed" })
+    .send();
+  const raw = response.value.map((a) =>
