@@ -152,3 +152,13 @@ export async function loadPool(p: PoolAddresses, owner?: Address) {
     .getMultipleAccounts(keys, { encoding: "base64", commitment: "confirmed" })
     .send();
   const raw = response.value.map((a) =>
+    a ? new Uint8Array(getBase64Encoder().encode(a.data[0])) : null,
+  );
+  for (const index of [1, 2]) {
+    if (
+      !raw[index] ||
+      response.value[index]?.owner !== TOKEN_2022_PROGRAM_ADDRESS
+    )
+      throw new Error("Mint не найден или не принадлежит Token-2022.");
+    const mint = getMintDecoder().decode(raw[index]!);
+    if (raw[index]!.length !== 82 || mint.freezeAuthority.__option === "Some")
