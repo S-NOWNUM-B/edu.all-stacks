@@ -63,3 +63,12 @@ export async function GET(request: NextRequest) {
  * POST /api/config
  * Создать или обновить конфигурацию страницы
  */
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const { key, title, subtitle, content } = body;
+
+    // Валидация
+    if (!key || !title || !subtitle || !content) {
+      return NextResponse.json(
+        {
