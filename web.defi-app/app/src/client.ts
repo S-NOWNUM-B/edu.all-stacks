@@ -123,3 +123,13 @@ export async function ammInstruction(
     );
   return {
     programAddress: PROGRAM_ID,
+    data: new Uint8Array(data),
+    accounts: def.accounts.map((a) => ({
+      address: keys[a.name],
+      role:
+        "signer" in a && a.signer
+          ? "writable" in a && a.writable
+            ? AccountRole.WRITABLE_SIGNER
+            : AccountRole.READONLY_SIGNER
+          : "writable" in a && a.writable
+            ? AccountRole.WRITABLE
