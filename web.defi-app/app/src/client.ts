@@ -162,3 +162,13 @@ export async function loadPool(p: PoolAddresses, owner?: Address) {
       throw new Error("Mint не найден или не принадлежит Token-2022.");
     const mint = getMintDecoder().decode(raw[index]!);
     if (raw[index]!.length !== 82 || mint.freezeAuthority.__option === "Some")
+      throw new Error("Поддерживаются только mint без расширений и заморозки.");
+  }
+  if (raw[0]) {
+    if (response.value[0]?.owner !== PROGRAM_ID || raw[0].length !== 171)
+      throw new Error("Некорректный аккаунт пула.");
+    const discriminator = idl.accounts.find(
+      (a) => a.name === "PoolState",
+    )!.discriminator;
+    if (!discriminator.every((v, i) => raw[0]![i] === v))
+      throw new Error("Некорректный тип аккаунта пула.");
