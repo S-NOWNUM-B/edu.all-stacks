@@ -114,3 +114,12 @@ export async function ammInstruction(
   };
   if (args.length !== def.args.length)
     throw new Error("Некорректное число аргументов инструкции.");
+  const data = [...def.discriminator];
+  for (const arg of args)
+    data.push(
+      ...(typeof arg === "boolean"
+        ? [Number(arg)]
+        : getU64Encoder().encode(arg)),
+    );
+  return {
+    programAddress: PROGRAM_ID,
