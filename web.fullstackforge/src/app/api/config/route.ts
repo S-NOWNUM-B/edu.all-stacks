@@ -26,3 +26,12 @@ export async function GET(request: NextRequest) {
           },
           { status: 404 }
         );
+      }
+
+      const doc = snapshot.docs[0];
+      return NextResponse.json({
+        success: true,
+        data: { _id: doc.id, ...doc.data() },
+      });
+    } else {
+      // Получить все конфигурации
