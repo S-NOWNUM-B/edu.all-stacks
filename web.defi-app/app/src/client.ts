@@ -104,3 +104,13 @@ export async function ammInstruction(
     mint_a: p.mintA,
     mint_b: p.mintB,
     vault_a: p.vaultA,
+    vault_b: p.vaultB,
+    lp_mint: p.lpMint,
+    user_a: userA,
+    user_b: userB,
+    user_lp: userLp,
+    token_program: TOKEN_2022_PROGRAM_ADDRESS,
+    system_program: SYSTEM,
+  };
+  if (args.length !== def.args.length)
+    throw new Error("Некорректное число аргументов инструкции.");
