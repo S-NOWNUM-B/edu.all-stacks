@@ -16,3 +16,13 @@ export async function GET(request: NextRequest) {
       const snapshot = await db.collection(COLLECTIONS.CONFIG)
         .where('key', '==', key)
         .limit(1)
+        .get();
+      
+      if (snapshot.empty) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Конфигурация для ключа "${key}" не найдена`,
+          },
+          { status: 404 }
+        );
