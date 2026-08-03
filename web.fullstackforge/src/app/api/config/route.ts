@@ -54,3 +54,12 @@ export async function GET(request: NextRequest) {
         success: false,
         error: error instanceof Error ? error.message : 'Ошибка сервера при получении конфигурации',
       },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * POST /api/config
+ * Создать или обновить конфигурацию страницы
+ */
