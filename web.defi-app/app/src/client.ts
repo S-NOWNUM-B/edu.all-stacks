@@ -191,3 +191,13 @@ export async function loadPool(p: PoolAddresses, owner?: Address) {
     initialized: !!raw[0],
     decimalsA: getMintDecoder().decode(raw[1]!).decimals,
     decimalsB: getMintDecoder().decode(raw[2]!).decimals,
+    reserveA: balance(3),
+    reserveB: balance(4),
+    supply: raw[5] ? getU64Decoder().decode(raw[5]!.slice(36, 44)) : 0n,
+    balanceA: balance(6),
+    balanceB: balance(7),
+    balanceLp: balance(8),
+    slot: response.context.slot,
+  };
+}
+export type PoolSnapshot = Awaited<ReturnType<typeof loadPool>>;
