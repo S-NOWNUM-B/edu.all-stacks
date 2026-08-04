@@ -119,3 +119,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       data: { _id: updatedDoc.id, ...updatedDoc.data() },
+      message: 'Конфигурация успешно обновлена',
+    });
+  } catch (error: unknown) {
+    console.error('Ошибка при обновлении конфигурации:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: error instanceof Error ? error.message : 'Ошибка сервера при обновлении конфигурации',
+      },
