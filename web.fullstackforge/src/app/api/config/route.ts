@@ -147,3 +147,12 @@ export async function PUT(request: NextRequest) {
         {
           success: false,
           error: 'Ключ конфигурации обязателен',
+        },
+        { status: 400 }
+      );
+    }
+
+    const snapshot = await db.collection(COLLECTIONS.CONFIG)
+      .where('key', '==', key)
+      .limit(1)
+      .get();
