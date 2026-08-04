@@ -110,3 +110,12 @@ export async function POST(request: NextRequest) {
     } else {
       // Обновляем существующую
       const doc = snapshot.docs[0];
+      await doc.ref.update(configData);
+      docRef = doc.ref;
+    }
+
+    const updatedDoc = await docRef.get();
+
+    return NextResponse.json({
+      success: true,
+      data: { _id: updatedDoc.id, ...updatedDoc.data() },
