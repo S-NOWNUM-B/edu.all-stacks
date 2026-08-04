@@ -91,3 +91,12 @@ export async function POST(request: NextRequest) {
 
     // Проверяем, существует ли конфигурация с таким ключом
     const snapshot = await db.collection(COLLECTIONS.CONFIG)
+      .where('key', '==', key)
+      .limit(1)
+      .get();
+
+    const configData = {
+      key,
+      title,
+      subtitle,
+      content,
