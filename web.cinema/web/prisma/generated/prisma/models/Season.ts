@@ -143,3 +143,76 @@ export type SeasonAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: SeasonMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: SeasonMaxAggregateInputType
+}
+
+export type GetSeasonAggregateType<T extends SeasonAggregateArgs> = {
+      [P in keyof T & keyof AggregateSeason]: P extends '_count' | 'count'
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType<T[P], AggregateSeason[P]>
+    : Prisma.GetScalarType<T[P], AggregateSeason[P]>
+}
+
+
+
+
+export type SeasonGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SeasonWhereInput
+  orderBy?: Prisma.SeasonOrderByWithAggregationInput | Prisma.SeasonOrderByWithAggregationInput[]
+  by: Prisma.SeasonScalarFieldEnum[] | Prisma.SeasonScalarFieldEnum
+  having?: Prisma.SeasonScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: SeasonCountAggregateInputType | true
+  _avg?: SeasonAvgAggregateInputType
+  _sum?: SeasonSumAggregateInputType
+  _min?: SeasonMinAggregateInputType
+  _max?: SeasonMaxAggregateInputType
+}
+
+export type SeasonGroupByOutputType = {
+  id: string
+  number: number
+  seriesId: string
+  createdAt: Date
+  updatedAt: Date
+  _count: SeasonCountAggregateOutputType | null
+  _avg: SeasonAvgAggregateOutputType | null
+  _sum: SeasonSumAggregateOutputType | null
+  _min: SeasonMinAggregateOutputType | null
+  _max: SeasonMaxAggregateOutputType | null
+}
+
+export type GetSeasonGroupByPayload<T extends SeasonGroupByArgs> = Prisma.PrismaPromise<
+  Array<
+    Prisma.PickEnumerable<SeasonGroupByOutputType, T['by']> &
+      {
+        [P in ((keyof T) & (keyof SeasonGroupByOutputType))]: P extends '_count'
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType<T[P], SeasonGroupByOutputType[P]>
+          : Prisma.GetScalarType<T[P], SeasonGroupByOutputType[P]>
+      }
+    >
+  >
+
+
+
+export type SeasonWhereInput = {
+  AND?: Prisma.SeasonWhereInput | Prisma.SeasonWhereInput[]
+  OR?: Prisma.SeasonWhereInput[]
+  NOT?: Prisma.SeasonWhereInput | Prisma.SeasonWhereInput[]
+  id?: Prisma.StringFilter<"Season"> | string
+  number?: Prisma.IntFilter<"Season"> | number
+  seriesId?: Prisma.StringFilter<"Season"> | string
+  createdAt?: Prisma.DateTimeFilter<"Season"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Season"> | Date | string
