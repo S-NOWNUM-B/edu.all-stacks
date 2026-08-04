@@ -82,3 +82,12 @@ export async function POST(request: NextRequest) {
     if (!['home', 'about', 'contact'].includes(key)) {
       return NextResponse.json(
         {
+          success: false,
+          error: 'Ключ должен быть одним из: home, about, contact',
+        },
+        { status: 400 }
+      );
+    }
+
+    // Проверяем, существует ли конфигурация с таким ключом
+    const snapshot = await db.collection(COLLECTIONS.CONFIG)
