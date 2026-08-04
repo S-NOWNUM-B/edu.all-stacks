@@ -72,3 +72,13 @@ export async function POST(request: NextRequest) {
     if (!key || !title || !subtitle || !content) {
       return NextResponse.json(
         {
+          success: false,
+          error: 'Все поля (key, title, subtitle, content) обязательны',
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!['home', 'about', 'contact'].includes(key)) {
+      return NextResponse.json(
+        {
