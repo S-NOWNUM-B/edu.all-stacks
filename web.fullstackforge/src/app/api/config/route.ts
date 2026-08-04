@@ -175,3 +175,12 @@ export async function PUT(request: NextRequest) {
     if (content !== undefined) updateData.content = content;
 
     const docRef = snapshot.docs[0].ref;
+    await docRef.update(updateData);
+    const updatedDoc = await docRef.get();
+
+    return NextResponse.json({
+      success: true,
+      data: { _id: updatedDoc.id, ...updatedDoc.data() },
+      message: 'Конфигурация успешно обновлена',
+    });
+  } catch (error: unknown) {
