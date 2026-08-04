@@ -100,3 +100,13 @@ export async function POST(request: NextRequest) {
       title,
       subtitle,
       content,
+      updatedAt: new Date().toISOString(),
+    };
+
+    let docRef;
+    if (snapshot.empty) {
+      // Создаём новую конфигурацию
+      docRef = await db.collection(COLLECTIONS.CONFIG).add(configData);
+    } else {
+      // Обновляем существующую
+      const doc = snapshot.docs[0];
