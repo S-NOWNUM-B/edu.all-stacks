@@ -128,3 +128,13 @@ export async function POST(request: NextRequest) {
         success: false,
         error: error instanceof Error ? error.message : 'Ошибка сервера при обновлении конфигурации',
       },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * PUT /api/config
+ * Обновить существующую конфигурацию
+ */
+export async function PUT(request: NextRequest) {
