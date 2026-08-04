@@ -138,3 +138,12 @@ export async function POST(request: NextRequest) {
  * Обновить существующую конфигурацию
  */
 export async function PUT(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const { key, title, subtitle, content } = body;
+
+    if (!key) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Ключ конфигурации обязателен',
