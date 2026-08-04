@@ -156,3 +156,13 @@ export async function PUT(request: NextRequest) {
       .where('key', '==', key)
       .limit(1)
       .get();
+
+    if (snapshot.empty) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Конфигурация не найдена',
+        },
+        { status: 404 }
+      );
+    }
