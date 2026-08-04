@@ -184,3 +184,13 @@ export async function PUT(request: NextRequest) {
       message: 'Конфигурация успешно обновлена',
     });
   } catch (error: unknown) {
+    console.error('Ошибка при обновлении конфигурации:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: error instanceof Error ? error.message : 'Ошибка сервера при обновлении конфигурации',
+      },
+      { status: 500 }
+    );
+  }
+}
