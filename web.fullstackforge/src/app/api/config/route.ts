@@ -166,3 +166,12 @@ export async function PUT(request: NextRequest) {
         { status: 404 }
       );
     }
+
+    const updateData: Record<string, unknown> = {
+      updatedAt: new Date().toISOString(),
+    };
+    if (title !== undefined) updateData.title = title;
+    if (subtitle !== undefined) updateData.subtitle = subtitle;
+    if (content !== undefined) updateData.content = content;
+
+    const docRef = snapshot.docs[0].ref;
