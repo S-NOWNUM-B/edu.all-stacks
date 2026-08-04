@@ -216,3 +216,75 @@ export type SeasonWhereInput = {
   seriesId?: Prisma.StringFilter<"Season"> | string
   createdAt?: Prisma.DateTimeFilter<"Season"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Season"> | Date | string
+  series?: Prisma.XOR<Prisma.SeriesScalarRelationFilter, Prisma.SeriesWhereInput>
+  episodes?: Prisma.EpisodeListRelationFilter
+}
+
+export type SeasonOrderByWithRelationInput = {
+  id?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  series?: Prisma.SeriesOrderByWithRelationInput
+  episodes?: Prisma.EpisodeOrderByRelationAggregateInput
+}
+
+export type SeasonWhereUniqueInput = Prisma.AtLeast<{
+  id?: string
+  AND?: Prisma.SeasonWhereInput | Prisma.SeasonWhereInput[]
+  OR?: Prisma.SeasonWhereInput[]
+  NOT?: Prisma.SeasonWhereInput | Prisma.SeasonWhereInput[]
+  number?: Prisma.IntFilter<"Season"> | number
+  seriesId?: Prisma.StringFilter<"Season"> | string
+  createdAt?: Prisma.DateTimeFilter<"Season"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Season"> | Date | string
+  series?: Prisma.XOR<Prisma.SeriesScalarRelationFilter, Prisma.SeriesWhereInput>
+  episodes?: Prisma.EpisodeListRelationFilter
+}, "id">
+
+export type SeasonOrderByWithAggregationInput = {
+  id?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.SeasonCountOrderByAggregateInput
+  _avg?: Prisma.SeasonAvgOrderByAggregateInput
+  _max?: Prisma.SeasonMaxOrderByAggregateInput
+  _min?: Prisma.SeasonMinOrderByAggregateInput
+  _sum?: Prisma.SeasonSumOrderByAggregateInput
+}
+
+export type SeasonScalarWhereWithAggregatesInput = {
+  AND?: Prisma.SeasonScalarWhereWithAggregatesInput | Prisma.SeasonScalarWhereWithAggregatesInput[]
+  OR?: Prisma.SeasonScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.SeasonScalarWhereWithAggregatesInput | Prisma.SeasonScalarWhereWithAggregatesInput[]
+  id?: Prisma.StringWithAggregatesFilter<"Season"> | string
+  number?: Prisma.IntWithAggregatesFilter<"Season"> | number
+  seriesId?: Prisma.StringWithAggregatesFilter<"Season"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Season"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Season"> | Date | string
+}
+
+export type SeasonCreateInput = {
+  id?: string
+  number: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  series: Prisma.SeriesCreateNestedOneWithoutSeasonsInput
+  episodes?: Prisma.EpisodeCreateNestedManyWithoutSeasonInput
+}
+
+export type SeasonUncheckedCreateInput = {
+  id?: string
+  number: number
+  seriesId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  episodes?: Prisma.EpisodeUncheckedCreateNestedManyWithoutSeasonInput
+}
+
+export type SeasonUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
