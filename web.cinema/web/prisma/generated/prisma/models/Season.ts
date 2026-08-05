@@ -797,3 +797,76 @@ export interface SeasonDelegate<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * Delete a Season.
    * @param {SeasonDeleteArgs} args - Arguments to delete one Season.
+   * @example
+   * // Delete one Season
+   * const Season = await prisma.season.delete({
+   *   where: {
+   *     // ... filter to delete one Season
+   *   }
+   * })
+   * 
+   */
+  delete<T extends SeasonDeleteArgs>(args: Prisma.SelectSubset<T, SeasonDeleteArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Update one Season.
+   * @param {SeasonUpdateArgs} args - Arguments to update one Season.
+   * @example
+   * // Update one Season
+   * const season = await prisma.season.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update<T extends SeasonUpdateArgs>(args: Prisma.SelectSubset<T, SeasonUpdateArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Delete zero or more Seasons.
+   * @param {SeasonDeleteManyArgs} args - Arguments to filter Seasons to delete.
+   * @example
+   * // Delete a few Seasons
+   * const { count } = await prisma.season.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany<T extends SeasonDeleteManyArgs>(args?: Prisma.SelectSubset<T, SeasonDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Seasons.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeasonUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Seasons
+   * const season = await prisma.season.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany<T extends SeasonUpdateManyArgs>(args: Prisma.SelectSubset<T, SeasonUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Seasons and returns the data updated in the database.
+   * @param {SeasonUpdateManyAndReturnArgs} args - Arguments to update many Seasons.
+   * @example
+   * // Update many Seasons
+   * const season = await prisma.season.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
