@@ -579,3 +579,76 @@ export type SeasonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
 export type SeasonCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the SeasonCountOutputType
+   */
+  select?: Prisma.SeasonCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SeasonCountOutputType without action
+ */
+export type SeasonCountOutputTypeCountEpisodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EpisodeWhereInput
+}
+
+
+export type SeasonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  number?: boolean
+  seriesId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  series?: boolean | Prisma.SeriesDefaultArgs<ExtArgs>
+  episodes?: boolean | Prisma.Season$episodesArgs<ExtArgs>
+  _count?: boolean | Prisma.SeasonCountOutputTypeDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["season"]>
+
+export type SeasonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  number?: boolean
+  seriesId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  series?: boolean | Prisma.SeriesDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["season"]>
+
+export type SeasonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  number?: boolean
+  seriesId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  series?: boolean | Prisma.SeriesDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["season"]>
+
+export type SeasonSelectScalar = {
+  id?: boolean
+  number?: boolean
+  seriesId?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}
+
+export type SeasonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "seriesId" | "createdAt" | "updatedAt", ExtArgs["result"]["season"]>
+export type SeasonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  series?: boolean | Prisma.SeriesDefaultArgs<ExtArgs>
+  episodes?: boolean | Prisma.Season$episodesArgs<ExtArgs>
+  _count?: boolean | Prisma.SeasonCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type SeasonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  series?: boolean | Prisma.SeriesDefaultArgs<ExtArgs>
+}
+export type SeasonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  series?: boolean | Prisma.SeriesDefaultArgs<ExtArgs>
+}
+
+export type $SeasonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "Season"
+  objects: {
+    series: Prisma.$SeriesPayload<ExtArgs>
+    episodes: Prisma.$EpisodePayload<ExtArgs>[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult<{
+    id: string
+    number: number
+    seriesId: string
+    createdAt: Date
