@@ -288,3 +288,76 @@ export type SeasonUncheckedCreateInput = {
 export type SeasonUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  series?: Prisma.SeriesUpdateOneRequiredWithoutSeasonsNestedInput
+  episodes?: Prisma.EpisodeUpdateManyWithoutSeasonNestedInput
+}
+
+export type SeasonUncheckedUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  seriesId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  episodes?: Prisma.EpisodeUncheckedUpdateManyWithoutSeasonNestedInput
+}
+
+export type SeasonCreateManyInput = {
+  id?: string
+  number: number
+  seriesId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SeasonUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SeasonUncheckedUpdateManyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  seriesId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SeasonScalarRelationFilter = {
+  is?: Prisma.SeasonWhereInput
+  isNot?: Prisma.SeasonWhereInput
+}
+
+export type SeasonCountOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type SeasonAvgOrderByAggregateInput = {
+  number?: Prisma.SortOrder
+}
+
+export type SeasonMaxOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type SeasonMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  seriesId?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type SeasonSumOrderByAggregateInput = {
+  number?: Prisma.SortOrder
