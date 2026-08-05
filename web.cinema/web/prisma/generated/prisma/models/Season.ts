@@ -361,3 +361,76 @@ export type SeasonMinOrderByAggregateInput = {
 
 export type SeasonSumOrderByAggregateInput = {
   number?: Prisma.SortOrder
+}
+
+export type SeasonListRelationFilter = {
+  every?: Prisma.SeasonWhereInput
+  some?: Prisma.SeasonWhereInput
+  none?: Prisma.SeasonWhereInput
+}
+
+export type SeasonOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type SeasonCreateNestedOneWithoutEpisodesInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutEpisodesInput, Prisma.SeasonUncheckedCreateWithoutEpisodesInput>
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutEpisodesInput
+  connect?: Prisma.SeasonWhereUniqueInput
+}
+
+export type SeasonUpdateOneRequiredWithoutEpisodesNestedInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutEpisodesInput, Prisma.SeasonUncheckedCreateWithoutEpisodesInput>
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutEpisodesInput
+  upsert?: Prisma.SeasonUpsertWithoutEpisodesInput
+  connect?: Prisma.SeasonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SeasonUpdateToOneWithWhereWithoutEpisodesInput, Prisma.SeasonUpdateWithoutEpisodesInput>, Prisma.SeasonUncheckedUpdateWithoutEpisodesInput>
+}
+
+export type SeasonCreateNestedManyWithoutSeriesInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutSeriesInput, Prisma.SeasonUncheckedCreateWithoutSeriesInput> | Prisma.SeasonCreateWithoutSeriesInput[] | Prisma.SeasonUncheckedCreateWithoutSeriesInput[]
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutSeriesInput | Prisma.SeasonCreateOrConnectWithoutSeriesInput[]
+  createMany?: Prisma.SeasonCreateManySeriesInputEnvelope
+  connect?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+}
+
+export type SeasonUncheckedCreateNestedManyWithoutSeriesInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutSeriesInput, Prisma.SeasonUncheckedCreateWithoutSeriesInput> | Prisma.SeasonCreateWithoutSeriesInput[] | Prisma.SeasonUncheckedCreateWithoutSeriesInput[]
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutSeriesInput | Prisma.SeasonCreateOrConnectWithoutSeriesInput[]
+  createMany?: Prisma.SeasonCreateManySeriesInputEnvelope
+  connect?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+}
+
+export type SeasonUpdateManyWithoutSeriesNestedInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutSeriesInput, Prisma.SeasonUncheckedCreateWithoutSeriesInput> | Prisma.SeasonCreateWithoutSeriesInput[] | Prisma.SeasonUncheckedCreateWithoutSeriesInput[]
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutSeriesInput | Prisma.SeasonCreateOrConnectWithoutSeriesInput[]
+  upsert?: Prisma.SeasonUpsertWithWhereUniqueWithoutSeriesInput | Prisma.SeasonUpsertWithWhereUniqueWithoutSeriesInput[]
+  createMany?: Prisma.SeasonCreateManySeriesInputEnvelope
+  set?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  disconnect?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  delete?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  connect?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  update?: Prisma.SeasonUpdateWithWhereUniqueWithoutSeriesInput | Prisma.SeasonUpdateWithWhereUniqueWithoutSeriesInput[]
+  updateMany?: Prisma.SeasonUpdateManyWithWhereWithoutSeriesInput | Prisma.SeasonUpdateManyWithWhereWithoutSeriesInput[]
+  deleteMany?: Prisma.SeasonScalarWhereInput | Prisma.SeasonScalarWhereInput[]
+}
+
+export type SeasonUncheckedUpdateManyWithoutSeriesNestedInput = {
+  create?: Prisma.XOR<Prisma.SeasonCreateWithoutSeriesInput, Prisma.SeasonUncheckedCreateWithoutSeriesInput> | Prisma.SeasonCreateWithoutSeriesInput[] | Prisma.SeasonUncheckedCreateWithoutSeriesInput[]
+  connectOrCreate?: Prisma.SeasonCreateOrConnectWithoutSeriesInput | Prisma.SeasonCreateOrConnectWithoutSeriesInput[]
+  upsert?: Prisma.SeasonUpsertWithWhereUniqueWithoutSeriesInput | Prisma.SeasonUpsertWithWhereUniqueWithoutSeriesInput[]
+  createMany?: Prisma.SeasonCreateManySeriesInputEnvelope
+  set?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  disconnect?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  delete?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  connect?: Prisma.SeasonWhereUniqueInput | Prisma.SeasonWhereUniqueInput[]
+  update?: Prisma.SeasonUpdateWithWhereUniqueWithoutSeriesInput | Prisma.SeasonUpdateWithWhereUniqueWithoutSeriesInput[]
+  updateMany?: Prisma.SeasonUpdateManyWithWhereWithoutSeriesInput | Prisma.SeasonUpdateManyWithWhereWithoutSeriesInput[]
+  deleteMany?: Prisma.SeasonScalarWhereInput | Prisma.SeasonScalarWhereInput[]
+}
+
+export type SeasonCreateWithoutEpisodesInput = {
+  id?: string
+  number: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
