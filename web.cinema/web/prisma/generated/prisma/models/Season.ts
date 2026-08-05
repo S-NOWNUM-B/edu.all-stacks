@@ -506,3 +506,76 @@ export type SeasonCreateManySeriesInputEnvelope = {
 export type SeasonUpsertWithWhereUniqueWithoutSeriesInput = {
   where: Prisma.SeasonWhereUniqueInput
   update: Prisma.XOR<Prisma.SeasonUpdateWithoutSeriesInput, Prisma.SeasonUncheckedUpdateWithoutSeriesInput>
+  create: Prisma.XOR<Prisma.SeasonCreateWithoutSeriesInput, Prisma.SeasonUncheckedCreateWithoutSeriesInput>
+}
+
+export type SeasonUpdateWithWhereUniqueWithoutSeriesInput = {
+  where: Prisma.SeasonWhereUniqueInput
+  data: Prisma.XOR<Prisma.SeasonUpdateWithoutSeriesInput, Prisma.SeasonUncheckedUpdateWithoutSeriesInput>
+}
+
+export type SeasonUpdateManyWithWhereWithoutSeriesInput = {
+  where: Prisma.SeasonScalarWhereInput
+  data: Prisma.XOR<Prisma.SeasonUpdateManyMutationInput, Prisma.SeasonUncheckedUpdateManyWithoutSeriesInput>
+}
+
+export type SeasonScalarWhereInput = {
+  AND?: Prisma.SeasonScalarWhereInput | Prisma.SeasonScalarWhereInput[]
+  OR?: Prisma.SeasonScalarWhereInput[]
+  NOT?: Prisma.SeasonScalarWhereInput | Prisma.SeasonScalarWhereInput[]
+  id?: Prisma.StringFilter<"Season"> | string
+  number?: Prisma.IntFilter<"Season"> | number
+  seriesId?: Prisma.StringFilter<"Season"> | string
+  createdAt?: Prisma.DateTimeFilter<"Season"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Season"> | Date | string
+}
+
+export type SeasonCreateManySeriesInput = {
+  id?: string
+  number: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SeasonUpdateWithoutSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  episodes?: Prisma.EpisodeUpdateManyWithoutSeasonNestedInput
+}
+
+export type SeasonUncheckedUpdateWithoutSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  episodes?: Prisma.EpisodeUncheckedUpdateManyWithoutSeasonNestedInput
+}
+
+export type SeasonUncheckedUpdateManyWithoutSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type SeasonCountOutputType
+ */
+
+export type SeasonCountOutputType = {
+  episodes: number
+}
+
+export type SeasonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  episodes?: boolean | SeasonCountOutputTypeCountEpisodesArgs
+}
+
+/**
+ * SeasonCountOutputType without action
+ */
+export type SeasonCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SeasonCountOutputType
