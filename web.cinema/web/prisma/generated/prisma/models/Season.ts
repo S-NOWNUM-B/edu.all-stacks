@@ -724,3 +724,76 @@ export interface SeasonDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    */
   findFirstOrThrow<T extends SeasonFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, SeasonFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
+  /**
+   * Find zero or more Seasons that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeasonFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Seasons
+   * const seasons = await prisma.season.findMany()
+   * 
+   * // Get first 10 Seasons
+   * const seasons = await prisma.season.findMany({ take: 10 })
+   * 
+   * // Only select the `id`
+   * const seasonWithIdOnly = await prisma.season.findMany({ select: { id: true } })
+   * 
+   */
+  findMany<T extends SeasonFindManyArgs>(args?: Prisma.SelectSubset<T, SeasonFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+  /**
+   * Create a Season.
+   * @param {SeasonCreateArgs} args - Arguments to create a Season.
+   * @example
+   * // Create one Season
+   * const Season = await prisma.season.create({
+   *   data: {
+   *     // ... data to create a Season
+   *   }
+   * })
+   * 
+   */
+  create<T extends SeasonCreateArgs>(args: Prisma.SelectSubset<T, SeasonCreateArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Create many Seasons.
+   * @param {SeasonCreateManyArgs} args - Arguments to create many Seasons.
+   * @example
+   * // Create many Seasons
+   * const season = await prisma.season.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany<T extends SeasonCreateManyArgs>(args?: Prisma.SelectSubset<T, SeasonCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Create many Seasons and returns the data saved in the database.
+   * @param {SeasonCreateManyAndReturnArgs} args - Arguments to create many Seasons.
+   * @example
+   * // Create many Seasons
+   * const season = await prisma.season.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Seasons and only return the `id`
+   * const seasonWithIdOnly = await prisma.season.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends SeasonCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SeasonCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Delete a Season.
+   * @param {SeasonDeleteArgs} args - Arguments to delete one Season.
