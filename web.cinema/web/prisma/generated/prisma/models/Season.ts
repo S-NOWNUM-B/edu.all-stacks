@@ -1378,3 +1378,76 @@ export type SeasonUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   data: Prisma.XOR<Prisma.SeasonUpdateManyMutationInput, Prisma.SeasonUncheckedUpdateManyInput>
   /**
+   * Filter which Seasons to update
+   */
+  where?: Prisma.SeasonWhereInput
+  /**
+   * Limit how many Seasons to update.
+   */
+  limit?: number
+}
+
+/**
+ * Season updateManyAndReturn
+ */
+export type SeasonUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Season
+   */
+  select?: Prisma.SeasonSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Season
+   */
+  omit?: Prisma.SeasonOmit<ExtArgs> | null
+  /**
+   * The data used to update Seasons.
+   */
+  data: Prisma.XOR<Prisma.SeasonUpdateManyMutationInput, Prisma.SeasonUncheckedUpdateManyInput>
+  /**
+   * Filter which Seasons to update
+   */
+  where?: Prisma.SeasonWhereInput
+  /**
+   * Limit how many Seasons to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonIncludeUpdateManyAndReturn<ExtArgs> | null
+}
+
+/**
+ * Season upsert
+ */
+export type SeasonUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Season
+   */
+  select?: Prisma.SeasonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Season
+   */
+  omit?: Prisma.SeasonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonInclude<ExtArgs> | null
+  /**
+   * The filter to search for the Season to update in case it exists.
+   */
+  where: Prisma.SeasonWhereUniqueInput
+  /**
+   * In case the Season found by the `where` argument doesn't exist, create a new Season with this data.
+   */
+  create: Prisma.XOR<Prisma.SeasonCreateInput, Prisma.SeasonUncheckedCreateInput>
+  /**
+   * In case the Season was found with the provided `where` argument, update it with this data.
+   */
+  update: Prisma.XOR<Prisma.SeasonUpdateInput, Prisma.SeasonUncheckedUpdateInput>
+}
+
+/**
+ * Season delete
+ */
+export type SeasonDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
