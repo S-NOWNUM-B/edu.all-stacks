@@ -870,3 +870,75 @@ export interface SeasonDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   data: [
    *     // ... provide data here
    *   ]
+   * })
+   * 
+   * // Update zero or more Seasons and only return the `id`
+   * const seasonWithIdOnly = await prisma.season.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends SeasonUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SeasonUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Create or update one Season.
+   * @param {SeasonUpsertArgs} args - Arguments to update or create a Season.
+   * @example
+   * // Update or create a Season
+   * const season = await prisma.season.upsert({
+   *   create: {
+   *     // ... data to create a Season
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Season we want to update
+   *   }
+   * })
+   */
+  upsert<T extends SeasonUpsertArgs>(args: Prisma.SelectSubset<T, SeasonUpsertArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+  /**
+   * Count the number of Seasons.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeasonCountArgs} args - Arguments to filter Seasons to count.
+   * @example
+   * // Count the number of Seasons
+   * const count = await prisma.season.count({
+   *   where: {
+   *     // ... the filter for the Seasons we want to count
+   *   }
+   * })
+  **/
+  count<T extends SeasonCountArgs>(
+    args?: Prisma.Subset<T, SeasonCountArgs>,
+  ): Prisma.PrismaPromise<
+    T extends runtime.Types.Utils.Record<'select', any>
+      ? T['select'] extends true
+        ? number
+        : Prisma.GetScalarType<T['select'], SeasonCountAggregateOutputType>
+      : number
+  >
+
+  /**
+   * Allows you to perform aggregations operations on a Season.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeasonAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations = await prisma.user.aggregate({
+   *   _avg: {
