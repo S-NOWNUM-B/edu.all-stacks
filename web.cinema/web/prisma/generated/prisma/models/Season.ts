@@ -1306,3 +1306,75 @@ export type SeasonCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   /**
    * The data needed to create a Season.
    */
+  data: Prisma.XOR<Prisma.SeasonCreateInput, Prisma.SeasonUncheckedCreateInput>
+}
+
+/**
+ * Season createMany
+ */
+export type SeasonCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to create many Seasons.
+   */
+  data: Prisma.SeasonCreateManyInput | Prisma.SeasonCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Season createManyAndReturn
+ */
+export type SeasonCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Season
+   */
+  select?: Prisma.SeasonSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Season
+   */
+  omit?: Prisma.SeasonOmit<ExtArgs> | null
+  /**
+   * The data used to create many Seasons.
+   */
+  data: Prisma.SeasonCreateManyInput | Prisma.SeasonCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
+ * Season update
+ */
+export type SeasonUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Season
+   */
+  select?: Prisma.SeasonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Season
+   */
+  omit?: Prisma.SeasonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonInclude<ExtArgs> | null
+  /**
+   * The data needed to update a Season.
+   */
+  data: Prisma.XOR<Prisma.SeasonUpdateInput, Prisma.SeasonUncheckedUpdateInput>
+  /**
+   * Choose, which Season to update.
+   */
+  where: Prisma.SeasonWhereUniqueInput
+}
+
+/**
+ * Season updateMany
+ */
+export type SeasonUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update Seasons.
+   */
+  data: Prisma.XOR<Prisma.SeasonUpdateManyMutationInput, Prisma.SeasonUncheckedUpdateManyInput>
+  /**
