@@ -652,3 +652,75 @@ export type $SeasonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     number: number
     seriesId: string
     createdAt: Date
+    updatedAt: Date
+  }, ExtArgs["result"]["season"]>
+  composites: {}
+}
+
+export type SeasonGetPayload<S extends boolean | null | undefined | SeasonDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$SeasonPayload, S>
+
+export type SeasonCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<SeasonFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+    select?: SeasonCountAggregateInputType | true
+  }
+
+export interface SeasonDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Season'], meta: { name: 'Season' } }
+  /**
+   * Find zero or one Season that matches the filter.
+   * @param {SeasonFindUniqueArgs} args - Arguments to find a Season
+   * @example
+   * // Get one Season
+   * const season = await prisma.season.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique<T extends SeasonFindUniqueArgs>(args: Prisma.SelectSubset<T, SeasonFindUniqueArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find one Season that matches the filter or throw an error with `error.code='P2025'`
+   * if no matches were found.
+   * @param {SeasonFindUniqueOrThrowArgs} args - Arguments to find a Season
+   * @example
+   * // Get one Season
+   * const season = await prisma.season.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow<T extends SeasonFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, SeasonFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Season that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeasonFindFirstArgs} args - Arguments to find a Season
+   * @example
+   * // Get one Season
+   * const season = await prisma.season.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst<T extends SeasonFindFirstArgs>(args?: Prisma.SelectSubset<T, SeasonFindFirstArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Season that matches the filter or
+   * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeasonFindFirstOrThrowArgs} args - Arguments to find a Season
+   * @example
+   * // Get one Season
+   * const season = await prisma.season.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow<T extends SeasonFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, SeasonFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__SeasonClient<runtime.Types.Result.GetResult<Prisma.$SeasonPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
