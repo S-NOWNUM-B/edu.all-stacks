@@ -70,3 +70,10 @@ export function withdrawQuote(
   shares: bigint,
   a: bigint,
   b: bigint,
+  supply: bigint,
+) {
+  if (shares <= 0n || supply <= 0n || shares > supply)
+    throw new Error("Недостаточно LP для вывода.");
+  return { a: (shares * a) / supply, b: (shares * b) / supply };
+}
+export function minimum(amount: bigint, bps: number) {
