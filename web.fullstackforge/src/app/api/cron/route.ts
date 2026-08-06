@@ -19,3 +19,10 @@ export async function GET(request: Request) {
   if (cronSecret && authHeader && authHeader !== `Bearer ${cronSecret}`) {
     console.log('❌ Авторизация не прошла - неверный токен');
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    // Пингуем основную страницу
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    await fetch(`${baseUrl}/api/health`);
+    
