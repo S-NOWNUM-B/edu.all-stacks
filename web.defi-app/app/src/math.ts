@@ -77,3 +77,10 @@ export function withdrawQuote(
   return { a: (shares * a) / supply, b: (shares * b) / supply };
 }
 export function minimum(amount: bigint, bps: number) {
+  if (!Number.isInteger(bps) || bps < 1 || bps > 500)
+    throw new Error("Проскальзывание должно быть от 0,01% до 5%.");
+  const min = (amount * BigInt(10000 - bps)) / 10000n;
+  if (min <= 0n)
+    throw new Error("Сумма слишком мала: результат округляется до нуля.");
+  return min;
+}
