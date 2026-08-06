@@ -17,3 +17,10 @@ export function formatAmount(value: bigint, decimals = 6): string {
   const scale = 10n ** BigInt(decimals);
   const whole = (value / scale)
     .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const fraction = (value % scale)
+    .toString()
+    .padStart(decimals, "0")
+    .replace(/0+$/, "");
+  return whole + (fraction ? "," + fraction : "");
+}
