@@ -57,3 +57,10 @@ export function depositQuote(
   if (reserveA <= 0n || reserveB <= 0n)
     throw new Error("Недостаточно ликвидности.");
   const shares =
+    (a * supply) / reserveA < (b * supply) / reserveB
+      ? (a * supply) / reserveA
+      : (b * supply) / reserveB;
+  return {
+    a: (shares * reserveA + supply - 1n) / supply,
+    b: (shares * reserveB + supply - 1n) / supply,
+    shares,
