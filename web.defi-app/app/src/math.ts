@@ -11,3 +11,9 @@ export function parseAmount(text: string, decimals = 6): bigint {
     BigInt(fraction.padEnd(decimals, "0") || "0");
   if (value <= 0n || value > U64_MAX)
     throw new Error("Количество должно быть больше нуля и помещаться в u64.");
+  return value;
+}
+export function formatAmount(value: bigint, decimals = 6): string {
+  const scale = 10n ** BigInt(decimals);
+  const whole = (value / scale)
+    .toString()
