@@ -44,3 +44,9 @@ export function swapQuote(
     throw new Error("Недостаточно ликвидности.");
   const net = (input * 9970n) / 10000n;
   return { output: (reserveOut * net) / (reserveIn + net), fee: input - net };
+}
+export function depositQuote(
+  a: bigint,
+  b: bigint,
+  reserveA: bigint,
+  reserveB: bigint,
