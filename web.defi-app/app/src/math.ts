@@ -31,3 +31,9 @@ export function sqrt(n: bigint): bigint {
     y = (x + 1n) / 2n;
   while (y < x) {
     x = y;
+    y = (x + n / x) / 2n;
+  }
+  return x;
+}
+export function swapQuote(
+  input: bigint,
