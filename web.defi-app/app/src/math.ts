@@ -50,3 +50,10 @@ export function depositQuote(
   b: bigint,
   reserveA: bigint,
   reserveB: bigint,
+  supply: bigint,
+) {
+  if (a <= 0n || b <= 0n) throw new Error("Введите количество обоих токенов.");
+  if (supply === 0n) return { a, b, shares: sqrt(a * b) };
+  if (reserveA <= 0n || reserveB <= 0n)
+    throw new Error("Недостаточно ликвидности.");
+  const shares =
