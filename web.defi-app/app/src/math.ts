@@ -37,3 +37,10 @@ export function sqrt(n: bigint): bigint {
 }
 export function swapQuote(
   input: bigint,
+  reserveIn: bigint,
+  reserveOut: bigint,
+) {
+  if (input <= 0n || reserveIn <= 0n || reserveOut <= 0n)
+    throw new Error("Недостаточно ликвидности.");
+  const net = (input * 9970n) / 10000n;
+  return { output: (reserveOut * net) / (reserveIn + net), fee: input - net };
