@@ -26,3 +26,10 @@ export async function GET(request: Request) {
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
     await fetch(`${baseUrl}/api/health`);
     
+    console.log('✅ Cron ping выполнен успешно:', new Date().toISOString());
+    
+    return NextResponse.json({ 
+      success: true, 
+      message: 'Ping successful',
+      timestamp: new Date().toISOString()
+    });
