@@ -64,3 +64,9 @@ export function depositQuote(
     a: (shares * reserveA + supply - 1n) / supply,
     b: (shares * reserveB + supply - 1n) / supply,
     shares,
+  };
+}
+export function withdrawQuote(
+  shares: bigint,
+  a: bigint,
+  b: bigint,
