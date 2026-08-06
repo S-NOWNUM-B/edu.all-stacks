@@ -4,3 +4,10 @@ export function parseAmount(text: string, decimals = 6): bigint {
   if (!/^\d+(\.\d*)?$/.test(normalized))
     throw new Error("Введите положительное число.");
   const [whole, fraction = ""] = normalized.split(".");
+  if (fraction.length > decimals)
+    throw new Error(`Допустимо не более ${decimals} знаков после запятой.`);
+  const value =
+    BigInt(whole) * 10n ** BigInt(decimals) +
+    BigInt(fraction.padEnd(decimals, "0") || "0");
+  if (value <= 0n || value > U64_MAX)
+    throw new Error("Количество должно быть больше нуля и помещаться в u64.");
