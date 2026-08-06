@@ -24,3 +24,10 @@ export function formatAmount(value: bigint, decimals = 6): string {
     .replace(/0+$/, "");
   return whole + (fraction ? "," + fraction : "");
 }
+export function sqrt(n: bigint): bigint {
+  if (n < 0n) throw new Error("Отрицательное значение.");
+  if (n < 2n) return n;
+  let x = n,
+    y = (x + 1n) / 2n;
+  while (y < x) {
+    x = y;
