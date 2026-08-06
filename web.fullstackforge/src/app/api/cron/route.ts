@@ -12,3 +12,10 @@ export async function GET(request: Request) {
     timestamp: new Date().toISOString(),
     hasAuthHeader: !!authHeader,
     hasCronSecret: !!cronSecret,
+  });
+  
+  // Проверяем авторизацию только если секрет установлен И заголовок передан
+  // Это позволяет работать без авторизации на бесплатных сервисах
+  if (cronSecret && authHeader && authHeader !== `Bearer ${cronSecret}`) {
+    console.log('❌ Авторизация не прошла - неверный токен');
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
