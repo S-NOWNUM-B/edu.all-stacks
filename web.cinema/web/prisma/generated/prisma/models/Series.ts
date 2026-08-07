@@ -912,3 +912,86 @@ export interface SeriesDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
    * @param {SeriesFindFirstOrThrowArgs} args - Arguments to find a Series
+   * @example
+   * // Get one Series
+   * const series = await prisma.series.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow<T extends SeriesFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, SeriesFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find zero or more Series that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeriesFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Series
+   * const series = await prisma.series.findMany()
+   * 
+   * // Get first 10 Series
+   * const series = await prisma.series.findMany({ take: 10 })
+   * 
+   * // Only select the `id`
+   * const seriesWithIdOnly = await prisma.series.findMany({ select: { id: true } })
+   * 
+   */
+  findMany<T extends SeriesFindManyArgs>(args?: Prisma.SelectSubset<T, SeriesFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+  /**
+   * Create a Series.
+   * @param {SeriesCreateArgs} args - Arguments to create a Series.
+   * @example
+   * // Create one Series
+   * const Series = await prisma.series.create({
+   *   data: {
+   *     // ... data to create a Series
+   *   }
+   * })
+   * 
+   */
+  create<T extends SeriesCreateArgs>(args: Prisma.SelectSubset<T, SeriesCreateArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Create many Series.
+   * @param {SeriesCreateManyArgs} args - Arguments to create many Series.
+   * @example
+   * // Create many Series
+   * const series = await prisma.series.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany<T extends SeriesCreateManyArgs>(args?: Prisma.SelectSubset<T, SeriesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Create many Series and returns the data saved in the database.
+   * @param {SeriesCreateManyAndReturnArgs} args - Arguments to create many Series.
+   * @example
+   * // Create many Series
+   * const series = await prisma.series.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Series and only return the `id`
+   * const seriesWithIdOnly = await prisma.series.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends SeriesCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SeriesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Delete a Series.
+   * @param {SeriesDeleteArgs} args - Arguments to delete one Series.
