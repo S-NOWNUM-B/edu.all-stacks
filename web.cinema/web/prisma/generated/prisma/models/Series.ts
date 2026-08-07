@@ -828,3 +828,87 @@ export type SeriesSelectScalar = {
 export type SeriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "year" | "ratingAge" | "imageUrl" | "posterUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["series"]>
 export type SeriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   genres?: boolean | Prisma.Series$genresArgs<ExtArgs>
+  seasons?: boolean | Prisma.Series$seasonsArgs<ExtArgs>
+  _count?: boolean | Prisma.SeriesCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type SeriesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type SeriesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+
+export type $SeriesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "Series"
+  objects: {
+    genres: Prisma.$GenrePayload<ExtArgs>[]
+    seasons: Prisma.$SeasonPayload<ExtArgs>[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult<{
+    id: string
+    title: string
+    slug: string
+    description: string
+    year: number | null
+    ratingAge: string | null
+    imageUrl: string
+    posterUrl: string
+    createdAt: Date
+    updatedAt: Date
+  }, ExtArgs["result"]["series"]>
+  composites: {}
+}
+
+export type SeriesGetPayload<S extends boolean | null | undefined | SeriesDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$SeriesPayload, S>
+
+export type SeriesCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<SeriesFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+    select?: SeriesCountAggregateInputType | true
+  }
+
+export interface SeriesDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Series'], meta: { name: 'Series' } }
+  /**
+   * Find zero or one Series that matches the filter.
+   * @param {SeriesFindUniqueArgs} args - Arguments to find a Series
+   * @example
+   * // Get one Series
+   * const series = await prisma.series.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique<T extends SeriesFindUniqueArgs>(args: Prisma.SelectSubset<T, SeriesFindUniqueArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find one Series that matches the filter or throw an error with `error.code='P2025'`
+   * if no matches were found.
+   * @param {SeriesFindUniqueOrThrowArgs} args - Arguments to find a Series
+   * @example
+   * // Get one Series
+   * const series = await prisma.series.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow<T extends SeriesFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, SeriesFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Series that matches the filter.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeriesFindFirstArgs} args - Arguments to find a Series
+   * @example
+   * // Get one Series
+   * const series = await prisma.series.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst<T extends SeriesFindFirstArgs>(args?: Prisma.SelectSubset<T, SeriesFindFirstArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Find the first Series that matches the filter or
+   * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeriesFindFirstOrThrowArgs} args - Arguments to find a Series
