@@ -164,3 +164,86 @@ export type SeriesAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Select which fields to average
   **/
   _avg?: SeriesAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: SeriesSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: SeriesMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: SeriesMaxAggregateInputType
+}
+
+export type GetSeriesAggregateType<T extends SeriesAggregateArgs> = {
+      [P in keyof T & keyof AggregateSeries]: P extends '_count' | 'count'
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType<T[P], AggregateSeries[P]>
+    : Prisma.GetScalarType<T[P], AggregateSeries[P]>
+}
+
+
+
+
+export type SeriesGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SeriesWhereInput
+  orderBy?: Prisma.SeriesOrderByWithAggregationInput | Prisma.SeriesOrderByWithAggregationInput[]
+  by: Prisma.SeriesScalarFieldEnum[] | Prisma.SeriesScalarFieldEnum
+  having?: Prisma.SeriesScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: SeriesCountAggregateInputType | true
+  _avg?: SeriesAvgAggregateInputType
+  _sum?: SeriesSumAggregateInputType
+  _min?: SeriesMinAggregateInputType
+  _max?: SeriesMaxAggregateInputType
+}
+
+export type SeriesGroupByOutputType = {
+  id: string
+  title: string
+  slug: string
+  description: string
+  year: number | null
+  ratingAge: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt: Date
+  updatedAt: Date
+  _count: SeriesCountAggregateOutputType | null
+  _avg: SeriesAvgAggregateOutputType | null
+  _sum: SeriesSumAggregateOutputType | null
+  _min: SeriesMinAggregateOutputType | null
+  _max: SeriesMaxAggregateOutputType | null
+}
+
+export type GetSeriesGroupByPayload<T extends SeriesGroupByArgs> = Prisma.PrismaPromise<
+  Array<
+    Prisma.PickEnumerable<SeriesGroupByOutputType, T['by']> &
+      {
+        [P in ((keyof T) & (keyof SeriesGroupByOutputType))]: P extends '_count'
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType<T[P], SeriesGroupByOutputType[P]>
+          : Prisma.GetScalarType<T[P], SeriesGroupByOutputType[P]>
+      }
+    >
+  >
+
+
+
+export type SeriesWhereInput = {
+  AND?: Prisma.SeriesWhereInput | Prisma.SeriesWhereInput[]
+  OR?: Prisma.SeriesWhereInput[]
+  NOT?: Prisma.SeriesWhereInput | Prisma.SeriesWhereInput[]
+  id?: Prisma.StringFilter<"Series"> | string
