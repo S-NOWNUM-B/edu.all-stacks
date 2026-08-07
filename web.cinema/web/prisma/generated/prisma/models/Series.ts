@@ -81,3 +81,86 @@ export type SeriesAvgAggregateInputType = {
 
 export type SeriesSumAggregateInputType = {
   year?: true
+}
+
+export type SeriesMinAggregateInputType = {
+  id?: true
+  title?: true
+  slug?: true
+  description?: true
+  year?: true
+  ratingAge?: true
+  imageUrl?: true
+  posterUrl?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type SeriesMaxAggregateInputType = {
+  id?: true
+  title?: true
+  slug?: true
+  description?: true
+  year?: true
+  ratingAge?: true
+  imageUrl?: true
+  posterUrl?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type SeriesCountAggregateInputType = {
+  id?: true
+  title?: true
+  slug?: true
+  description?: true
+  year?: true
+  ratingAge?: true
+  imageUrl?: true
+  posterUrl?: true
+  createdAt?: true
+  updatedAt?: true
+  _all?: true
+}
+
+export type SeriesAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Filter which Series to aggregate.
+   */
+  where?: Prisma.SeriesWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Series to fetch.
+   */
+  orderBy?: Prisma.SeriesOrderByWithRelationInput | Prisma.SeriesOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.SeriesWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` Series from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` Series.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Series
+  **/
+  _count?: true | SeriesCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: SeriesAvgAggregateInputType
