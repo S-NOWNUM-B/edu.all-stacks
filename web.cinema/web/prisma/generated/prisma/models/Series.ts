@@ -413,3 +413,86 @@ export type SeriesUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type SeriesUncheckedUpdateManyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  posterUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SeriesListRelationFilter = {
+  every?: Prisma.SeriesWhereInput
+  some?: Prisma.SeriesWhereInput
+  none?: Prisma.SeriesWhereInput
+}
+
+export type SeriesOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type SeriesScalarRelationFilter = {
+  is?: Prisma.SeriesWhereInput
+  isNot?: Prisma.SeriesWhereInput
+}
+
+export type SeriesCountOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  ratingAge?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  posterUrl?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type SeriesAvgOrderByAggregateInput = {
+  year?: Prisma.SortOrder
+}
+
+export type SeriesMaxOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  ratingAge?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  posterUrl?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type SeriesMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  ratingAge?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  posterUrl?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type SeriesSumOrderByAggregateInput = {
+  year?: Prisma.SortOrder
+}
+
+export type SeriesCreateNestedManyWithoutGenresInput = {
+  create?: Prisma.XOR<Prisma.SeriesCreateWithoutGenresInput, Prisma.SeriesUncheckedCreateWithoutGenresInput> | Prisma.SeriesCreateWithoutGenresInput[] | Prisma.SeriesUncheckedCreateWithoutGenresInput[]
+  connectOrCreate?: Prisma.SeriesCreateOrConnectWithoutGenresInput | Prisma.SeriesCreateOrConnectWithoutGenresInput[]
+  connect?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+}
+
+export type SeriesUncheckedCreateNestedManyWithoutGenresInput = {
+  create?: Prisma.XOR<Prisma.SeriesCreateWithoutGenresInput, Prisma.SeriesUncheckedCreateWithoutGenresInput> | Prisma.SeriesCreateWithoutGenresInput[] | Prisma.SeriesUncheckedCreateWithoutGenresInput[]
