@@ -330,3 +330,86 @@ export type SeriesScalarWhereWithAggregatesInput = {
 export type SeriesCreateInput = {
   id?: string
   title: string
+  slug: string
+  description: string
+  year?: number | null
+  ratingAge?: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  genres?: Prisma.GenreCreateNestedManyWithoutSeriesInput
+  seasons?: Prisma.SeasonCreateNestedManyWithoutSeriesInput
+}
+
+export type SeriesUncheckedCreateInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  year?: number | null
+  ratingAge?: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  genres?: Prisma.GenreUncheckedCreateNestedManyWithoutSeriesInput
+  seasons?: Prisma.SeasonUncheckedCreateNestedManyWithoutSeriesInput
+}
+
+export type SeriesUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  posterUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  genres?: Prisma.GenreUpdateManyWithoutSeriesNestedInput
+  seasons?: Prisma.SeasonUpdateManyWithoutSeriesNestedInput
+}
+
+export type SeriesUncheckedUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  posterUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  genres?: Prisma.GenreUncheckedUpdateManyWithoutSeriesNestedInput
+  seasons?: Prisma.SeasonUncheckedUpdateManyWithoutSeriesNestedInput
+}
+
+export type SeriesCreateManyInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  year?: number | null
+  ratingAge?: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SeriesUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ratingAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  posterUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
