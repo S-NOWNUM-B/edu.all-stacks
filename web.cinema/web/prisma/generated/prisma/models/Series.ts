@@ -247,3 +247,86 @@ export type SeriesWhereInput = {
   OR?: Prisma.SeriesWhereInput[]
   NOT?: Prisma.SeriesWhereInput | Prisma.SeriesWhereInput[]
   id?: Prisma.StringFilter<"Series"> | string
+  title?: Prisma.StringFilter<"Series"> | string
+  slug?: Prisma.StringFilter<"Series"> | string
+  description?: Prisma.StringFilter<"Series"> | string
+  year?: Prisma.IntNullableFilter<"Series"> | number | null
+  ratingAge?: Prisma.StringNullableFilter<"Series"> | string | null
+  imageUrl?: Prisma.StringFilter<"Series"> | string
+  posterUrl?: Prisma.StringFilter<"Series"> | string
+  createdAt?: Prisma.DateTimeFilter<"Series"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Series"> | Date | string
+  genres?: Prisma.GenreListRelationFilter
+  seasons?: Prisma.SeasonListRelationFilter
+}
+
+export type SeriesOrderByWithRelationInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  year?: Prisma.SortOrderInput | Prisma.SortOrder
+  ratingAge?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  posterUrl?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  genres?: Prisma.GenreOrderByRelationAggregateInput
+  seasons?: Prisma.SeasonOrderByRelationAggregateInput
+}
+
+export type SeriesWhereUniqueInput = Prisma.AtLeast<{
+  id?: string
+  slug?: string
+  AND?: Prisma.SeriesWhereInput | Prisma.SeriesWhereInput[]
+  OR?: Prisma.SeriesWhereInput[]
+  NOT?: Prisma.SeriesWhereInput | Prisma.SeriesWhereInput[]
+  title?: Prisma.StringFilter<"Series"> | string
+  description?: Prisma.StringFilter<"Series"> | string
+  year?: Prisma.IntNullableFilter<"Series"> | number | null
+  ratingAge?: Prisma.StringNullableFilter<"Series"> | string | null
+  imageUrl?: Prisma.StringFilter<"Series"> | string
+  posterUrl?: Prisma.StringFilter<"Series"> | string
+  createdAt?: Prisma.DateTimeFilter<"Series"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Series"> | Date | string
+  genres?: Prisma.GenreListRelationFilter
+  seasons?: Prisma.SeasonListRelationFilter
+}, "id" | "slug">
+
+export type SeriesOrderByWithAggregationInput = {
+  id?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  year?: Prisma.SortOrderInput | Prisma.SortOrder
+  ratingAge?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  posterUrl?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.SeriesCountOrderByAggregateInput
+  _avg?: Prisma.SeriesAvgOrderByAggregateInput
+  _max?: Prisma.SeriesMaxOrderByAggregateInput
+  _min?: Prisma.SeriesMinOrderByAggregateInput
+  _sum?: Prisma.SeriesSumOrderByAggregateInput
+}
+
+export type SeriesScalarWhereWithAggregatesInput = {
+  AND?: Prisma.SeriesScalarWhereWithAggregatesInput | Prisma.SeriesScalarWhereWithAggregatesInput[]
+  OR?: Prisma.SeriesScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.SeriesScalarWhereWithAggregatesInput | Prisma.SeriesScalarWhereWithAggregatesInput[]
+  id?: Prisma.StringWithAggregatesFilter<"Series"> | string
+  title?: Prisma.StringWithAggregatesFilter<"Series"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"Series"> | string
+  description?: Prisma.StringWithAggregatesFilter<"Series"> | string
+  year?: Prisma.IntNullableWithAggregatesFilter<"Series"> | number | null
+  ratingAge?: Prisma.StringNullableWithAggregatesFilter<"Series"> | string | null
+  imageUrl?: Prisma.StringWithAggregatesFilter<"Series"> | string
+  posterUrl?: Prisma.StringWithAggregatesFilter<"Series"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Series"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Series"> | Date | string
+}
+
+export type SeriesCreateInput = {
+  id?: string
+  title: string
