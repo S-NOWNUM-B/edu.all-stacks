@@ -579,3 +579,86 @@ export type SeriesUncheckedCreateWithoutGenresInput = {
   updatedAt?: Date | string
   seasons?: Prisma.SeasonUncheckedCreateNestedManyWithoutSeriesInput
 }
+
+export type SeriesCreateOrConnectWithoutGenresInput = {
+  where: Prisma.SeriesWhereUniqueInput
+  create: Prisma.XOR<Prisma.SeriesCreateWithoutGenresInput, Prisma.SeriesUncheckedCreateWithoutGenresInput>
+}
+
+export type SeriesUpsertWithWhereUniqueWithoutGenresInput = {
+  where: Prisma.SeriesWhereUniqueInput
+  update: Prisma.XOR<Prisma.SeriesUpdateWithoutGenresInput, Prisma.SeriesUncheckedUpdateWithoutGenresInput>
+  create: Prisma.XOR<Prisma.SeriesCreateWithoutGenresInput, Prisma.SeriesUncheckedCreateWithoutGenresInput>
+}
+
+export type SeriesUpdateWithWhereUniqueWithoutGenresInput = {
+  where: Prisma.SeriesWhereUniqueInput
+  data: Prisma.XOR<Prisma.SeriesUpdateWithoutGenresInput, Prisma.SeriesUncheckedUpdateWithoutGenresInput>
+}
+
+export type SeriesUpdateManyWithWhereWithoutGenresInput = {
+  where: Prisma.SeriesScalarWhereInput
+  data: Prisma.XOR<Prisma.SeriesUpdateManyMutationInput, Prisma.SeriesUncheckedUpdateManyWithoutGenresInput>
+}
+
+export type SeriesScalarWhereInput = {
+  AND?: Prisma.SeriesScalarWhereInput | Prisma.SeriesScalarWhereInput[]
+  OR?: Prisma.SeriesScalarWhereInput[]
+  NOT?: Prisma.SeriesScalarWhereInput | Prisma.SeriesScalarWhereInput[]
+  id?: Prisma.StringFilter<"Series"> | string
+  title?: Prisma.StringFilter<"Series"> | string
+  slug?: Prisma.StringFilter<"Series"> | string
+  description?: Prisma.StringFilter<"Series"> | string
+  year?: Prisma.IntNullableFilter<"Series"> | number | null
+  ratingAge?: Prisma.StringNullableFilter<"Series"> | string | null
+  imageUrl?: Prisma.StringFilter<"Series"> | string
+  posterUrl?: Prisma.StringFilter<"Series"> | string
+  createdAt?: Prisma.DateTimeFilter<"Series"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Series"> | Date | string
+}
+
+export type SeriesCreateWithoutSeasonsInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  year?: number | null
+  ratingAge?: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  genres?: Prisma.GenreCreateNestedManyWithoutSeriesInput
+}
+
+export type SeriesUncheckedCreateWithoutSeasonsInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  year?: number | null
+  ratingAge?: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  genres?: Prisma.GenreUncheckedCreateNestedManyWithoutSeriesInput
+}
+
+export type SeriesCreateOrConnectWithoutSeasonsInput = {
+  where: Prisma.SeriesWhereUniqueInput
+  create: Prisma.XOR<Prisma.SeriesCreateWithoutSeasonsInput, Prisma.SeriesUncheckedCreateWithoutSeasonsInput>
+}
+
+export type SeriesUpsertWithoutSeasonsInput = {
+  update: Prisma.XOR<Prisma.SeriesUpdateWithoutSeasonsInput, Prisma.SeriesUncheckedUpdateWithoutSeasonsInput>
+  create: Prisma.XOR<Prisma.SeriesCreateWithoutSeasonsInput, Prisma.SeriesUncheckedCreateWithoutSeasonsInput>
+  where?: Prisma.SeriesWhereInput
+}
+
+export type SeriesUpdateToOneWithWhereWithoutSeasonsInput = {
+  where?: Prisma.SeriesWhereInput
+  data: Prisma.XOR<Prisma.SeriesUpdateWithoutSeasonsInput, Prisma.SeriesUncheckedUpdateWithoutSeasonsInput>
+}
+
+export type SeriesUpdateWithoutSeasonsInput = {
