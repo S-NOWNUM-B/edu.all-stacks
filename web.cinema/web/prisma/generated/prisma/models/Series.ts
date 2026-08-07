@@ -496,3 +496,86 @@ export type SeriesCreateNestedManyWithoutGenresInput = {
 
 export type SeriesUncheckedCreateNestedManyWithoutGenresInput = {
   create?: Prisma.XOR<Prisma.SeriesCreateWithoutGenresInput, Prisma.SeriesUncheckedCreateWithoutGenresInput> | Prisma.SeriesCreateWithoutGenresInput[] | Prisma.SeriesUncheckedCreateWithoutGenresInput[]
+  connectOrCreate?: Prisma.SeriesCreateOrConnectWithoutGenresInput | Prisma.SeriesCreateOrConnectWithoutGenresInput[]
+  connect?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+}
+
+export type SeriesUpdateManyWithoutGenresNestedInput = {
+  create?: Prisma.XOR<Prisma.SeriesCreateWithoutGenresInput, Prisma.SeriesUncheckedCreateWithoutGenresInput> | Prisma.SeriesCreateWithoutGenresInput[] | Prisma.SeriesUncheckedCreateWithoutGenresInput[]
+  connectOrCreate?: Prisma.SeriesCreateOrConnectWithoutGenresInput | Prisma.SeriesCreateOrConnectWithoutGenresInput[]
+  upsert?: Prisma.SeriesUpsertWithWhereUniqueWithoutGenresInput | Prisma.SeriesUpsertWithWhereUniqueWithoutGenresInput[]
+  set?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  disconnect?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  delete?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  connect?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  update?: Prisma.SeriesUpdateWithWhereUniqueWithoutGenresInput | Prisma.SeriesUpdateWithWhereUniqueWithoutGenresInput[]
+  updateMany?: Prisma.SeriesUpdateManyWithWhereWithoutGenresInput | Prisma.SeriesUpdateManyWithWhereWithoutGenresInput[]
+  deleteMany?: Prisma.SeriesScalarWhereInput | Prisma.SeriesScalarWhereInput[]
+}
+
+export type SeriesUncheckedUpdateManyWithoutGenresNestedInput = {
+  create?: Prisma.XOR<Prisma.SeriesCreateWithoutGenresInput, Prisma.SeriesUncheckedCreateWithoutGenresInput> | Prisma.SeriesCreateWithoutGenresInput[] | Prisma.SeriesUncheckedCreateWithoutGenresInput[]
+  connectOrCreate?: Prisma.SeriesCreateOrConnectWithoutGenresInput | Prisma.SeriesCreateOrConnectWithoutGenresInput[]
+  upsert?: Prisma.SeriesUpsertWithWhereUniqueWithoutGenresInput | Prisma.SeriesUpsertWithWhereUniqueWithoutGenresInput[]
+  set?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  disconnect?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  delete?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  connect?: Prisma.SeriesWhereUniqueInput | Prisma.SeriesWhereUniqueInput[]
+  update?: Prisma.SeriesUpdateWithWhereUniqueWithoutGenresInput | Prisma.SeriesUpdateWithWhereUniqueWithoutGenresInput[]
+  updateMany?: Prisma.SeriesUpdateManyWithWhereWithoutGenresInput | Prisma.SeriesUpdateManyWithWhereWithoutGenresInput[]
+  deleteMany?: Prisma.SeriesScalarWhereInput | Prisma.SeriesScalarWhereInput[]
+}
+
+export type SeriesCreateNestedOneWithoutSeasonsInput = {
+  create?: Prisma.XOR<Prisma.SeriesCreateWithoutSeasonsInput, Prisma.SeriesUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.SeriesCreateOrConnectWithoutSeasonsInput
+  connect?: Prisma.SeriesWhereUniqueInput
+}
+
+export type SeriesUpdateOneRequiredWithoutSeasonsNestedInput = {
+  create?: Prisma.XOR<Prisma.SeriesCreateWithoutSeasonsInput, Prisma.SeriesUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.SeriesCreateOrConnectWithoutSeasonsInput
+  upsert?: Prisma.SeriesUpsertWithoutSeasonsInput
+  connect?: Prisma.SeriesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SeriesUpdateToOneWithWhereWithoutSeasonsInput, Prisma.SeriesUpdateWithoutSeasonsInput>, Prisma.SeriesUncheckedUpdateWithoutSeasonsInput>
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type SeriesCreateWithoutGenresInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  year?: number | null
+  ratingAge?: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  seasons?: Prisma.SeasonCreateNestedManyWithoutSeriesInput
+}
+
+export type SeriesUncheckedCreateWithoutGenresInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  year?: number | null
+  ratingAge?: string | null
+  imageUrl: string
+  posterUrl: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  seasons?: Prisma.SeasonUncheckedCreateNestedManyWithoutSeriesInput
+}
