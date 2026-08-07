@@ -745,3 +745,86 @@ export type SeriesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   seasons?: boolean | SeriesCountOutputTypeCountSeasonsArgs
 }
 
+/**
+ * SeriesCountOutputType without action
+ */
+export type SeriesCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SeriesCountOutputType
+   */
+  select?: Prisma.SeriesCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SeriesCountOutputType without action
+ */
+export type SeriesCountOutputTypeCountGenresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GenreWhereInput
+}
+
+/**
+ * SeriesCountOutputType without action
+ */
+export type SeriesCountOutputTypeCountSeasonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SeasonWhereInput
+}
+
+
+export type SeriesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  title?: boolean
+  slug?: boolean
+  description?: boolean
+  year?: boolean
+  ratingAge?: boolean
+  imageUrl?: boolean
+  posterUrl?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  genres?: boolean | Prisma.Series$genresArgs<ExtArgs>
+  seasons?: boolean | Prisma.Series$seasonsArgs<ExtArgs>
+  _count?: boolean | Prisma.SeriesCountOutputTypeDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["series"]>
+
+export type SeriesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  title?: boolean
+  slug?: boolean
+  description?: boolean
+  year?: boolean
+  ratingAge?: boolean
+  imageUrl?: boolean
+  posterUrl?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["series"]>
+
+export type SeriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  title?: boolean
+  slug?: boolean
+  description?: boolean
+  year?: boolean
+  ratingAge?: boolean
+  imageUrl?: boolean
+  posterUrl?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["series"]>
+
+export type SeriesSelectScalar = {
+  id?: boolean
+  title?: boolean
+  slug?: boolean
+  description?: boolean
+  year?: boolean
+  ratingAge?: boolean
+  imageUrl?: boolean
+  posterUrl?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}
+
+export type SeriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "year" | "ratingAge" | "imageUrl" | "posterUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["series"]>
+export type SeriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  genres?: boolean | Prisma.Series$genresArgs<ExtArgs>
