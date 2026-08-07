@@ -33,3 +33,11 @@ export async function GET(request: Request) {
       message: 'Ping successful',
       timestamp: new Date().toISOString()
     });
+  } catch (error) {
+    console.error('❌ Ошибка cron ping:', error);
+    return NextResponse.json({ 
+      success: false, 
+      error: 'Ping failed' 
+    }, { status: 500 });
+  }
+}
