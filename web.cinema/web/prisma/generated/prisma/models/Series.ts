@@ -1078,3 +1078,86 @@ export interface SeriesDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   },
    *   data: [
    *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends SeriesUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SeriesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+  /**
+   * Create or update one Series.
+   * @param {SeriesUpsertArgs} args - Arguments to update or create a Series.
+   * @example
+   * // Update or create a Series
+   * const series = await prisma.series.upsert({
+   *   create: {
+   *     // ... data to create a Series
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Series we want to update
+   *   }
+   * })
+   */
+  upsert<T extends SeriesUpsertArgs>(args: Prisma.SelectSubset<T, SeriesUpsertArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+  /**
+   * Count the number of Series.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeriesCountArgs} args - Arguments to filter Series to count.
+   * @example
+   * // Count the number of Series
+   * const count = await prisma.series.count({
+   *   where: {
+   *     // ... the filter for the Series we want to count
+   *   }
+   * })
+  **/
+  count<T extends SeriesCountArgs>(
+    args?: Prisma.Subset<T, SeriesCountArgs>,
+  ): Prisma.PrismaPromise<
+    T extends runtime.Types.Utils.Record<'select', any>
+      ? T['select'] extends true
+        ? number
+        : Prisma.GetScalarType<T['select'], SeriesCountAggregateOutputType>
+      : number
+  >
+
+  /**
+   * Allows you to perform aggregations operations on a Series.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeriesAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations = await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: "prisma.io",
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: "asc",
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate<T extends SeriesAggregateArgs>(args: Prisma.Subset<T, SeriesAggregateArgs>): Prisma.PrismaPromise<GetSeriesAggregateType<T>>
+
+  /**
+   * Group by Series.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeriesGroupByArgs} args - Group by arguments.
+   * @example
