@@ -995,3 +995,86 @@ export interface SeriesDelegate<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * Delete a Series.
    * @param {SeriesDeleteArgs} args - Arguments to delete one Series.
+   * @example
+   * // Delete one Series
+   * const Series = await prisma.series.delete({
+   *   where: {
+   *     // ... filter to delete one Series
+   *   }
+   * })
+   * 
+   */
+  delete<T extends SeriesDeleteArgs>(args: Prisma.SelectSubset<T, SeriesDeleteArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Update one Series.
+   * @param {SeriesUpdateArgs} args - Arguments to update one Series.
+   * @example
+   * // Update one Series
+   * const series = await prisma.series.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update<T extends SeriesUpdateArgs>(args: Prisma.SelectSubset<T, SeriesUpdateArgs<ExtArgs>>): Prisma.Prisma__SeriesClient<runtime.Types.Result.GetResult<Prisma.$SeriesPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+  /**
+   * Delete zero or more Series.
+   * @param {SeriesDeleteManyArgs} args - Arguments to filter Series to delete.
+   * @example
+   * // Delete a few Series
+   * const { count } = await prisma.series.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany<T extends SeriesDeleteManyArgs>(args?: Prisma.SelectSubset<T, SeriesDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Series.
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {SeriesUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Series
+   * const series = await prisma.series.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany<T extends SeriesUpdateManyArgs>(args: Prisma.SelectSubset<T, SeriesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Series and returns the data updated in the database.
+   * @param {SeriesUpdateManyAndReturnArgs} args - Arguments to update many Series.
+   * @example
+   * // Update many Series
+   * const series = await prisma.series.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Series and only return the `id`
+   * const seriesWithIdOnly = await prisma.series.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
