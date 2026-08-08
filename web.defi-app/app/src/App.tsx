@@ -422,3 +422,41 @@ export function App() {
               <span>A</span>
               <span>B</span>
             </div>
+            <div>
+              <h2>Токен A / Токен B</h2>
+              {pool ? (
+                <a
+                  href={explorer(pool.pool, "address")}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Пул {short(pool.pool)} <ArrowUpRight size={12} />
+                </a>
+              ) : (
+                <span className="muted">Пул не выбран</span>
+              )}
+            </div>
+          </div>
+          <dl className="metrics">
+            <div>
+              <dt>Резерв токена A</dt>
+              <dd>
+                {snapshot ? fmt(snapshot.reserveA, snapshot.decimalsA) : "—"}
+              </dd>
+            </div>
+            <div>
+              <dt>Резерв токена B</dt>
+              <dd>
+                {snapshot ? fmt(snapshot.reserveB, snapshot.decimalsB) : "—"}
+              </dd>
+            </div>
+            <div>
+              <dt>Комиссия пула</dt>
+              <dd>
+                0,30<span>%</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Общий объём LP</dt>
+              <dd>{snapshot ? fmt(snapshot.supply) : "—"}</dd>
+            </div>
