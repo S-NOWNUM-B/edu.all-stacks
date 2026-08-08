@@ -1576,3 +1576,86 @@ export type SeriesUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * The data used to update Series.
    */
   data: Prisma.XOR<Prisma.SeriesUpdateManyMutationInput, Prisma.SeriesUncheckedUpdateManyInput>
+  /**
+   * Filter which Series to update
+   */
+  where?: Prisma.SeriesWhereInput
+  /**
+   * Limit how many Series to update.
+   */
+  limit?: number
+}
+
+/**
+ * Series updateManyAndReturn
+ */
+export type SeriesUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Series
+   */
+  select?: Prisma.SeriesSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Series
+   */
+  omit?: Prisma.SeriesOmit<ExtArgs> | null
+  /**
+   * The data used to update Series.
+   */
+  data: Prisma.XOR<Prisma.SeriesUpdateManyMutationInput, Prisma.SeriesUncheckedUpdateManyInput>
+  /**
+   * Filter which Series to update
+   */
+  where?: Prisma.SeriesWhereInput
+  /**
+   * Limit how many Series to update.
+   */
+  limit?: number
+}
+
+/**
+ * Series upsert
+ */
+export type SeriesUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Series
+   */
+  select?: Prisma.SeriesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Series
+   */
+  omit?: Prisma.SeriesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeriesInclude<ExtArgs> | null
+  /**
+   * The filter to search for the Series to update in case it exists.
+   */
+  where: Prisma.SeriesWhereUniqueInput
+  /**
+   * In case the Series found by the `where` argument doesn't exist, create a new Series with this data.
+   */
+  create: Prisma.XOR<Prisma.SeriesCreateInput, Prisma.SeriesUncheckedCreateInput>
+  /**
+   * In case the Series was found with the provided `where` argument, update it with this data.
+   */
+  update: Prisma.XOR<Prisma.SeriesUpdateInput, Prisma.SeriesUncheckedUpdateInput>
+}
+
+/**
+ * Series delete
+ */
+export type SeriesDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Series
+   */
+  select?: Prisma.SeriesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Series
+   */
+  omit?: Prisma.SeriesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeriesInclude<ExtArgs> | null
+  /**
