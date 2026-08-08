@@ -345,3 +345,41 @@ export function App() {
             available.map((w) => (
               <button key={w.name} onClick={() => void connectWallet(w)}>
                 {w.name}
+                <ArrowUpRight size={16} />
+              </button>
+            ))
+          ) : (
+            <p>
+              Совместимый кошелёк не обнаружен. Установите Phantom или Solflare
+              с поддержкой Wallet Standard, выберите Devnet и обновите страницу.
+            </p>
+          )}
+        </section>
+      )}
+      <main>
+        <div className="page-heading">
+          <div>
+            <p className="eyebrow">ПОСТОЯННОЕ ПРОИЗВЕДЕНИЕ · x × y = k</p>
+            <h1>Обмен и ликвидность</h1>
+            <p className="subtitle">
+              Два токена. Один пул. Все операции — в Solana Devnet.
+            </p>
+          </div>
+          <span className="environment">
+            Тестовые активы
+            <br />
+            <strong>Без реальной стоимости</strong>
+          </span>
+        </div>
+        <details className="pool-settings" open={!pool}>
+          <summary>
+            Токены пула{" "}
+            <span>
+              {pool
+                ? `${short(pool.mintA)} / ${short(pool.mintB)}`
+                : "Укажите адреса Token-2022 mint"}
+            </span>
+          </summary>
+          <form onSubmit={selectPool}>
+            <label>
+              Адрес первого mint
