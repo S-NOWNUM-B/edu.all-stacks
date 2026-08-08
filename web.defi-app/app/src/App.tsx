@@ -229,3 +229,42 @@ export function App() {
             value,
             minimum(quote.output, bps),
           ]),
+        );
+      } else if (action === "add") {
+        if (!liquidity) throw new Error("Введите количество обоих токенов.");
+        if (liquidity.a > snapshot.balanceA || liquidity.b > snapshot.balanceB)
+          throw new Error("Недостаточно токенов на балансе.");
+        instructions.push(
+          await ammInstruction("add_liquidity", pool, owner, [
+            parseAmount(amountA, snapshot.decimalsA),
+            parseAmount(amountB, snapshot.decimalsB),
+            minimum(liquidity.shares, bps),
+          ]),
+        );
+      } else if (action === "remove") {
+        const shares = parseAmount(lpAmount);
+        if (shares > snapshot.balanceLp)
+          throw new Error("Недостаточно LP для вывода.");
+        if (!liquidity) throw new Error("Введите корректное количество LP.");
+        instructions.push(
+          await ammInstruction("remove_liquidity", pool, owner, [
+            shares,
+            minimum(liquidity.a, bps),
+            minimum(liquidity.b, bps),
+          ]),
+        );
+      }
+      await sendWallet(wallet, account, instructions, (state) => {
+        sent = state.signature;
+        setTx(state);
+      });
+      setSnapshot(await loadPool(pool, owner));
+    } catch (e) {
+      setNotice(explainError(e));
+      setTx((current) =>
+        current?.phase === "Транзакция подтверждена"
+          ? current
+          : { phase: "Операция не подтверждена", signature: sent },
+      );
+    } finally {
+      setBusy(false);
