@@ -460,3 +460,42 @@ export function App() {
               <dt>Общий объём LP</dt>
               <dd>{snapshot ? fmt(snapshot.supply) : "—"}</dd>
             </div>
+            <div>
+              <dt>Моя позиция · LP</dt>
+              <dd>{account && snapshot ? fmt(snapshot.balanceLp) : "—"}</dd>
+            </div>
+          </dl>
+          <button
+            className="icon-button refresh"
+            aria-label="Обновить балансы"
+            onClick={() => void refresh()}
+            disabled={!pool || loading || busy}
+          >
+            <RefreshCw size={16} className={loading ? "spin" : ""} />
+          </button>
+        </section>
+        {snapshot && !snapshot.initialized && (
+          <div className="initialization">
+            <div>
+              <strong>Пул ещё не инициализирован</strong>
+              <p>
+                Создайте PDA, хранилища токенов и LP mint. Кошелёк оплатит их
+                создание в Devnet.
+              </p>
+            </div>
+            <button disabled={busy} onClick={() => void transact("initialize")}>
+              {account ? "Создать пул" : "Подключить кошелёк"}
+            </button>
+          </div>
+        )}
+        <div className="workspace">
+          <section className="trade-panel">
+            <div className="section-title">
+              <h2>Обмен</h2>
+              <span className="section-number">01</span>
+            </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void transact("swap");
+              }}
