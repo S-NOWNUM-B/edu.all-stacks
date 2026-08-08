@@ -383,3 +383,42 @@ export function App() {
           <form onSubmit={selectPool}>
             <label>
               Адрес первого mint
+              <input
+                required
+                value={mints[0]}
+                onChange={(e) => setMints([e.target.value, mints[1]])}
+                placeholder="Адрес Token-2022"
+                spellCheck={false}
+                disabled={busy}
+              />
+            </label>
+            <label>
+              Адрес второго mint
+              <input
+                required
+                value={mints[1]}
+                onChange={(e) => setMints([mints[0], e.target.value])}
+                placeholder="Адрес Token-2022"
+                spellCheck={false}
+                disabled={busy}
+              />
+            </label>
+            <button disabled={loading || busy} type="submit">
+              {loading ? "Загрузка…" : "Загрузить пул"}
+            </button>
+          </form>
+          <p className="hint">
+            Порядок A / B определяется адресами mint. Поддерживаются токены без
+            расширений и возможности заморозки.
+          </p>
+        </details>
+        <section
+          className="overview"
+          aria-label="Состояние пула"
+          aria-busy={loading}
+        >
+          <div className="pair">
+            <div className="token-pair">
+              <span>A</span>
+              <span>B</span>
+            </div>
