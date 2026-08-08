@@ -75,3 +75,41 @@ export function App() {
     try {
       if (!snapshot || !input) return undefined;
       return swapQuote(
+        parseAmount(input, decimalsIn),
+        direction ? snapshot.reserveA : snapshot.reserveB,
+        direction ? snapshot.reserveB : snapshot.reserveA,
+      );
+    } catch {
+      return undefined;
+    }
+  })();
+  const liquidity = (() => {
+    try {
+      if (!snapshot) return undefined;
+      return mode === "add"
+        ? depositQuote(
+            parseAmount(amountA, snapshot.decimalsA),
+            parseAmount(amountB, snapshot.decimalsB),
+            snapshot.reserveA,
+            snapshot.reserveB,
+            snapshot.supply,
+          )
+        : {
+            ...withdrawQuote(
+              parseAmount(lpAmount),
+              snapshot.reserveA,
+              snapshot.reserveB,
+              snapshot.supply,
+            ),
+            shares: parseAmount(lpAmount),
+          };
+    } catch {
+      return undefined;
+    }
+  })();
+  const minOut = (() => {
+    try {
+      return quote ? minimum(quote.output, bps) : undefined;
+    } catch {
+      return undefined;
+    }
