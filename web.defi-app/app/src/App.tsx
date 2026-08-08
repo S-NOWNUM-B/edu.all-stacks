@@ -306,3 +306,42 @@ export function App() {
                 className="quiet"
                 disabled={busy}
                 onClick={() => {
+                  if (wallet)
+                    void disconnect(wallet).catch((e) =>
+                      setNotice(explainError(e)),
+                    );
+                  setWallet(undefined);
+                  setAccount(undefined);
+                }}
+              >
+                Отключить
+              </button>
+            </>
+          ) : (
+            <button
+              className="wallet-button"
+              onClick={() => setPicker(!picker)}
+            >
+              <Wallet size={16} />
+              Подключить кошелёк
+            </button>
+          )}
+        </div>
+      </header>
+      {picker && (
+        <section className="wallet-picker" aria-label="Выбор кошелька">
+          <div className="section-title">
+            <h2>Подключение кошелька</h2>
+            <button
+              autoFocus
+              className="icon-button"
+              aria-label="Закрыть выбор кошелька"
+              onClick={() => setPicker(false)}
+            >
+              <X size={18} />
+            </button>
+          </div>
+          {available.length ? (
+            available.map((w) => (
+              <button key={w.name} onClick={() => void connectWallet(w)}>
+                {w.name}
