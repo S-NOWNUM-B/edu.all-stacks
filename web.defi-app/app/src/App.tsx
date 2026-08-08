@@ -36,3 +36,42 @@ import {
   depositQuote,
   formatAmount,
   minimum,
+  parseAmount,
+  swapQuote,
+  withdrawQuote,
+} from "./math";
+import { explainError } from "./errors";
+import deployment from "./deployment.json";
+
+type Notice = ReturnType<typeof explainError>;
+const fmt = formatAmount;
+export function App() {
+  const [available, setAvailable] = useState(wallets);
+  const [wallet, setWallet] = useState<CompatibleWallet>();
+  const [account, setAccount] = useState<WalletAccount>();
+  const [picker, setPicker] = useState(false);
+  const [mints, setMints] = useState<[string, string]>([
+    deployment.mintA ?? "",
+    deployment.mintB ?? "",
+  ]);
+  const [pool, setPool] = useState<PoolAddresses>();
+  const [snapshot, setSnapshot] = useState<PoolSnapshot>();
+  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<Notice>();
+  const [tx, setTx] = useState<TxStatus>();
+  const [direction, setDirection] = useState(true);
+  const [input, setInput] = useState("");
+  const [slippage, setSlippage] = useState("0.5");
+  const [mode, setMode] = useState<"add" | "remove">("add");
+  const [amountA, setAmountA] = useState("");
+  const [amountB, setAmountB] = useState("");
+  const [lpAmount, setLpAmount] = useState("");
+  const owner = account ? address(account.address) : undefined;
+  const decimalsIn = direction ? snapshot?.decimalsA : snapshot?.decimalsB;
+  const decimalsOut = direction ? snapshot?.decimalsB : snapshot?.decimalsA;
+  const bps = Math.round(Number(slippage.replace(",", ".")) * 100);
+  const quote = (() => {
+    try {
+      if (!snapshot || !input) return undefined;
+      return swapQuote(
