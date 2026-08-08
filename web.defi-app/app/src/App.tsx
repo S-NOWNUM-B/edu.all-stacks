@@ -113,3 +113,42 @@ export function App() {
     } catch {
       return undefined;
     }
+  })();
+
+  useEffect(() => watchWallets(() => setAvailable(wallets())), []);
+  useEffect(
+    () => (wallet ? watchAccount(wallet, setAccount) : undefined),
+    [wallet],
+  );
+  useEffect(() => {
+    if (!pool) return;
+    let active = true;
+    const refresh = async () => {
+      try {
+        const data = await loadPool(pool, owner);
+        if (active) {
+          setSnapshot(data);
+        }
+      } catch (error) {
+        if (active) {
+          setSnapshot(undefined);
+          setNotice(explainError(error));
+        }
+      }
+    };
+    void refresh();
+    const timer = setInterval(() => void refresh(), 15_000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [pool, owner]);
+  useEffect(() => {
+    if (!deployment.mintA || !deployment.mintB) return;
+    void derivePool(deployment.mintA, deployment.mintB)
+      .then(setPool)
+      .catch((e) => setNotice(explainError(e)));
+  }, []);
+  useEffect(() => {
+    if (!picker) return;
+    const close = (event: KeyboardEvent) => {
