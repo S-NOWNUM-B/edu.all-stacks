@@ -190,3 +190,42 @@ export function App() {
     }
   }
   async function connectWallet(selected: CompatibleWallet) {
+    try {
+      const a = await connect(selected);
+      setWallet(selected);
+      setAccount(a);
+      setPicker(false);
+      setNotice(undefined);
+    } catch (e) {
+      setNotice(explainError(e));
+    }
+  }
+  async function transact(action: "initialize" | "swap" | "add" | "remove") {
+    if (!wallet || !account || !owner) {
+      setPicker(true);
+      return;
+    }
+    if (!pool || !snapshot) return;
+    setBusy(true);
+    setNotice(undefined);
+    setTx({ phase: "Подготовка транзакции" });
+    let sent: string | undefined;
+    try {
+      const instructions: Instruction[] = [];
+      if (action === "initialize")
+        instructions.push(await ammInstruction("initialize_pool", pool, owner));
+      instructions.push(
+        ...(await ensureAccounts(pool, createNoopSigner(owner))),
+      );
+      if (action === "swap") {
+        const value = parseAmount(input, decimalsIn);
+        if (value > (direction ? snapshot.balanceA : snapshot.balanceB))
+          throw new Error("Недостаточно токенов на балансе.");
+        if (!quote)
+          throw new Error("Введите корректное количество для обмена.");
+        instructions.push(
+          await ammInstruction("swap_exact_in", pool, owner, [
+            direction,
+            value,
+            minimum(quote.output, bps),
+          ]),
