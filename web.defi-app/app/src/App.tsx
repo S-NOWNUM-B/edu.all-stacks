@@ -152,3 +152,41 @@ export function App() {
   useEffect(() => {
     if (!picker) return;
     const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPicker(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [picker]);
+
+  async function refresh() {
+    if (!pool) return;
+    setLoading(true);
+    try {
+      setSnapshot(await loadPool(pool, owner));
+      setNotice(undefined);
+    } catch (e) {
+      setSnapshot(undefined);
+      setNotice(explainError(e));
+    } finally {
+      setLoading(false);
+    }
+  }
+  async function selectPool(event: FormEvent) {
+    event.preventDefault();
+    setLoading(true);
+    setNotice(undefined);
+    setSnapshot(undefined);
+    try {
+      const p = await derivePool(...mints);
+      const data = await loadPool(p, owner);
+      setPool(p);
+      setSnapshot(data);
+      setMints([p.mintA, p.mintB]);
+    } catch (e) {
+      setPool(undefined);
+      setNotice(explainError(e));
+    } finally {
+      setLoading(false);
+    }
+  }
+  async function connectWallet(selected: CompatibleWallet) {
