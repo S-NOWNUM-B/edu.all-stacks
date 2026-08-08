@@ -268,3 +268,41 @@ export function App() {
       );
     } finally {
       setBusy(false);
+    }
+  }
+  const disabled = busy || loading || !snapshot?.initialized;
+  const amountError = (() => {
+    try {
+      if (input) parseAmount(input, decimalsIn);
+      return "";
+    } catch (e) {
+      return explainError(e).message;
+    }
+  })();
+  const slipError =
+    Number.isFinite(bps) && bps >= 1 && bps <= 500
+      ? ""
+      : "Проскальзывание должно быть от 0,01% до 5%.";
+  return (
+    <div className="shell">
+      <header className="header">
+        <a className="brand" href="/" aria-label="FluxPool — главная">
+          <span className="mark" aria-hidden="true">
+            ƒ
+          </span>
+          FluxPool<span className="edition">УЧЕБНЫЙ AMM</span>
+        </a>
+        <div className="header-actions">
+          <span className="network">
+            <i />
+            Сеть: Devnet
+          </span>
+          {account ? (
+            <>
+              <span className="wallet-address" title={account.address}>
+                {short(account.address)}
+              </span>
+              <button
+                className="quiet"
+                disabled={busy}
+                onClick={() => {
