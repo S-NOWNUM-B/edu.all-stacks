@@ -37,3 +37,10 @@ export async function GET(
       { success: false, error: message },
       { status: 500 }
     );
+  }
+}
+
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
