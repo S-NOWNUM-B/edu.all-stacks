@@ -692,3 +692,41 @@ export function App() {
                     onChange={(e) => setLpAmount(e.target.value)}
                     disabled={busy}
                   />
+                </label>
+              )}
+              <dl className="quote liquidity-quote">
+                {mode === "add" && (
+                  <div>
+                    <dt>Вы получите LP</dt>
+                    <dd>{liquidity ? fmt(liquidity.shares) : "—"}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>
+                    {mode === "add" ? "Будет внесено A" : "Вы получите A"}
+                  </dt>
+                  <dd>
+                    {liquidity ? fmt(liquidity.a, snapshot?.decimalsA) : "—"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    {mode === "add" ? "Будет внесено B" : "Вы получите B"}
+                  </dt>
+                  <dd>
+                    {liquidity ? fmt(liquidity.b, snapshot?.decimalsB) : "—"}
+                  </dd>
+                </div>
+              </dl>
+              <button
+                className="secondary action"
+                disabled={
+                  (!!account && disabled) ||
+                  busy ||
+                  (!!account &&
+                    (!liquidity || liquidity.shares === 0n || !!slipError))
+                }
+                type="submit"
+              >
+                {account
+                  ? mode === "add"
