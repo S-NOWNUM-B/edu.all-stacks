@@ -17,3 +17,10 @@ export async function GET(
     
     const docRef = db.collection(COLLECTIONS.PROJECTS).doc(id);
     const doc = await docRef.get();
+
+    if (!doc.exists) {
+      return NextResponse.json(
+        { success: false, error: 'Проект не найден' },
+        { status: 404 }
+      );
+    }
