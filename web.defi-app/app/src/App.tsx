@@ -653,3 +653,42 @@ export function App() {
                       inputMode="decimal"
                       placeholder="0,00"
                       value={amountA}
+                      onChange={(e) => setAmountA(e.target.value)}
+                      disabled={busy}
+                    />
+                  </label>
+                  <label className="compact-field">
+                    <span>
+                      Максимум токена B
+                      <small>
+                        Баланс:{" "}
+                        {account && snapshot
+                          ? fmt(snapshot.balanceB, snapshot.decimalsB)
+                          : "—"}
+                      </small>
+                    </span>
+                    <input
+                      inputMode="decimal"
+                      placeholder="0,00"
+                      value={amountB}
+                      onChange={(e) => setAmountB(e.target.value)}
+                      disabled={busy}
+                    />
+                  </label>
+                </>
+              ) : (
+                <label className="compact-field">
+                  <span>
+                    Сжечь LP
+                    <small>
+                      Доступно:{" "}
+                      {account && snapshot ? fmt(snapshot.balanceLp) : "—"}
+                    </small>
+                  </span>
+                  <input
+                    inputMode="decimal"
+                    placeholder="0,00"
+                    value={lpAmount}
+                    onChange={(e) => setLpAmount(e.target.value)}
+                    disabled={busy}
+                  />
