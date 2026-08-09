@@ -576,3 +576,42 @@ export function App() {
                 </div>
                 <div>
                   <dt>Минимум к получению</dt>
+                  <dd>
+                    {minOut
+                      ? `${fmt(minOut, decimalsOut)} ${direction ? "B" : "A"}`
+                      : "—"}
+                  </dd>
+                </div>
+              </dl>
+              <p className="validation" aria-live="polite">
+                {slipError}
+              </p>
+              <button
+                className="primary action"
+                disabled={
+                  (!!account && disabled) || busy || (!!account && !minOut)
+                }
+                type="submit"
+              >
+                {busy
+                  ? "Операция выполняется…"
+                  : account
+                    ? "Обменять"
+                    : "Подключить кошелёк"}
+                <ArrowUpRight size={18} />
+              </button>
+              <p className="hint">
+                Расчёт по текущим резервам. Итог и минимальную сумму проверяет
+                программа.
+              </p>
+            </form>
+          </section>
+          <section className="liquidity-panel">
+            <div className="section-title">
+              <h2>Ликвидность</h2>
+              <span className="section-number">02</span>
+            </div>
+            <div
+              className="tabs"
+              role="group"
+              aria-label="Операция с ликвидностью"
