@@ -538,3 +538,41 @@ export function App() {
                   disabled={busy}
                   onClick={() => setDirection(!direction)}
                 >
+                  <ArrowDownUp size={18} />
+                </button>
+              </div>
+              <div className="amount-field receive">
+                <span>Расчётная сумма</span>
+                <div>
+                  <output>
+                    {quote ? fmt(quote.output, decimalsOut) : "0,00"}
+                  </output>
+                  <strong>Токен {direction ? "B" : "A"}</strong>
+                </div>
+              </div>
+              <dl className="quote">
+                <div>
+                  <dt>Комиссия · 0,30%</dt>
+                  <dd>
+                    {quote
+                      ? `${fmt(quote.fee, decimalsIn)} ${direction ? "A" : "B"}`
+                      : "—"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <label htmlFor="slippage">Допустимое проскальзывание</label>
+                  </dt>
+                  <dd className="slippage">
+                    <input
+                      id="slippage"
+                      inputMode="decimal"
+                      value={slippage}
+                      onChange={(e) => setSlippage(e.target.value)}
+                      disabled={busy}
+                    />
+                    %
+                  </dd>
+                </div>
+                <div>
+                  <dt>Минимум к получению</dt>
