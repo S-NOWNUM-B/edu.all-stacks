@@ -24,3 +24,10 @@ export async function GET(
         { status: 404 }
       );
     }
+
+    return NextResponse.json({
+      success: true,
+      project: { _id: doc.id, ...doc.data() },
+      data: { _id: doc.id, ...doc.data() }, // Для обратной совместимости
+    });
+  } catch (error) {
