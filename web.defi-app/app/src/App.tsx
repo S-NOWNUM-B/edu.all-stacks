@@ -499,3 +499,42 @@ export function App() {
                 e.preventDefault();
                 void transact("swap");
               }}
+            >
+              <label className="amount-field">
+                <span>
+                  Вы отдаёте{" "}
+                  <small>
+                    Баланс:{" "}
+                    {account && snapshot
+                      ? fmt(
+                          direction ? snapshot.balanceA : snapshot.balanceB,
+                          decimalsIn,
+                        )
+                      : "—"}
+                  </small>
+                </span>
+                <div>
+                  <input
+                    aria-label="Количество для обмена"
+                    aria-invalid={!!amountError}
+                    aria-describedby="swap-validation"
+                    inputMode="decimal"
+                    placeholder="0,00"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    disabled={busy}
+                  />
+                  <strong>Токен {direction ? "A" : "B"}</strong>
+                </div>
+              </label>
+              <p id="swap-validation" className="validation" aria-live="polite">
+                {amountError}
+              </p>
+              <div className="direction">
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label="Изменить направление обмена"
+                  disabled={busy}
+                  onClick={() => setDirection(!direction)}
+                >
