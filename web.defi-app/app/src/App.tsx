@@ -730,3 +730,42 @@ export function App() {
               >
                 {account
                   ? mode === "add"
+                    ? "Добавить ликвидность"
+                    : "Вывести ликвидность"
+                  : "Подключить кошелёк"}
+                <ArrowUpRight size={18} />
+              </button>
+              <p className="hint">
+                {mode === "add"
+                  ? "Вносится только нужная пропорция. Комиссии обменов увеличивают резервы LP."
+                  : "LP сжигаются, а ваша доля обоих резервов возвращается в кошелёк."}{" "}
+                Проскальзывание — {slippage.replace(".", ",")}%.
+              </p>
+            </form>
+          </section>
+        </div>
+        <section
+          className={`transaction ${notice ? "has-error" : ""}`}
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div className="transaction-icon">
+            {notice ? (
+              <CircleAlert size={20} />
+            ) : busy ? (
+              <LoaderCircle className="spin" size={20} />
+            ) : tx?.signature ? (
+              <Check size={20} />
+            ) : (
+              <Wallet size={20} />
+            )}
+          </div>
+          <div>
+            <p className="eyebrow">
+              {tx ? "ПОСЛЕДНЯЯ ТРАНЗАКЦИЯ" : "СТАТУС ПОДКЛЮЧЕНИЯ"}
+            </p>
+            <strong>
+              {notice?.message ??
+                tx?.phase ??
+                (account
+                  ? "Кошелёк подключён. Выберите пул для начала работы."
