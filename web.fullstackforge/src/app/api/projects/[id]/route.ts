@@ -11,3 +11,9 @@ export async function GET(
         { error: 'Firebase не настроен. Добавьте валидные credentials в .env.local' },
         { status: 503 }
       );
+    }
+
+    const { id } = await params;
+    
+    const docRef = db.collection(COLLECTIONS.PROJECTS).doc(id);
+    const doc = await docRef.get();
