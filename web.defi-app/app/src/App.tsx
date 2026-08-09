@@ -615,3 +615,41 @@ export function App() {
               className="tabs"
               role="group"
               aria-label="Операция с ликвидностью"
+            >
+              <button
+                aria-pressed={mode === "add"}
+                disabled={busy}
+                onClick={() => setMode("add")}
+              >
+                Добавить
+              </button>
+              <button
+                aria-pressed={mode === "remove"}
+                disabled={busy}
+                onClick={() => setMode("remove")}
+              >
+                Вывести
+              </button>
+            </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void transact(mode);
+              }}
+            >
+              {mode === "add" ? (
+                <>
+                  <label className="compact-field">
+                    <span>
+                      Максимум токена A
+                      <small>
+                        Баланс:{" "}
+                        {account && snapshot
+                          ? fmt(snapshot.balanceA, snapshot.decimalsA)
+                          : "—"}
+                      </small>
+                    </span>
+                    <input
+                      inputMode="decimal"
+                      placeholder="0,00"
+                      value={amountA}
