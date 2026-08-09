@@ -769,3 +769,42 @@ export function App() {
                 tx?.phase ??
                 (account
                   ? "Кошелёк подключён. Выберите пул для начала работы."
+                  : "Кошелёк не подключён")}
+            </strong>
+            {tx?.signature && (
+              <>
+                <p className="signature">{tx.signature}</p>
+                <a
+                  href={explorer(tx.signature)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Открыть транзакцию в Solana Explorer{" "}
+                  <ArrowUpRight size={14} />
+                </a>
+              </>
+            )}
+            {notice && (
+              <details>
+                <summary>Технические детали</summary>
+                <pre>{notice.details}</pre>
+              </details>
+            )}
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>FluxPool · учебный проект · Token-2022</span>
+        <a
+          href={explorer(PROGRAM_ID, "address")}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Program ID: {short(PROGRAM_ID)}
+          <ArrowUpRight size={12} />
+        </a>
+        <span>Только Devnet. Без профессионального аудита.</span>
+      </footer>
+    </div>
+  );
+}
