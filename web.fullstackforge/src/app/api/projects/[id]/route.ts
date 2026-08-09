@@ -31,3 +31,9 @@ export async function GET(
       data: { _id: doc.id, ...doc.data() }, // Для обратной совместимости
     });
   } catch (error) {
+    console.error('Ошибка при получении проекта:', error);
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json(
+      { success: false, error: message },
+      { status: 500 }
+    );
