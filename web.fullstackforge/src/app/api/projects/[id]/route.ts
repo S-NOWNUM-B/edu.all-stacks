@@ -44,3 +44,10 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  try {
+    if (!db) {
+      return NextResponse.json(
+        { error: 'Firebase не настроен. Добавьте валидные credentials в .env.local' },
+        { status: 503 }
+      );
+    }
