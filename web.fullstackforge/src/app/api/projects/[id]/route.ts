@@ -77,3 +77,10 @@ export async function PUT(
 
     await docRef.update(dataToUpdate);
     const updatedDoc = await docRef.get();
+
+    return NextResponse.json({
+      success: true,
+      data: { _id: updatedDoc.id, ...updatedDoc.data() },
+    });
+  } catch (error) {
+    console.error('Ошибка при обновлении проекта:', error);
