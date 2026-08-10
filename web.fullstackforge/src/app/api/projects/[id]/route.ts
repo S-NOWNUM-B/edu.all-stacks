@@ -84,3 +84,10 @@ export async function PUT(
     });
   } catch (error) {
     console.error('Ошибка при обновлении проекта:', error);
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    return NextResponse.json(
+      { success: false, error: `Ошибка обновления: ${message}` },
+      { status: 500 }
+    );
+  }
+}
