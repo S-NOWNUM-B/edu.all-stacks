@@ -57,3 +57,10 @@ export async function PUT(
     
     // Убираем _id из body, чтобы не перезаписывать его
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { _id, ...updateData } = body;
+    
+    const docRef = db.collection(COLLECTIONS.PROJECTS).doc(id);
+    const doc = await docRef.get();
+
+    if (!doc.exists) {
+      return NextResponse.json(
