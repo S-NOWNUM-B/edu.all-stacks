@@ -117,3 +117,10 @@ export async function DELETE(
     }
 
     await docRef.delete();
+
+    return NextResponse.json({
+      success: true,
+      message: 'Проект успешно удален',
+    });
+  } catch (error) {
+    console.error('Ошибка при удалении проекта:', error);
