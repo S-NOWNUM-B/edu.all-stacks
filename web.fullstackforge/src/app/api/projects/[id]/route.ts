@@ -51,3 +51,9 @@ export async function PUT(
         { status: 503 }
       );
     }
+
+    const { id } = await params;
+    const body = await request.json();
+    
+    // Убираем _id из body, чтобы не перезаписывать его
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
