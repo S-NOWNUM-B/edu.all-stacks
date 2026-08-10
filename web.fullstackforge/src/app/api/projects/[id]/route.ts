@@ -71,3 +71,9 @@ export async function PUT(
 
     // Добавляем timestamp обновления
     const dataToUpdate = {
+      ...updateData,
+      updatedAt: new Date().toISOString(),
+    };
+
+    await docRef.update(dataToUpdate);
+    const updatedDoc = await docRef.get();
