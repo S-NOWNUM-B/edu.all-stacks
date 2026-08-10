@@ -64,3 +64,10 @@ export async function PUT(
 
     if (!doc.exists) {
       return NextResponse.json(
+        { success: false, error: 'Проект не найден' },
+        { status: 404 }
+      );
+    }
+
+    // Добавляем timestamp обновления
+    const dataToUpdate = {
