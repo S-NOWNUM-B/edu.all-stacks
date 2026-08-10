@@ -111,3 +111,9 @@ export async function DELETE(
 
     if (!doc.exists) {
       return NextResponse.json(
+        { success: false, error: 'Проект не найден' },
+        { status: 404 }
+      );
+    }
+
+    await docRef.delete();
