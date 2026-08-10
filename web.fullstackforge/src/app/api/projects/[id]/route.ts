@@ -104,3 +104,10 @@ export async function DELETE(
       );
     }
 
+    const { id } = await params;
+    
+    const docRef = db.collection(COLLECTIONS.PROJECTS).doc(id);
+    const doc = await docRef.get();
+
+    if (!doc.exists) {
+      return NextResponse.json(
