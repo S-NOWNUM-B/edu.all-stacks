@@ -41,3 +41,17 @@ export async function GET(request: NextRequest) {
       tech,
       sort,
       showAll,
+    });
+
+    // Получаем коллекцию проектов
+    const projectsRef = db.collection(COLLECTIONS.PROJECTS);
+
+    // Если showAll=true (админ-панель), показываем все проекты
+    // Иначе только опубликованные
+    let query = showAll
+      ? projectsRef
+      : projectsRef.where("status", "==", "published");
+
+    // Фильтр по категории
+    if (category && category !== "all") {
+      query = query.where("category", "==", category);
