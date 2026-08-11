@@ -20,3 +20,10 @@ export function explainError(error: unknown): {
     /insufficient funds for (fee|rent)|insufficientfundsfor(rent|fee)/.test(
       text,
     )
+  )
+    message = "Недостаточно SOL для комиссии сети и создания аккаунтов.";
+  else if (code === 1 || /insufficient funds|insufficientfunds/.test(text))
+    message = "Недостаточно токенов на балансе.";
+  else if (code === 3012 || /accountnotinitialized/.test(text))
+    message = "Пул ещё не инициализирован.";
+  else if (code === 6005) message = "Недостаточно ликвидности в пуле.";
