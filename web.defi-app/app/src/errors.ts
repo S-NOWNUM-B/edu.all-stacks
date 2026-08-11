@@ -27,3 +27,10 @@ export function explainError(error: unknown): {
   else if (code === 3012 || /accountnotinitialized/.test(text))
     message = "Пул ещё не инициализирован.";
   else if (code === 6005) message = "Недостаточно ликвидности в пуле.";
+  else if (code === 6007)
+    message = "Сумма слишком мала: результат округляется до нуля.";
+  else if (code === 6000) message = "Количество должно быть больше нуля.";
+  else if (/timeout|expired|истекло/.test(text))
+    message =
+      "Время ожидания истекло. Проверьте транзакцию в Explorer перед повторной отправкой.";
+  else if (/fetch|network|429|403|503|rpc/.test(text))
