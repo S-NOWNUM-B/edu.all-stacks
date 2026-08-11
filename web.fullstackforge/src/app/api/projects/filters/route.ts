@@ -31,3 +31,9 @@ export async function GET() {
       }
     });
 
+    return NextResponse.json({
+      success: true,
+      categories: Array.from(categories).sort(),
+      technologies: Array.from(technologies).sort(),
+    });
+  } catch (error) {
