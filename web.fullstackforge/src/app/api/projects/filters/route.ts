@@ -17,3 +17,10 @@ export async function GET() {
     }
 
     const snapshot = await db.collection(COLLECTIONS.PROJECTS).get();
+
+    const categories = new Set<string>();
+    const technologies = new Set<string>();
+
+    snapshot.docs.forEach((doc) => {
+      const data = doc.data();
+      if (data.category) {
