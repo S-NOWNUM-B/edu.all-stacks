@@ -55,3 +55,17 @@ export async function GET(request: NextRequest) {
     // Фильтр по категории
     if (category && category !== "all") {
       query = query.where("category", "==", category);
+    }
+
+    // Фильтр по технологии
+    if (tech && tech !== "all") {
+      query = query.where("technologies", "array-contains", tech);
+    }
+
+    // Получаем все документы с фильтрами
+    const snapshot = await query.get();
+    console.log(
+      `[API/Projects GET] Получено документов: ${snapshot.docs.length}`,
+    );
+
+    let projects = snapshot.docs.map((doc) => ({
