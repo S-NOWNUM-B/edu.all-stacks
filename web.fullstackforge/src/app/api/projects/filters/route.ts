@@ -24,3 +24,10 @@ export async function GET() {
     snapshot.docs.forEach((doc) => {
       const data = doc.data();
       if (data.category) {
+        categories.add(data.category);
+      }
+      if (data.technologies && Array.isArray(data.technologies)) {
+        data.technologies.forEach((tech: string) => technologies.add(tech));
+      }
+    });
+
