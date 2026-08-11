@@ -37,3 +37,10 @@ export async function GET() {
       technologies: Array.from(technologies).sort(),
     });
   } catch (error) {
+    console.error("Ошибка при получении фильтров:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    const stack = error instanceof Error ? error.stack : "";
+    return NextResponse.json(
+      {
+        success: false,
+        error: message,
