@@ -12,3 +12,17 @@ export async function GET(request: NextRequest) {
       console.warn(
         "[API/Projects GET] Firebase не инициализирован, возвращаем пустой массив",
       );
+      return NextResponse.json(
+        {
+          success: true,
+          projects: [],
+          total: 0,
+          currentPage: 1,
+          totalPages: 0,
+        },
+        { status: 200 },
+      );
+    }
+
+    const { searchParams } = new URL(request.url);
+    const page = parseInt(searchParams.get("page") || "1");
