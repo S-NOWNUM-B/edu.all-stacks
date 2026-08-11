@@ -11,3 +11,9 @@ export async function GET() {
           success: true,
           categories: [],
           technologies: [],
+        },
+        { status: 200 },
+      );
+    }
+
+    const snapshot = await db.collection(COLLECTIONS.PROJECTS).get();
