@@ -12,3 +12,11 @@ export function explainError(error: unknown): {
     text.match(/custom[^0-9]*(\d+)/);
   const code = match ? Number(match[1]) : 0;
   let message = "Операция не выполнена. Проверьте данные и повторите попытку.";
+  if (/reject|denied|declined|4001/.test(text))
+    message = "Вы отклонили подпись транзакции.";
+  else if (code === 6006 || /slippage/.test(text))
+    message = "Цена изменилась сильнее допустимого проскальзывания.";
+  else if (
+    /insufficient funds for (fee|rent)|insufficientfundsfor(rent|fee)/.test(
+      text,
+    )
