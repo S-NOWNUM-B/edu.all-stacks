@@ -34,3 +34,11 @@ export function explainError(error: unknown): {
     message =
       "Время ожидания истекло. Проверьте транзакцию в Explorer перед повторной отправкой.";
   else if (/fetch|network|429|403|503|rpc/.test(text))
+    message = "Не удалось связаться с Solana RPC. Повторите попытку позже.";
+  else if (/simulation/.test(text))
+    message =
+      "Проверка транзакции не пройдена. Обновите балансы и проверьте суммы.";
+  else if (/[а-яё]/i.test(details))
+    message = error instanceof Error ? error.message : String(error);
+  return { message, details };
+}
