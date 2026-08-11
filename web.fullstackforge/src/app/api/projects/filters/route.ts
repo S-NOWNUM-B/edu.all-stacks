@@ -44,3 +44,10 @@ export async function GET() {
       {
         success: false,
         error: message,
+        details: process.env.NODE_ENV === "development" ? stack : undefined,
+        hint: "Проверьте логи сервера для деталей инициализации Firebase",
+      },
+      { status: 500 },
+    );
+  }
+}
