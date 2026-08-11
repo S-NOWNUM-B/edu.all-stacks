@@ -26,3 +26,18 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url);
     const page = parseInt(searchParams.get("page") || "1");
+    const limit = parseInt(searchParams.get("limit") || "10");
+    const search = searchParams.get("search") || "";
+    const category = searchParams.get("category") || "";
+    const tech = searchParams.get("tech") || "";
+    const sort = searchParams.get("sort") || "newest";
+    const showAll = searchParams.get("showAll") === "true"; // Для админ-панели
+
+    console.log("[API/Projects GET] Параметры:", {
+      page,
+      limit,
+      search,
+      category,
+      tech,
+      sort,
+      showAll,
