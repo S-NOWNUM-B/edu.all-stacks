@@ -98,3 +98,17 @@ export async function GET(request: NextRequest) {
             ? 2
             : b.technologies.some((t) => t.toLowerCase().includes(searchLower))
               ? 3
+              : 4;
+        return aTitle - bTitle;
+      });
+    }
+
+    // Сортировка по дате
+    projects.sort((a, b) => {
+      const dateA = new Date(a.startedAt || a.createdAt).getTime();
+      const dateB = new Date(b.startedAt || b.createdAt).getTime();
+      return sort === "oldest" ? dateA - dateB : dateB - dateA;
+    });
+
+    // Пагинация
+    const total = projects.length;
