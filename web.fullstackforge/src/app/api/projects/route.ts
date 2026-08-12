@@ -256,3 +256,17 @@ export async function DELETE(request: NextRequest) {
   try {
     if (!db) {
       return NextResponse.json(
+        {
+          error:
+            "Firebase не настроен. Добавьте валидные credentials в .env.local",
+        },
+        { status: 503 },
+      );
+    }
+
+    const body = await request.json();
+    const id = body._id || body.id;
+
+    if (!id) {
+      return NextResponse.json(
+        { success: false, error: "ID не указан" },
