@@ -84,3 +84,17 @@ export async function GET(request: NextRequest) {
       );
 
       // Сортировка по релевантности
+      projects.sort((a, b) => {
+        const aTitle = a.title.toLowerCase().startsWith(searchLower)
+          ? 1
+          : a.title.toLowerCase().includes(searchLower)
+            ? 2
+            : a.technologies.some((t) => t.toLowerCase().includes(searchLower))
+              ? 3
+              : 4;
+        const bTitle = b.title.toLowerCase().startsWith(searchLower)
+          ? 1
+          : b.title.toLowerCase().includes(searchLower)
+            ? 2
+            : b.technologies.some((t) => t.toLowerCase().includes(searchLower))
+              ? 3
