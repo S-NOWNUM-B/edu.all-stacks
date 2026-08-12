@@ -284,3 +284,18 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
+    await docRef.delete();
+
+    return NextResponse.json({
+      success: true,
+      message: "Проект удален успешно",
+    });
+  } catch (error) {
+    console.error("Ошибка при удалении проекта:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    return NextResponse.json(
+      { success: false, error: message },
+      { status: 500 },
+    );
+  }
+}
