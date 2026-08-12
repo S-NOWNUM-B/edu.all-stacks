@@ -170,3 +170,17 @@ export async function POST(request: NextRequest) {
     console.log("[API/Projects POST] Проект создан с ID:", doc.id);
 
     return NextResponse.json(
+      {
+        success: true,
+        data: { _id: doc.id, ...doc.data() },
+        message: "Проект создан успешно",
+      },
+      { status: 201 },
+    );
+  } catch (error) {
+    console.error("[API/Projects POST] Ошибка при создании проекта:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    const stack = error instanceof Error ? error.stack : "";
+    console.error("[API/Projects POST] Stack:", stack);
+    return NextResponse.json(
+      {
