@@ -69,3 +69,18 @@ export async function GET(request: NextRequest) {
     );
 
     let projects = snapshot.docs.map((doc) => ({
+      _id: doc.id,
+      ...doc.data(),
+    })) as Project[];
+
+    // Фильтрация по поиску (клиентская)
+    if (search && search.trim().length >= 2) {
+      const searchLower = search.toLowerCase();
+      projects = projects.filter(
+        (p) =>
+          p.title.toLowerCase().includes(searchLower) ||
+          p.shortDescription.toLowerCase().includes(searchLower) ||
+          p.technologies.some((t) => t.toLowerCase().includes(searchLower)),
+      );
+
+      // Сортировка по релевантности
