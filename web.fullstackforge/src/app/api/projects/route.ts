@@ -213,3 +213,17 @@ export async function PUT(request: NextRequest) {
 
     if (!_id) {
       return NextResponse.json(
+        { success: false, error: "ID не указан" },
+        { status: 400 },
+      );
+    }
+
+    const docRef = db.collection(COLLECTIONS.PROJECTS).doc(_id);
+
+    // Добавляем timestamp обновления
+    const dataToUpdate = {
+      ...updateData,
+      updatedAt: new Date().toISOString(),
+    };
+
+    await docRef.update(dataToUpdate);
