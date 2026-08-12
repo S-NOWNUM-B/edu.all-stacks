@@ -112,3 +112,18 @@ export async function GET(request: NextRequest) {
 
     // Пагинация
     const total = projects.length;
+    const startIndex = (page - 1) * limit;
+    const endIndex = startIndex + limit;
+    const paginatedProjects = projects.slice(startIndex, endIndex);
+
+    return NextResponse.json({
+      success: true,
+      projects: paginatedProjects,
+      totalPages: Math.ceil(total / limit),
+      currentPage: page,
+      total,
+    });
+  } catch (error) {
+    console.error("[API/Projects GET] Ошибка при получении проектов:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    const stack = error instanceof Error ? error.stack : "";
