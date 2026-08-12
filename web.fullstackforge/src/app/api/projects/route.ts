@@ -270,3 +270,17 @@ export async function DELETE(request: NextRequest) {
     if (!id) {
       return NextResponse.json(
         { success: false, error: "ID не указан" },
+        { status: 400 },
+      );
+    }
+
+    const docRef = db.collection(COLLECTIONS.PROJECTS).doc(id);
+    const doc = await docRef.get();
+
+    if (!doc.exists) {
+      return NextResponse.json(
+        { success: false, error: "Проект не найден" },
+        { status: 404 },
+      );
+    }
+
