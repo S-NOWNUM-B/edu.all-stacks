@@ -241,3 +241,18 @@ export async function PUT(request: NextRequest) {
     const message = error instanceof Error ? error.message : "Unknown error";
     const stack = error instanceof Error ? error.stack : "";
     console.error("[API/Projects PUT] Stack:", stack);
+    return NextResponse.json(
+      {
+        success: false,
+        error: message,
+        details: process.env.NODE_ENV === "development" ? stack : undefined,
+      },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    if (!db) {
+      return NextResponse.json(
