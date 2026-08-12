@@ -155,3 +155,18 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
+
+    // Добавляем timestamps
+    const projectData = {
+      ...body,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    console.log("[API/Projects POST] Добавление в Firestore...");
+    const docRef = await db.collection(COLLECTIONS.PROJECTS).add(projectData);
+    const doc = await docRef.get();
+
+    console.log("[API/Projects POST] Проект создан с ID:", doc.id);
+
+    return NextResponse.json(
