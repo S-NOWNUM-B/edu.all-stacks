@@ -198,3 +198,18 @@ export async function PUT(request: NextRequest) {
     console.log("[API/Projects PUT] Начало обновления проекта");
 
     if (!db) {
+      console.error("[API/Projects PUT] Firebase не настроен");
+      return NextResponse.json(
+        {
+          error:
+            "Firebase не настроен. Добавьте валидные credentials в переменные окружения",
+        },
+        { status: 503 },
+      );
+    }
+
+    const body = await request.json();
+    const { _id, ...updateData } = body;
+
+    if (!_id) {
+      return NextResponse.json(
