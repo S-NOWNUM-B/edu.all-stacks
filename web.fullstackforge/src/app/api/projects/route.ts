@@ -127,3 +127,17 @@ export async function GET(request: NextRequest) {
     console.error("[API/Projects GET] Ошибка при получении проектов:", error);
     const message = error instanceof Error ? error.message : "Unknown error";
     const stack = error instanceof Error ? error.stack : "";
+    console.error("[API/Projects GET] Stack:", stack);
+    return NextResponse.json(
+      {
+        success: false,
+        error: message,
+        details: process.env.NODE_ENV === "development" ? stack : undefined,
+      },
+      { status: 500 },
+    );
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
