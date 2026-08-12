@@ -141,3 +141,17 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    console.log("[API/Projects POST] Начало создания проекта");
+
+    if (!db) {
+      console.error("[API/Projects POST] Firebase не настроен");
+      return NextResponse.json(
+        {
+          error:
+            "Firebase не настроен. Добавьте валидные credentials в переменные окружения",
+        },
+        { status: 503 },
+      );
+    }
+
+    const body = await request.json();
