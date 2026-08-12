@@ -184,3 +184,17 @@ export async function POST(request: NextRequest) {
     console.error("[API/Projects POST] Stack:", stack);
     return NextResponse.json(
       {
+        success: false,
+        error: message,
+        details: process.env.NODE_ENV === "development" ? stack : undefined,
+      },
+      { status: 500 },
+    );
+  }
+}
+
+export async function PUT(request: NextRequest) {
+  try {
+    console.log("[API/Projects PUT] Начало обновления проекта");
+
+    if (!db) {
