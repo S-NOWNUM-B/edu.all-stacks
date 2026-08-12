@@ -227,3 +227,17 @@ export async function PUT(request: NextRequest) {
     };
 
     await docRef.update(dataToUpdate);
+    const updatedDoc = await docRef.get();
+
+    console.log("[API/Projects PUT] Проект обновлен с ID:", _id);
+
+    return NextResponse.json({
+      success: true,
+      data: { _id: updatedDoc.id, ...updatedDoc.data() },
+      message: "Проект обновлен успешно",
+    });
+  } catch (error) {
+    console.error("[API/Projects PUT] Ошибка при обновлении проекта:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    const stack = error instanceof Error ? error.stack : "";
+    console.error("[API/Projects PUT] Stack:", stack);
