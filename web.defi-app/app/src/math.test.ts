@@ -11,3 +11,10 @@ import {
   U64_MAX,
 } from "./math";
 import { explainError } from "./errors";
+import { ammInstruction, derivePool, PROGRAM_ID } from "./client";
+
+test("decimal input preserves u64 precision", () => {
+  assert.equal(parseAmount("18446744073709.551615"), U64_MAX);
+  assert.equal(parseAmount("1,000001"), 1000001n);
+  for (const value of [
+    "-1",
