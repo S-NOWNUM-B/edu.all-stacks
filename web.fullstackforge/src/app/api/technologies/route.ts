@@ -11,3 +11,10 @@ export async function GET() {
     }
 
     const snapshot = await db
+      .collection(COLLECTIONS.TECHNOLOGIES)
+      .orderBy("order", "asc")
+      .get();
+
+    const technologies = snapshot.docs.map((doc) => ({
+      _id: doc.id,
+      ...doc.data(),
