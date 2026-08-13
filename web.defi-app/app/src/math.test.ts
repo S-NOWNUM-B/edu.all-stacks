@@ -32,3 +32,10 @@ test("quotes match independent integer examples", () => {
   assert.deepEqual(swapQuote(1000000n, 10000000n, 40000000n), {
     output: (40000000n * 997000n) / 10997000n,
     fee: 3000n,
+  });
+  assert.deepEqual(
+    depositQuote(5000000n, 30000000n, 10000000n, 40000000n, 20000000n),
+    { a: 5000000n, b: 20000000n, shares: 10000000n },
+  );
+  assert.deepEqual(withdrawQuote(5000000n, 10000000n, 40000000n, 20000000n), {
+    a: 2500000n,
