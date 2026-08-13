@@ -39,3 +39,10 @@ test("quotes match independent integer examples", () => {
   );
   assert.deepEqual(withdrawQuote(5000000n, 10000000n, 40000000n, 20000000n), {
     a: 2500000n,
+    b: 10000000n,
+  });
+  assert.equal(minimum(10000n, 50), 9950n);
+  assert.throws(() => minimum(1n, 50));
+});
+test("Russian error mapping covers slippage and rejection", () => {
+  assert.match(
