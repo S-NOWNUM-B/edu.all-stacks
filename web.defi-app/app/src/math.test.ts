@@ -53,3 +53,10 @@ test("Russian error mapping covers slippage and rejection", () => {
   assert.match(explainError(new Error("Failed to fetch")).message, /RPC/);
 });
 test("canonical mint order and IDL instruction encoding", async () => {
+  const a = "So11111111111111111111111111111111111111112",
+    b = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
+  const p = await derivePool(a, b);
+  assert.deepEqual(p, await derivePool(b, a));
+  const instruction = await ammInstruction("swap_exact_in", p, PROGRAM_ID, [
+    true,
+    100n,
