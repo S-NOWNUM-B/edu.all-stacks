@@ -18,3 +18,10 @@ test("decimal input preserves u64 precision", () => {
   assert.equal(parseAmount("1,000001"), 1000001n);
   for (const value of [
     "-1",
+    "1e6",
+    "NaN",
+    "0",
+    "0.0000001",
+    "18446744073709.551616",
+  ])
+    assert.throws(() => parseAmount(value));
