@@ -46,3 +46,10 @@ test("quotes match independent integer examples", () => {
 });
 test("Russian error mapping covers slippage and rejection", () => {
   assert.match(
+    explainError(new Error("custom program error: 0x1776")).message,
+    /проскальзывания/,
+  );
+  assert.match(explainError(new Error("User rejected")).message, /отклонили/);
+  assert.match(explainError(new Error("Failed to fetch")).message, /RPC/);
+});
+test("canonical mint order and IDL instruction encoding", async () => {
