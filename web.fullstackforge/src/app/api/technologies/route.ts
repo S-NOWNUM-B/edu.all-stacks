@@ -4,3 +4,10 @@ import { Technology } from "@/types/api";
 
 export const revalidate = 3600; // Кэшируем на час, так как технологии меняются редко
 
+export async function GET() {
+  try {
+    if (!db) {
+      return NextResponse.json({ success: true, data: [] });
+    }
+
+    const snapshot = await db
