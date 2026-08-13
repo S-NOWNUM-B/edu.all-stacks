@@ -25,3 +25,10 @@ test("decimal input preserves u64 precision", () => {
     "18446744073709.551616",
   ])
     assert.throws(() => parseAmount(value));
+  assert.equal(formatAmount(123456789n), "123,456789");
+});
+test("quotes match independent integer examples", () => {
+  assert.equal(sqrt(U64_MAX * U64_MAX), U64_MAX);
+  assert.deepEqual(swapQuote(1000000n, 10000000n, 40000000n), {
+    output: (40000000n * 997000n) / 10997000n,
+    fee: 3000n,
