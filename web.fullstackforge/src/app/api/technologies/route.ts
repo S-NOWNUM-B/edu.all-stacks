@@ -18,3 +18,10 @@ export async function GET() {
     const technologies = snapshot.docs.map((doc) => ({
       _id: doc.id,
       ...doc.data(),
+    })) as Technology[];
+
+    return NextResponse.json({
+      success: true,
+      data: technologies,
+    });
+  } catch (error) {
