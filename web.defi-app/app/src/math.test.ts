@@ -60,3 +60,10 @@ test("canonical mint order and IDL instruction encoding", async () => {
   const instruction = await ammInstruction("swap_exact_in", p, PROGRAM_ID, [
     true,
     100n,
+    90n,
+  ]);
+  assert.equal(instruction.data?.length, 25);
+  assert.equal(instruction.accounts?.length, 11);
+  assert.equal(instruction.data?.[8], 1);
+  assert.equal(instruction.data?.[9], 100);
+});
