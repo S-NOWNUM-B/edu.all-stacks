@@ -282,3 +282,38 @@ small {
 }
 .metrics dd {
   font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  margin: 0;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.metrics dd span {
+  font-size: 16px;
+}
+.metrics > div:last-child dd {
+  color: var(--accent);
+}
+.icon-button {
+  padding: 8px;
+  min-height: 36px;
+  min-width: 36px;
+  background: transparent;
+}
+.refresh {
+  position: absolute;
+  right: 0;
+  top: 24px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.trade-panel,
+.liquidity-panel {
+  padding: 32px 0;
+}
+.trade-panel {
+  padding-right: 48px;
+}
+.liquidity-panel {
