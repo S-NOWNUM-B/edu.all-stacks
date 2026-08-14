@@ -1,0 +1,35 @@
+:root {
+  font-family: "Golos Text", sans-serif;
+  color: #e5ece7;
+  background: #101714;
+  font-synthesis: none;
+  --surface: #151f1a;
+  --line: #2a3830;
+  --muted: #99aca0;
+  --accent: #c5e9a3;
+  --error: #ffb4a9;
+  --radius: 5px;
+  --space: 8px;
+  color-scheme: dark;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a,
+input,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
