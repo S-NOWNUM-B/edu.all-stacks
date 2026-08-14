@@ -175,3 +175,39 @@ small {
   font-size: 10px;
   letter-spacing: 1.6px;
   color: var(--muted);
+  margin-bottom: 12px;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.environment {
+  text-align: right;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.environment strong {
+  font-weight: 400;
+  color: #d7c697;
+}
+.pool-settings {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+.pool-settings summary {
+  cursor: pointer;
+  color: #cedbd0;
+  font-size: 12px;
+}
+.pool-settings summary span {
+  margin-left: 15px;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+}
+.pool-settings form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
