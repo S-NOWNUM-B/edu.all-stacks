@@ -353,3 +353,38 @@ small {
   gap: 12px;
   margin-top: 15px;
 }
+.amount-field input {
+  border: 0;
+  padding: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 29px;
+  background: transparent;
+  width: 65%;
+  letter-spacing: -1px;
+}
+.amount-field strong {
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.amount-field output {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 29px;
+  color: #bdcfc1;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.direction {
+  height: 29px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.direction button {
+  background: #101714;
+  border-radius: 50%;
+  z-index: 1;
+  min-height: 34px;
+  width: 34px;
