@@ -459,3 +459,39 @@ small {
   color: var(--muted);
 }
 .tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: 0 1px var(--accent);
+}
+.compact-field {
+  display: block;
+  margin-bottom: 18px;
+}
+.compact-field input {
+  margin-top: 9px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 19px;
+  padding: 13px;
+}
+.liquidity-quote {
+  min-height: 82px;
+  margin-top: 22px;
+}
+.transaction {
+  margin: 26px 0 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-height: 72px;
+  padding: 20px 0;
+}
+.transaction-icon {
+  color: var(--muted);
+  padding-top: 4px;
+}
+.transaction .eyebrow {
+  margin-bottom: 8px;
+  font-size: 9px;
+}
+.transaction strong {
+  font-size: 13px;
+  font-weight: 400;
