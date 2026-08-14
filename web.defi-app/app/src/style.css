@@ -388,3 +388,39 @@ small {
   z-index: 1;
   min-height: 34px;
   width: 34px;
+  padding: 6px;
+}
+.receive {
+  border-color: transparent;
+  background: #151e19;
+}
+.quote {
+  margin: 24px 0;
+}
+.quote > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 33px;
+}
+.quote dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.quote dd {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.slippage {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.slippage input {
+  padding: 4px 7px;
+  width: 62px;
+  min-height: 30px;
