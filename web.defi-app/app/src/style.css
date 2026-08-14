@@ -495,3 +495,38 @@ small {
 .transaction strong {
   font-size: 13px;
   font-weight: 400;
+  line-height: 1.6;
+}
+.transaction a {
+  display: inline-flex;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--accent);
+  margin-top: 10px;
+}
+.transaction .signature {
+  font-family: "IBM Plex Mono", monospace;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.transaction > div {
+  min-width: 0;
+}
+.has-error strong,
+.has-error .transaction-icon {
+  color: var(--error);
+}
+.transaction details {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.transaction summary {
+  cursor: pointer;
+}
+.transaction pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 10px;
