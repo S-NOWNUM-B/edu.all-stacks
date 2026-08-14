@@ -104,3 +104,39 @@ small {
   padding: 0 48px;
 }
 .header {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.6px;
+}
+.brand:hover {
+  text-decoration: none;
+}
+.mark {
+  font-size: 30px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.edition {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-left: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.network {
