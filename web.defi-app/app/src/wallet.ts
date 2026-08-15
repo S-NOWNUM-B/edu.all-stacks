@@ -5,3 +5,10 @@ import {
   StandardEvents,
   type StandardConnectFeature,
   type StandardDisconnectFeature,
+  type StandardEventsFeature,
+} from "@wallet-standard/features";
+import {
+  SolanaSignTransaction,
+  type SolanaSignTransactionFeature,
+} from "@solana/wallet-standard-features";
+import type { Wallet, WalletAccount } from "@wallet-standard/base";
