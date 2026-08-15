@@ -54,3 +54,10 @@ export async function connect(wallet: CompatibleWallet) {
   const result = await wallet.features[StandardConnect].connect();
   const account = result.accounts.find(
     (a) =>
+      a.chains.includes("solana:devnet") &&
+      a.features.includes(SolanaSignTransaction),
+  );
+  if (!account)
+    throw new Error("Кошелёк не предоставил аккаунт Solana Devnet.");
+  return account;
+}
