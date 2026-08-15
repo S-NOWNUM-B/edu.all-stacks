@@ -601,3 +601,39 @@ footer a {
   }
   .liquidity-panel {
     padding-left: 28px;
+  }
+  .metrics dd {
+    font-size: 18px;
+  }
+  .metrics {
+    gap: 12px;
+  }
+  .amount-field input,
+  .amount-field output {
+    font-size: 24px;
+  }
+  .amount-field small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 720px) {
+  .shell {
+    padding: 0 20px;
+  }
+  .header {
+    min-height: 78px;
+    height: auto;
+    padding: 18px 0;
+    align-items: flex-start;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .header-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 215px;
+  }
+  .network {
+    font-size: 10px;
