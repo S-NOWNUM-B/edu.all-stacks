@@ -26,3 +26,10 @@ import {
   type Instruction,
   type Signature,
 } from "@solana/kit";
+import { rpc } from "./client";
+export type CompatibleWallet = Wallet & {
+  features: StandardConnectFeature &
+    SolanaSignTransactionFeature &
+    Partial<StandardDisconnectFeature & StandardEventsFeature>;
+};
+export function wallets(): CompatibleWallet[] {
