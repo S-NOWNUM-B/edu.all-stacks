@@ -47,3 +47,10 @@ export const watchWallets = (update: () => void) => {
     off2 = getWallets().on("unregister", update);
   return () => {
     off1();
+    off2();
+  };
+};
+export async function connect(wallet: CompatibleWallet) {
+  const result = await wallet.features[StandardConnect].connect();
+  const account = result.accounts.find(
+    (a) =>
