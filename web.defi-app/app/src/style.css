@@ -566,3 +566,38 @@ footer a {
 .wallet-picker {
   padding: 24px;
   border: 1px solid #4b6553;
+  background: #18231c;
+  margin-top: 20px;
+}
+.wallet-picker .section-title {
+  margin-bottom: 10px;
+}
+.wallet-picker > button {
+  margin: 8px 12px 0 0;
+  min-width: 130px;
+}
+.wallet-picker p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1000px) {
+  .shell {
+    padding: 0 28px;
+  }
+  .edition {
+    display: none;
+  }
+  .trade-panel {
+    padding-right: 28px;
+  }
+  .liquidity-panel {
+    padding-left: 28px;
