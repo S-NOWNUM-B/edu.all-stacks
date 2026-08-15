@@ -33,3 +33,10 @@ export type CompatibleWallet = Wallet & {
     Partial<StandardDisconnectFeature & StandardEventsFeature>;
 };
 export function wallets(): CompatibleWallet[] {
+  return getWallets()
+    .get()
+    .filter(
+      (w): w is CompatibleWallet =>
+        StandardConnect in w.features &&
+        SolanaSignTransaction in w.features &&
+        w.chains.includes("solana:devnet"),
