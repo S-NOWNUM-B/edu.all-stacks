@@ -637,3 +637,38 @@ footer a {
   }
   .network {
     font-size: 10px;
+    width: 100%;
+    text-align: right;
+  }
+  .wallet-button {
+    font-size: 11px;
+    padding: 7px 10px;
+    min-height: 36px;
+  }
+  .page-heading {
+    padding: 32px 0 20px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .environment {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .pool-settings summary span {
+    display: block;
+    margin: 8px 0 0 16px;
+  }
+  .pool-settings form {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
