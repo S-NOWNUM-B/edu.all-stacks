@@ -708,3 +708,39 @@ footer a {
   footer {
     flex-direction: column;
     gap: 12px;
+  }
+  .hint {
+    font-size: 11px;
+  }
+  .quote dt {
+    font-size: 11px;
+  }
+  .wallet-address {
+    font-size: 11px;
+  }
+  .wallet-picker {
+    padding: 18px;
+  }
+  .wallet-picker h2 {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.validation {
+  color: var(--error);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.validation:empty {
+  display: none;
+}
