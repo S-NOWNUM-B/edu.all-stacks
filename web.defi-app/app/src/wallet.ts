@@ -19,3 +19,10 @@ import {
   createTransactionMessage,
   getTransactionEncoder,
   getTransactionDecoder,
+  getBase64EncodedWireTransaction,
+  setTransactionMessageFeePayer,
+  setTransactionMessageLifetimeUsingBlockhash,
+  pipe,
+  type Instruction,
+  type Signature,
+} from "@solana/kit";
