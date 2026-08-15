@@ -672,3 +672,39 @@ footer a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 22px;
   }
+  .metrics > div:last-child {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .metrics > div:nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .metrics dd {
+    font-size: 21px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .trade-panel {
+    padding: 28px 0;
+  }
+  .liquidity-panel {
+    padding: 28px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .amount-field input,
+  .amount-field output {
+    font-size: 28px;
+  }
+  .transaction {
+    margin: 6px 0 20px;
+  }
+  .initialization {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  footer {
+    flex-direction: column;
+    gap: 12px;
