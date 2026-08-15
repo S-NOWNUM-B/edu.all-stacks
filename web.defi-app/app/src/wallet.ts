@@ -40,3 +40,10 @@ export function wallets(): CompatibleWallet[] {
         StandardConnect in w.features &&
         SolanaSignTransaction in w.features &&
         w.chains.includes("solana:devnet"),
+    );
+}
+export const watchWallets = (update: () => void) => {
+  const off1 = getWallets().on("register", update),
+    off2 = getWallets().on("unregister", update);
+  return () => {
+    off1();
