@@ -530,3 +530,39 @@ small {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: 10px;
+  max-height: 180px;
+  overflow: auto;
+}
+footer {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--line);
+  color: #8da393;
+  font-size: 10px;
+}
+footer a {
+  display: flex;
+  gap: 5px;
+}
+.initialization {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+.initialization strong {
+  font-size: 13px;
+  color: #d7c697;
+}
+.initialization p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.wallet-picker {
+  padding: 24px;
+  border: 1px solid #4b6553;
