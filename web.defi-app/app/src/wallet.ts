@@ -61,3 +61,10 @@ export async function connect(wallet: CompatibleWallet) {
     throw new Error("Кошелёк не предоставил аккаунт Solana Devnet.");
   return account;
 }
+export async function disconnect(wallet: CompatibleWallet) {
+  await wallet.features[StandardDisconnect]?.disconnect();
+}
+export function watchAccount(
+  wallet: CompatibleWallet,
+  update: (account?: WalletAccount) => void,
+) {
