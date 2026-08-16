@@ -72,3 +72,28 @@ impl Fixture {
                 f.svm.minimum_balance_for_rent_exemption(Mint::LEN),
                 Mint::LEN as u64,
                 &token_2022::ID,
+            );
+            let init = spl_token_2022::instruction::initialize_mint2(
+                &token_2022::ID,
+                &key.pubkey(),
+                &f.user.pubkey(),
+                None,
+                6,
+            )
+            .unwrap();
+            let tx = Transaction::new(
+                &[&f.payer, key],
+                Message::new(&[create, init], Some(&f.payer.pubkey())),
+                f.svm.latest_blockhash(),
+            );
+            f.svm.send_transaction(tx).unwrap();
+            f.mints[i] = key.pubkey();
+        }
+        f.pool =
+            Pubkey::find_program_address(&[b"pool", f.mints[0].as_ref(), f.mints[1].as_ref()], &ID)
+                .0;
+        f.vaults = [b"vault_a", b"vault_b"]
+            .map(|seed| Pubkey::find_program_address(&[seed, f.pool.as_ref()], &ID).0);
+        f.lp = Pubkey::find_program_address(&[b"lp_mint", f.pool.as_ref()], &ID).0;
+        f.tokens = [f.mints[0], f.mints[1], f.lp].map(|m| {
+            get_associated_token_address_with_program_id(&f.user.pubkey(), &m, &token_2022::ID)
