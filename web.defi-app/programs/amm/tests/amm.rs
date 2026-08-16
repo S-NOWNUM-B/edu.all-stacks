@@ -47,3 +47,28 @@ impl Fixture {
             fs::read(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/deploy/amm.so"))
                 .expect("Run anchor build")
         });
+        let mut svm = LiteSVM::new();
+        svm.add_program(ID, bytes).unwrap();
+        let payer = Keypair::new();
+        let user = Keypair::new();
+        svm.airdrop(&payer.pubkey(), 20_000_000_000).unwrap();
+        svm.airdrop(&user.pubkey(), 2_000_000_000).unwrap();
+        let mut f = Self {
+            svm,
+            payer,
+            user,
+            mints: [Pubkey::default(); 2],
+            pool: Pubkey::default(),
+            vaults: [Pubkey::default(); 2],
+            lp: Pubkey::default(),
+            tokens: [Pubkey::default(); 3],
+        };
+        let mut keys = [Keypair::new(), Keypair::new()];
+        keys.sort_by_key(|k| k.pubkey().to_bytes());
+        for (i, key) in keys.iter().enumerate() {
+            let create = solana_system_interface::instruction::create_account(
+                &f.payer.pubkey(),
+                &key.pubkey(),
+                f.svm.minimum_balance_for_rent_exemption(Mint::LEN),
+                Mint::LEN as u64,
+                &token_2022::ID,
