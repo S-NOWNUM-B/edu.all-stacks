@@ -90,3 +90,10 @@ export async function confirm(
       .getSignatureStatuses([signature], { searchTransactionHistory: true })
       .send();
     const status = result.value[0];
+    if (status?.err)
+      throw new Error(`Ошибка транзакции: ${JSON.stringify(status.err)}`);
+    if (
+      status?.confirmationStatus === "confirmed" ||
+      status?.confirmationStatus === "finalized"
+    )
+      return;
