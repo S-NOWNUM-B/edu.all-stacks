@@ -139,3 +139,11 @@ export async function sendWallet(
       preflightCommitment: "confirmed",
       skipPreflight: false,
       maxRetries: 3n,
+    })
+    .send();
+  update({ phase: "Транзакция отправлена", signature });
+  update({ phase: "Подтверждение в сети", signature });
+  await confirm(signature, latest.lastValidBlockHeight);
+  update({ phase: "Транзакция подтверждена", signature });
+  return signature;
+}
