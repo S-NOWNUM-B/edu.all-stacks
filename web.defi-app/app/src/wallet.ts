@@ -125,3 +125,10 @@ export async function sendWallet(
   const transaction = new Uint8Array(
     getTransactionEncoder().encode(compileTransaction(message)),
   );
+  update({ phase: "Ожидание подписи в кошельке" });
+  const [signed] = await wallet.features[SolanaSignTransaction].signTransaction(
+    { account, chain: "solana:devnet", transaction },
+  );
+  if (!signed) throw new Error("Кошелёк не вернул подписанную транзакцию.");
+  const wire = getBase64EncodedWireTransaction(
+    getTransactionDecoder().decode(signed.signedTransaction),
