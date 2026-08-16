@@ -132,3 +132,10 @@ export async function sendWallet(
   if (!signed) throw new Error("Кошелёк не вернул подписанную транзакцию.");
   const wire = getBase64EncodedWireTransaction(
     getTransactionDecoder().decode(signed.signedTransaction),
+  );
+  const signature = await rpc
+    .sendTransaction(wire, {
+      encoding: "base64",
+      preflightCommitment: "confirmed",
+      skipPreflight: false,
+      maxRetries: 3n,
