@@ -76,3 +76,10 @@ export function watchAccount(
             a.chains.includes("solana:devnet") &&
             a.features.includes(SolanaSignTransaction),
         ),
+      );
+  });
+}
+export type TxStatus = { phase: string; signature?: string };
+export async function confirm(
+  signature: Signature,
+  lastValidBlockHeight: bigint,
