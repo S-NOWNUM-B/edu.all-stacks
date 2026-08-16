@@ -68,3 +68,11 @@ export function watchAccount(
   wallet: CompatibleWallet,
   update: (account?: WalletAccount) => void,
 ) {
+  return wallet.features[StandardEvents]?.on("change", (event) => {
+    if (event.accounts)
+      update(
+        event.accounts.find(
+          (a) =>
+            a.chains.includes("solana:devnet") &&
+            a.features.includes(SolanaSignTransaction),
+        ),
