@@ -111,3 +111,10 @@ export async function sendWallet(
   account: WalletAccount,
   instructions: readonly Instruction[],
   update: (state: TxStatus) => void,
+) {
+  update({ phase: "Подготовка транзакции" });
+  const { value: latest } = await rpc
+    .getLatestBlockhash({ commitment: "confirmed" })
+    .send();
+  const message = pipe(
+    createTransactionMessage({ version: 0 }),
