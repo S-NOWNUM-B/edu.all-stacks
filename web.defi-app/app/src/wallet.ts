@@ -118,3 +118,10 @@ export async function sendWallet(
     .send();
   const message = pipe(
     createTransactionMessage({ version: 0 }),
+    (m) => setTransactionMessageFeePayer(address(account.address), m),
+    (m) => setTransactionMessageLifetimeUsingBlockhash(latest, m),
+    (m) => appendTransactionMessageInstructions(instructions, m),
+  );
+  const transaction = new Uint8Array(
+    getTransactionEncoder().encode(compileTransaction(message)),
+  );
