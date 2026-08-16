@@ -97,3 +97,10 @@ export async function confirm(
       status?.confirmationStatus === "finalized"
     )
       return;
+    if (
+      (await rpc.getBlockHeight({ commitment: "confirmed" }).send()) >
+      lastValidBlockHeight
+    )
+      throw new Error("Время действия транзакции истекло.");
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+  }
