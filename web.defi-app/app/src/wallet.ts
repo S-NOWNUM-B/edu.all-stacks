@@ -83,3 +83,10 @@ export type TxStatus = { phase: string; signature?: string };
 export async function confirm(
   signature: Signature,
   lastValidBlockHeight: bigint,
+) {
+  const deadline = Date.now() + 90_000;
+  while (Date.now() < deadline) {
+    const result = await rpc
+      .getSignatureStatuses([signature], { searchTransactionHistory: true })
+      .send();
+    const status = result.value[0];
