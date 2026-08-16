@@ -104,3 +104,10 @@ export async function confirm(
       throw new Error("Время действия транзакции истекло.");
     await new Promise((resolve) => setTimeout(resolve, 1200));
   }
+  throw new Error("Время ожидания подтверждения истекло.");
+}
+export async function sendWallet(
+  wallet: CompatibleWallet,
+  account: WalletAccount,
+  instructions: readonly Instruction[],
+  update: (state: TxStatus) => void,
