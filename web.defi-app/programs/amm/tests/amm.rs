@@ -496,3 +496,28 @@ fn signature_required_and_legacy_program_rejected() {
         Message::new(&[instruction], Some(&f.payer.pubkey())),
         f.svm.latest_blockhash(),
     );
+    let failure = f.svm.send_transaction(tx).unwrap_err();
+    assert_eq!(
+        failure.err,
+        TransactionError::InstructionError(
+            0,
+            InstructionError::Custom(anchor_lang::error::ErrorCode::AccountNotSigner.into())
+        )
+    );
+    for (key, original) in keys.iter().zip(before) {
+        assert_eq!(f.svm.get_account(key), original);
+    }
+    let mut a = f.accounts();
+    a.token_program = anchor_spl::token::ID;
+    f.reject(
+        ix(
+            a,
+            instruction::SwapExactIn {
+                a_to_b: true,
+                amount_in: 1000,
+                min_amount_out: 0,
+            },
+        ),
+        anchor_lang::error::ErrorCode::ConstraintMintTokenProgram.into(),
+    );
+}
