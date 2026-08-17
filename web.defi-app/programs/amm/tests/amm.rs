@@ -222,3 +222,28 @@ impl Fixture {
         spl_token_2022::extension::StateWithExtensions::<TokenAccount>::unpack(
             &self.svm.get_account(&key).unwrap().data,
         )
+        .unwrap()
+        .base
+        .amount
+    }
+    fn supply(&self) -> u64 {
+        Mint::unpack(&self.svm.get_account(&self.lp).unwrap().data)
+            .unwrap()
+            .supply
+    }
+    fn reject(&mut self, instruction: Instruction, code: u32) {
+        let mut keys: Vec<_> = instruction.accounts.iter().map(|a| a.pubkey).collect();
+        keys.extend(self.tokens);
+        keys.extend(self.vaults);
+        keys.extend(self.mints);
+        keys.extend([self.pool, self.lp]);
+        keys.sort();
+        keys.dedup();
+        keys.retain(|k| *k != self.payer.pubkey());
+        let before: Vec<_> = keys.iter().map(|k| self.svm.get_account(k)).collect();
+        let failure = self.send(&[instruction]).expect_err("must reject");
+        assert_eq!(
+            failure.err,
+            TransactionError::InstructionError(0, InstructionError::Custom(code)),
+            "{:?}",
+            failure.meta.logs
