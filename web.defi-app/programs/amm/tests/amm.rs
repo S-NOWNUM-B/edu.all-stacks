@@ -296,3 +296,28 @@ fn proportional_deposit_keeps_unused_tokens() {
     assert_eq!(f.balance(f.tokens[1]), 40_000_000);
 }
 #[test]
+fn swap_a_to_b_retains_fee_and_increases_k() {
+    let mut f = Fixture::funded();
+    let expected = 40_000_000u128 * 997_000 / 10_997_000;
+    f.send(&[f.swap(true, 1_000_000, expected as u64)]).unwrap();
+    assert_eq!(f.balance(f.vaults[0]), 11_000_000);
+    assert_eq!(f.balance(f.vaults[1]), 40_000_000 - expected as u64);
+    assert_eq!(f.balance(f.tokens[1]), 60_000_000 + expected as u64);
+    assert_eq!(f.supply(), 20_000_000);
+    assert!(
+        u128::from(f.balance(f.vaults[0])) * u128::from(f.balance(f.vaults[1]))
+            >= 400_000_000_000_000
+    );
+}
+#[test]
+fn swap_b_to_a() {
+    let mut f = Fixture::funded();
+    let expected = 10_000_000u128 * 997_000 / 40_997_000;
+    f.send(&[f.swap(false, 1_000_000, expected as u64)])
+        .unwrap();
+    assert_eq!(f.balance(f.vaults[1]), 41_000_000);
+    assert_eq!(f.balance(f.tokens[0]), 90_000_000 + expected as u64);
+}
+#[test]
+fn withdraw_burns_shares_and_can_empty_pool() {
+    let mut f = Fixture::funded();
