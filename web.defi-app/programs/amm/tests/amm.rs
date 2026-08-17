@@ -396,3 +396,28 @@ fn another_users_account_rejected() {
 }
 #[test]
 fn slippage_enforced_for_all_operations() {
+    let mut f = Fixture::funded();
+    for instruction in [
+        f.swap(true, 1_000_000, 40_000_000),
+        f.add(1_000_000, 4_000_000, 2_000_001),
+        f.remove(1_000_000, 500_001, 0),
+    ] {
+        f.reject(instruction, AmmError::SlippageExceeded.into());
+    }
+}
+#[test]
+fn second_transfer_failure_rolls_back_first() {
+    let mut f = Fixture::funded();
+    f.reject(f.add(20_000_000, 80_000_000, 0), 1);
+    f.reject(f.swap(true, INITIAL, 0), 1);
+}
+#[test]
+fn reversed_and_identical_mints_rejected() {
+    for identical in [false, true] {
+        let mut f = Fixture::new();
+        let mut instruction = f.initialize();
+        instruction.accounts[1].pubkey = f.mints[1];
+        instruction.accounts[2].pubkey = if identical { f.mints[1] } else { f.mints[0] };
+        let pool = Pubkey::find_program_address(
+            &[
+                b"pool",
