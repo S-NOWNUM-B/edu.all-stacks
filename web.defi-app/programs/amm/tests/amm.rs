@@ -247,3 +247,27 @@ impl Fixture {
             TransactionError::InstructionError(0, InstructionError::Custom(code)),
             "{:?}",
             failure.meta.logs
+        );
+        for (key, expected) in keys.iter().zip(before) {
+            assert_eq!(self.svm.get_account(key), expected, "changed {key}");
+        }
+    }
+}
+#[test]
+fn initialize_pool() {
+    let mut f = Fixture::new();
+    f.send(&[f.initialize()]).unwrap();
+    let account = f.svm.get_account(&f.pool).unwrap();
+    assert_eq!(account.owner, ID);
+    let p = PoolState::try_deserialize(&mut account.data.as_slice()).unwrap();
+    assert_eq!([p.mint_a, p.mint_b], f.mints);
+    assert_eq!([p.vault_a, p.vault_b], f.vaults);
+    assert_eq!(p.lp_mint, f.lp);
+    assert_eq!(p.fee_bps, 30);
+    let lp = Mint::unpack(&f.svm.get_account(&f.lp).unwrap().data).unwrap();
+    assert_eq!(lp.mint_authority.unwrap(), f.pool);
+    assert!(lp.freeze_authority.is_none());
+    assert_eq!(lp.supply, 0);
+    for key in f.vaults {
+        let a = f.svm.get_account(&key).unwrap();
+        assert_eq!(a.owner, token_2022::ID);
