@@ -346,3 +346,28 @@ fn wrong_mint_rejected() {
     let mut f = Fixture::funded();
     let mut a = f.accounts();
     a.mint_a = f.mints[1];
+    f.reject(
+        ix(
+            a,
+            instruction::SwapExactIn {
+                a_to_b: true,
+                amount_in: 1_000,
+                min_amount_out: 0,
+            },
+        ),
+        AmmError::InvalidMint.into(),
+    );
+}
+#[test]
+fn wrong_vault_rejected() {
+    let mut f = Fixture::funded();
+    let fake = f.foreign_ata(f.mints[0]);
+    let mut a = f.accounts();
+    a.vault_a = fake;
+    f.reject(
+        ix(
+            a,
+            instruction::SwapExactIn {
+                a_to_b: true,
+                amount_in: 1_000,
+                min_amount_out: 0,
