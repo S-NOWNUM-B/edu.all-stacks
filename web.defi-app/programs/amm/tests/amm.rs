@@ -97,3 +97,28 @@ impl Fixture {
         f.lp = Pubkey::find_program_address(&[b"lp_mint", f.pool.as_ref()], &ID).0;
         f.tokens = [f.mints[0], f.mints[1], f.lp].map(|m| {
             get_associated_token_address_with_program_id(&f.user.pubkey(), &m, &token_2022::ID)
+        });
+        f
+    }
+    fn send(
+        &mut self,
+        instructions: &[Instruction],
+    ) -> Result<(), Box<litesvm::types::FailedTransactionMetadata>> {
+        self.svm.expire_blockhash();
+        let tx = Transaction::new(
+            &[&self.payer, &self.user],
+            Message::new(instructions, Some(&self.payer.pubkey())),
+            self.svm.latest_blockhash(),
+        );
+        self.svm.send_transaction(tx).map(|_| ()).map_err(Box::new)
+    }
+    fn initialize(&self) -> Instruction {
+        ix(
+            accounts::InitializePool {
+                user: self.user.pubkey(),
+                mint_a: self.mints[0],
+                mint_b: self.mints[1],
+                pool: self.pool,
+                vault_a: self.vaults[0],
+                vault_b: self.vaults[1],
+                lp_mint: self.lp,
