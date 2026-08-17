@@ -421,3 +421,28 @@ fn reversed_and_identical_mints_rejected() {
         let pool = Pubkey::find_program_address(
             &[
                 b"pool",
+                instruction.accounts[1].pubkey.as_ref(),
+                instruction.accounts[2].pubkey.as_ref(),
+            ],
+            &ID,
+        )
+        .0;
+        instruction.accounts[3].pubkey = pool;
+        for (index, seed) in [
+            (4, b"vault_a".as_slice()),
+            (5, b"vault_b".as_slice()),
+            (6, b"lp_mint".as_slice()),
+        ] {
+            instruction.accounts[index].pubkey =
+                Pubkey::find_program_address(&[seed, pool.as_ref()], &ID).0;
+        }
+        f.reject(instruction, AmmError::InvalidMintPair.into());
+    }
+}
+#[test]
+fn cannot_withdraw_without_lp_and_zero_output_rejected() {
+    let mut f = Fixture::funded();
+    let other = f.foreign_ata(f.lp);
+    let move_lp = spl_token_2022::instruction::transfer_checked(
+        &token_2022::ID,
+        &f.tokens[2],
