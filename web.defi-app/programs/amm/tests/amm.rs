@@ -371,3 +371,28 @@ fn wrong_vault_rejected() {
                 a_to_b: true,
                 amount_in: 1_000,
                 min_amount_out: 0,
+            },
+        ),
+        AmmError::InvalidVault.into(),
+    );
+}
+#[test]
+fn another_users_account_rejected() {
+    let mut f = Fixture::funded();
+    let fake = f.foreign_ata(f.mints[0]);
+    let mut a = f.accounts();
+    a.user_a = fake;
+    f.reject(
+        ix(
+            a,
+            instruction::SwapExactIn {
+                a_to_b: true,
+                amount_in: 1_000,
+                min_amount_out: 0,
+            },
+        ),
+        anchor_lang::error::ErrorCode::ConstraintTokenOwner.into(),
+    );
+}
+#[test]
+fn slippage_enforced_for_all_operations() {
