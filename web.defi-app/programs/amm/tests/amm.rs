@@ -172,3 +172,28 @@ impl Fixture {
                 min_b,
             },
         )
+    }
+    fn ready() -> Self {
+        let mut f = Self::new();
+        f.send(&[f.initialize()]).unwrap();
+        for mint in [f.mints[0], f.mints[1], f.lp] {
+            let create = spl_associated_token_account::instruction::create_associated_token_account(
+                &f.user.pubkey(),
+                &f.user.pubkey(),
+                &mint,
+                &token_2022::ID,
+            );
+            f.send(&[create]).unwrap();
+        }
+        for i in 0..2 {
+            let mint = spl_token_2022::instruction::mint_to_checked(
+                &token_2022::ID,
+                &f.mints[i],
+                &f.tokens[i],
+                &f.user.pubkey(),
+                &[],
+                INITIAL,
+                6,
+            )
+            .unwrap();
+            f.send(&[mint]).unwrap();
