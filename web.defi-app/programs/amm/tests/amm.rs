@@ -271,3 +271,28 @@ fn initialize_pool() {
     for key in f.vaults {
         let a = f.svm.get_account(&key).unwrap();
         assert_eq!(a.owner, token_2022::ID);
+        let t = TokenAccount::unpack(&a.data).unwrap();
+        assert_eq!(t.owner, f.pool);
+        assert_eq!(t.amount, 0);
+    }
+}
+#[test]
+fn initial_liquidity() {
+    let f = Fixture::funded();
+    assert_eq!(f.supply(), 20_000_000);
+    assert_eq!(f.balance(f.tokens[2]), 20_000_000);
+    assert_eq!(f.balance(f.vaults[0]), 10_000_000);
+    assert_eq!(f.balance(f.vaults[1]), 40_000_000);
+    assert_eq!(f.balance(f.tokens[0]), 90_000_000);
+    assert_eq!(f.balance(f.tokens[1]), 60_000_000);
+}
+#[test]
+fn proportional_deposit_keeps_unused_tokens() {
+    let mut f = Fixture::funded();
+    f.send(&[f.add(5_000_000, 30_000_000, 10_000_000)]).unwrap();
+    assert_eq!(f.supply(), 30_000_000);
+    assert_eq!(f.balance(f.vaults[0]), 15_000_000);
+    assert_eq!(f.balance(f.vaults[1]), 60_000_000);
+    assert_eq!(f.balance(f.tokens[1]), 40_000_000);
+}
+#[test]
