@@ -147,3 +147,28 @@ impl Fixture {
         ix(
             self.accounts(),
             instruction::AddLiquidity {
+                max_a: a,
+                max_b: b,
+                min_lp: min,
+            },
+        )
+    }
+    fn swap(&self, direction: bool, input: u64, min: u64) -> Instruction {
+        ix(
+            self.accounts(),
+            instruction::SwapExactIn {
+                a_to_b: direction,
+                amount_in: input,
+                min_amount_out: min,
+            },
+        )
+    }
+    fn remove(&self, shares: u64, min_a: u64, min_b: u64) -> Instruction {
+        ix(
+            self.accounts(),
+            instruction::RemoveLiquidity {
+                lp_amount: shares,
+                min_a,
+                min_b,
+            },
+        )
