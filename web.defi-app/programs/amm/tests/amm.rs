@@ -122,3 +122,28 @@ impl Fixture {
                 vault_a: self.vaults[0],
                 vault_b: self.vaults[1],
                 lp_mint: self.lp,
+                token_program: token_2022::ID,
+                system_program: anchor_lang::system_program::ID,
+            },
+            instruction::InitializePool {},
+        )
+    }
+    fn accounts(&self) -> accounts::Trade {
+        accounts::Trade {
+            user: self.user.pubkey(),
+            pool: self.pool,
+            mint_a: self.mints[0],
+            mint_b: self.mints[1],
+            vault_a: self.vaults[0],
+            vault_b: self.vaults[1],
+            lp_mint: self.lp,
+            user_a: self.tokens[0],
+            user_b: self.tokens[1],
+            user_lp: self.tokens[2],
+            token_program: token_2022::ID,
+        }
+    }
+    fn add(&self, a: u64, b: u64, min: u64) -> Instruction {
+        ix(
+            self.accounts(),
+            instruction::AddLiquidity {
