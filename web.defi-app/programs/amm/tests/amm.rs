@@ -471,3 +471,28 @@ fn arithmetic_extremes_and_rounding() {
     assert!(amm::math::mul_div(u64::MAX, u64::MAX, 1, false).is_err());
     assert!(amm::math::mul_div(1, 1, 0, false).is_err());
     assert_eq!(amm::math::deposit(2, 4, 3, 7, 5).unwrap(), (2, 3, 2));
+    let mut f = Fixture::ready();
+    f.reject(f.swap(true, 100, 0), AmmError::InsufficientLiquidity.into());
+}
+
+#[test]
+fn signature_required_and_legacy_program_rejected() {
+    let mut f = Fixture::funded();
+    let mut instruction = f.swap(true, 1000, 0);
+    instruction.accounts[0].is_signer = false;
+    let keys = [
+        f.pool,
+        f.lp,
+        f.vaults[0],
+        f.vaults[1],
+        f.tokens[0],
+        f.tokens[1],
+        f.tokens[2],
+    ];
+    let before: Vec<_> = keys.iter().map(|k| f.svm.get_account(k)).collect();
+    f.svm.expire_blockhash();
+    let tx = Transaction::new(
+        &[&f.payer],
+        Message::new(&[instruction], Some(&f.payer.pubkey())),
+        f.svm.latest_blockhash(),
+    );
