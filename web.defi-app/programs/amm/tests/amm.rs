@@ -446,3 +446,28 @@ fn cannot_withdraw_without_lp_and_zero_output_rejected() {
     let move_lp = spl_token_2022::instruction::transfer_checked(
         &token_2022::ID,
         &f.tokens[2],
+        &f.lp,
+        &other,
+        &f.user.pubkey(),
+        &[],
+        19_000_000,
+        6,
+    )
+    .unwrap();
+    f.send(&[move_lp]).unwrap();
+    f.reject(f.remove(1_000_001, 0, 0), 1);
+    f.reject(f.swap(true, 1, 0), AmmError::ZeroOutput.into());
+}
+#[test]
+fn arithmetic_extremes_and_rounding() {
+    assert_eq!(
+        amm::math::deposit(u64::MAX, u64::MAX, 0, 0, 0).unwrap(),
+        (u64::MAX, u64::MAX, u64::MAX)
+    );
+    assert_eq!(
+        amm::math::mul_div(u64::MAX, u64::MAX, u64::MAX, true).unwrap(),
+        u64::MAX
+    );
+    assert!(amm::math::mul_div(u64::MAX, u64::MAX, 1, false).is_err());
+    assert!(amm::math::mul_div(1, 1, 0, false).is_err());
+    assert_eq!(amm::math::deposit(2, 4, 3, 7, 5).unwrap(), (2, 3, 2));
