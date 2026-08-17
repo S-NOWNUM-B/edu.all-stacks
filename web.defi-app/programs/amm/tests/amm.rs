@@ -197,3 +197,28 @@ impl Fixture {
             )
             .unwrap();
             f.send(&[mint]).unwrap();
+        }
+        f
+    }
+    fn foreign_ata(&mut self, mint: Pubkey) -> Pubkey {
+        let owner = Keypair::new().pubkey();
+        let key = get_associated_token_address_with_program_id(&owner, &mint, &token_2022::ID);
+        let create = spl_associated_token_account::instruction::create_associated_token_account(
+            &self.user.pubkey(),
+            &owner,
+            &mint,
+            &token_2022::ID,
+        );
+        self.send(&[create]).unwrap();
+        key
+    }
+    fn funded() -> Self {
+        let mut f = Self::ready();
+        f.send(&[f.add(10_000_000, 40_000_000, 20_000_000)])
+            .unwrap();
+        f
+    }
+    fn balance(&self, key: Pubkey) -> u64 {
+        spl_token_2022::extension::StateWithExtensions::<TokenAccount>::unpack(
+            &self.svm.get_account(&key).unwrap().data,
+        )
