@@ -321,3 +321,28 @@ fn swap_b_to_a() {
 #[test]
 fn withdraw_burns_shares_and_can_empty_pool() {
     let mut f = Fixture::funded();
+    f.send(&[f.remove(5_000_000, 2_500_000, 10_000_000)])
+        .unwrap();
+    assert_eq!(f.supply(), 15_000_000);
+    assert_eq!(f.balance(f.tokens[2]), 15_000_000);
+    assert_eq!(f.balance(f.tokens[0]), 92_500_000);
+    f.send(&[f.remove(15_000_000, 7_500_000, 30_000_000)])
+        .unwrap();
+    assert_eq!(f.supply(), 0);
+    assert_eq!(f.balance(f.vaults[0]), 0);
+    assert_eq!(f.balance(f.vaults[1]), 0);
+    f.send(&[f.add(1_000_000, 1_000_000, 1_000_000)]).unwrap();
+    assert_eq!(f.supply(), 1_000_000);
+}
+#[test]
+fn zero_amounts_rejected() {
+    let mut f = Fixture::funded();
+    for instruction in [f.add(0, 1, 0), f.swap(true, 0, 0), f.remove(0, 0, 0)] {
+        f.reject(instruction, AmmError::AmountMustBePositive.into());
+    }
+}
+#[test]
+fn wrong_mint_rejected() {
+    let mut f = Fixture::funded();
+    let mut a = f.accounts();
+    a.mint_a = f.mints[1];
