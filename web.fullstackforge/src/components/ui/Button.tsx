@@ -18,3 +18,10 @@ const buttonVariants = cva(
           "bg-gray-800 text-gray-300 border-2 border-gray-700 shadow-sm hover:bg-gray-700 hover:text-white hover:border-red-600 hover:shadow-lg hover:shadow-red-600/30 active:scale-95",
         ghost:
           "text-gray-400 hover:bg-gray-800 hover:text-white active:scale-95",
+        link:
+          "text-red-600 underline-offset-4 hover:underline hover:text-red-500",
+        neon:
+          "bg-gray-700 border-2 border-gray-600 text-white shadow-md hover:border-red-600 hover:bg-gradient-to-r hover:from-red-600/20 hover:to-red-400/20 hover:shadow-2xl hover:shadow-red-600/60 hover:scale-105 active:scale-95 font-semibold",
+      },
+      size: {
+        default: "h-10 px-4 py-2",
