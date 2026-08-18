@@ -11,3 +11,10 @@ const buttonVariants = cva(
         default:
           "bg-gray-700 text-white shadow border-2 border-gray-600 hover:bg-gray-600 hover:border-red-600 hover:shadow-lg hover:shadow-red-600/50 active:scale-95",
         destructive:
+          "bg-gray-700 border-2 border-red-500/50 text-white shadow-sm hover:bg-red-500 hover:shadow-lg hover:shadow-red-500/50 active:scale-95",
+        outline:
+          "border-2 border-gray-600 bg-transparent text-gray-300 hover:bg-gray-700 hover:text-white hover:border-red-600 hover:shadow-lg hover:shadow-red-600/30 active:scale-95",
+        secondary:
+          "bg-gray-800 text-gray-300 border-2 border-gray-700 shadow-sm hover:bg-gray-700 hover:text-white hover:border-red-600 hover:shadow-lg hover:shadow-red-600/30 active:scale-95",
+        ghost:
+          "text-gray-400 hover:bg-gray-800 hover:text-white active:scale-95",
