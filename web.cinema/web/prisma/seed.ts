@@ -27,3 +27,13 @@ async function main() {
 
 	const animation = await prisma.genre.create({
 		data: { name: 'Animation', slug: 'animation' },
+	});
+
+	// Сериал: The Boys 3
+	await prisma.series.create({
+		data: {
+			slug: 'the-boys-3',
+			title: 'The Boys 3',
+			description: 'Хоумлендер окончательно теряет связь с реальностью, становясь непредсказуемой угрозой для всего мира',
+			year: 2019,
+			ratingAge: '18+',
