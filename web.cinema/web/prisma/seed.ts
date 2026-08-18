@@ -17,3 +17,13 @@ async function main() {
 	// Очистка данных
 	await prisma.episode.deleteMany();
 	await prisma.series.deleteMany();
+	await prisma.season.deleteMany();
+	await prisma.genre.deleteMany();
+
+	// Создание жанров
+	const sciFi = await prisma.genre.create({
+		data: { name: 'Sci-Fi', slug: 'sci-fi' },
+	});
+
+	const animation = await prisma.genre.create({
+		data: { name: 'Animation', slug: 'animation' },
