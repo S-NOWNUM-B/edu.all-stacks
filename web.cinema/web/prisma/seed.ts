@@ -67,3 +67,13 @@ async function main() {
 									title: 'Barbary Coast',
 									videoUrl: VIDEO_URL,
 									durationSec: 3660,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_3_1.jpg',
+								},
+								{
+									number: 4,
+									title: 'Glorious Five Year Plan',
+									videoUrl: VIDEO_URL,
+									durationSec: 3780,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_4_1.jpg',
+								},
+								{
