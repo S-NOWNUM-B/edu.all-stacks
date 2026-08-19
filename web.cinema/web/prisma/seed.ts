@@ -47,3 +47,13 @@ async function main() {
 					{
 						number: 3,
 						episodes: {
+							create: [
+								{
+									number: 1,
+									title: 'Payback',
+									videoUrl: VIDEO_URL,
+									durationSec: 3720,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_1_1.jpg',
+								},
+								{
+									number: 2,
