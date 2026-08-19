@@ -127,3 +127,13 @@ async function main() {
 			},
 			seasons: {
 				create: [
+					{
+						number: 1,
+						episodes: {
+							create: [
+								{
+									number: 1,
+									title: 'Dungeons & Dragons',
+									videoUrl: VIDEO_URL,
+									durationSec: 600,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_1_1.jpg',
