@@ -87,3 +87,13 @@ async function main() {
 									number: 6,
 									title: 'Herogasm',
 									videoUrl: VIDEO_URL,
+									durationSec: 3600,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_6_1.jpg',
+								},
+								{
+									number: 7,
+									title: 'Here Comes a Candle to Light You to Bed',
+									videoUrl: VIDEO_URL,
+									durationSec: 3660,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_7_1.jpg',
+								},
