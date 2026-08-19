@@ -147,3 +147,13 @@ async function main() {
 								},
 								{
 									number: 3,
+									title: 'New World',
+									videoUrl: VIDEO_URL,
+									durationSec: 840,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_3_1.jpg',
+								},
+								{
+									number: 4,
+									title: 'Unreal Tournament',
+									videoUrl: VIDEO_URL,
+									durationSec: 840,
