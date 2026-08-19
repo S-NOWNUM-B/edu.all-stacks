@@ -37,3 +37,13 @@ async function main() {
 			description: 'Хоумлендер окончательно теряет связь с реальностью, становясь непредсказуемой угрозой для всего мира',
 			year: 2019,
 			ratingAge: '18+',
+			imageUrl: '/images/tb/hero-image.jpg',
+			posterUrl: '/images/tb/poster.jpg',
+			genres: {
+				connect: { id: sciFi.id },
+			},
+			seasons: {
+				create: [
+					{
+						number: 3,
+						episodes: {
