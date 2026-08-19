@@ -107,3 +107,13 @@ async function main() {
 							],
 						},
 					},
+				],
+			},
+		},
+	});
+
+	// Сериал: Secret Level
+	await prisma.series.create({
+		data: {
+			slug: 'secret-level',
+			title: 'Secret Level',
