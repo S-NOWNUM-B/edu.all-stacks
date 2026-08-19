@@ -57,3 +57,13 @@ async function main() {
 								},
 								{
 									number: 2,
+									title: 'The Only Man In The Sky',
+									videoUrl: VIDEO_URL,
+									durationSec: 3720,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_2_1.jpg',
+								},
+								{
+									number: 3,
+									title: 'Barbary Coast',
+									videoUrl: VIDEO_URL,
+									durationSec: 3660,
