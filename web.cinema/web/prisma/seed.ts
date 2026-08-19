@@ -117,3 +117,13 @@ async function main() {
 		data: {
 			slug: 'secret-level',
 			title: 'Secret Level',
+			description: 'В каждой серии оживают миры самых культовых видеоигр в истории человечества',
+			year: 2024,
+			ratingAge: '18+',
+			imageUrl: '/images/sl/hero-image.jpg',
+			posterUrl: '/images/sl/poster.jpg',
+			genres: {
+				connect: { id: animation.id },
+			},
+			seasons: {
+				create: [
