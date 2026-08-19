@@ -97,3 +97,13 @@ async function main() {
 									durationSec: 3660,
 									thumbnailUrl: '/images/tb/season_3/imgi_3_e_7_1.jpg',
 								},
+								{
+									number: 8,
+									title: 'The Instant White-Hot Wild',
+									videoUrl: VIDEO_URL,
+									durationSec: 3960,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_8_1.jpg',
+								},
+							],
+						},
+					},
