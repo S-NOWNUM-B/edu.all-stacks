@@ -137,3 +137,13 @@ async function main() {
 									videoUrl: VIDEO_URL,
 									durationSec: 600,
 									thumbnailUrl: '/images/sl/season_1/imgi_1_e_1_1.jpg',
+								},
+								{
+									number: 2,
+									title: 'SIFU',
+									videoUrl: VIDEO_URL,
+									durationSec: 900,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_2_1.jpg',
+								},
+								{
+									number: 3,
