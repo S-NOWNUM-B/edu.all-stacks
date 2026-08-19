@@ -157,3 +157,13 @@ async function main() {
 									title: 'Unreal Tournament',
 									videoUrl: VIDEO_URL,
 									durationSec: 840,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_4_1.jpg',
+								},
+								{
+									number: 5,
+									title: 'Warhammer 40,000',
+									videoUrl: VIDEO_URL,
+									durationSec: 780,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_5_1.jpg',
+								},
+								{
