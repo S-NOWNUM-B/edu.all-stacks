@@ -187,3 +187,13 @@ async function main() {
 									durationSec: 900,
 									thumbnailUrl: '/images/sl/season_1/imgi_1_e_8_1.jpg',
 								},
+							],
+						},
+					},
+				],
+			},
+		},
+	});
+}
+
+main()
