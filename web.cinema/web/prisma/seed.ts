@@ -177,3 +177,13 @@ async function main() {
 									number: 7,
 									title: 'Armored Core',
 									videoUrl: VIDEO_URL,
+									durationSec: 1080,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_7_1.jpg',
+								},
+								{
+									number: 8,
+									title: 'The Outer Worlds',
+									videoUrl: VIDEO_URL,
+									durationSec: 900,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_8_1.jpg',
+								},
