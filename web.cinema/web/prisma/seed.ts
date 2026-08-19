@@ -167,3 +167,13 @@ async function main() {
 									thumbnailUrl: '/images/sl/season_1/imgi_1_e_5_1.jpg',
 								},
 								{
+									number: 6,
+									title: 'PAC-MAN',
+									videoUrl: VIDEO_URL,
+									durationSec: 480,
+									thumbnailUrl: '/images/sl/season_1/imgi_1_e_6_1.jpg',
+								},
+								{
+									number: 7,
+									title: 'Armored Core',
+									videoUrl: VIDEO_URL,
