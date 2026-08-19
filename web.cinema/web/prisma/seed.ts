@@ -77,3 +77,13 @@ async function main() {
 									thumbnailUrl: '/images/tb/season_3/imgi_3_e_4_1.jpg',
 								},
 								{
+									number: 5,
+									title: 'The Last Time to Look on This World of Lies',
+									videoUrl: VIDEO_URL,
+									durationSec: 3540,
+									thumbnailUrl: '/images/tb/season_3/imgi_3_e_5_1.jpg',
+								},
+								{
+									number: 6,
+									title: 'Herogasm',
+									videoUrl: VIDEO_URL,
