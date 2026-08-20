@@ -7,3 +7,12 @@ export const metadata: Metadata = {
     title: 'Обо мне | FullStackForge',
     description: 'Fullstack разработчик с опытом создания современных веб-решений',
   },
+};
+
+export default function AboutLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}
