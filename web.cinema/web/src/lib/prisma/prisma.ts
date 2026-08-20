@@ -15,3 +15,12 @@ function createPrismaClient() {
     adapter: new PrismaPg(connectionString), // Создаем новый экземпляр PrismaClient с адаптером PostgreSQL, используя строку подключения
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'], // В режиме разработки логируем ошибки и предупреждения, в продакшене только ошибки
   });
+}
+
+export const prisma =
+  globalForPrisma.prisma ??
+  createPrismaClient(); // Создаем экземпляр PrismaClient, который будет использоваться для взаимодействия с базой данных. Если в глобальной переменной уже есть экземпляр, используем его, иначе создаем новый
+
+if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma; // В режиме разработки сохраняем экземпляр PrismaClient в глобальной переменной, чтобы избежать создания нескольких экземпляров при горячей перезагрузке
+
+export default prisma; // Экспортируем экземпляр PrismaClient для использования в других частях приложения
