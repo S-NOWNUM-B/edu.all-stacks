@@ -250,3 +250,24 @@ function AboutContent() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="mb-20"
           >
+            <h2 className="text-3xl font-bold text-white mb-8">
+              Текущий фокус
+            </h2>
+            <div className="p-8 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+              <ul className="grid md:grid-cols-2 gap-4">
+                {focusAreas.map((area, index) => (
+                  <motion.li
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 * index }}
+                    className="group flex items-start gap-3"
+                  >
+                    <div className="mt-1.5 w-2 h-2 rounded-full bg-red-600 shrink-0 group-hover:scale-150 transition-transform" />
+                    <span className="text-gray-300 group-hover:text-white transition-colors">
+                      {area}
+                    </span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
