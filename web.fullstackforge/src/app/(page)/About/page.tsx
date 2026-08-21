@@ -187,3 +187,24 @@ function AboutContent() {
                     fill
                     className="object-cover object-top"
                     priority
+                  />
+                </div>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  className="flex justify-center mt-auto pt-6"
+                >
+                  <motion.a
+                    href="/resume.pdf"
+                    download="Resume_Mamaev_Stanislav.pdf"
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-full px-6 py-3 bg-[#212936] hover:bg-red-700 text-white rounded-lg transition-all font-medium flex items-center justify-center gap-2 border border-gray-700/50 shadow-lg"
+                  >
+                    <Download className="w-5 h-5" />
+                    Скачать резюме
+                  </motion.a>
+                </motion.div>
+              </div>
+            </motion.div>
