@@ -145,3 +145,24 @@ function AboutContent() {
       {/* Background Effects */}
       <div className="absolute inset-0 bg-linear-to-b from-gray-900 via-black to-gray-900" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f20_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f20_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-red-600/10 rounded-full blur-2xl" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-400/10 rounded-full blur-2xl" />
+
+      {/* Content */}
+      <div className="relative z-10 w-full py-20 px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto max-w-7xl">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+              Привет, я{" "}
+              <span className="text-red-600 font-semibold">
+                Мамаев Станислав
+              </span>
+            </h1>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Fullstack Developer | Software Engineering Student
