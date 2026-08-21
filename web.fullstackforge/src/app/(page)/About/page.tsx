@@ -376,3 +376,24 @@ function AboutContent() {
                     key={index}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1.6 + index * 0.08 }}
+                    className="flex items-start gap-3 group"
+                  >
+                    <div className="mt-1.5 w-2 h-2 rounded-full bg-red-600 shrink-0 group-hover:scale-150 transition-transform" />
+                    <span className="text-gray-300 group-hover:text-white transition-colors">
+                      {competency}
+                    </span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+
+          {/* Professional Experience */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.8 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">
