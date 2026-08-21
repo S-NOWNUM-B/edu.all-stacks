@@ -166,3 +166,24 @@ function AboutContent() {
             </h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto">
               Fullstack Developer | Software Engineering Student
+            </p>
+          </motion.div>
+
+          {/* Profile Section with Photo */}
+          <div className="grid lg:grid-cols-3 items-stretch gap-8 mb-20">
+            {/* Photo */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="lg:col-span-1 h-full min-h-130 sm:min-h-140"
+            >
+              <div className="flex flex-col h-full">
+                <div className="relative flex-1 rounded-2xl overflow-hidden border border-red-600/30 bg-linear-to-br from-red-900/30 via-red-800/20 to-red-700/30 backdrop-blur-sm shadow-2xl shadow-red-600/10">
+                  {/* ФОТО ПРОФИЛЯ */}
+                  <Image
+                    src="/profile.jpeg"
+                    alt="Profile Photo"
+                    fill
+                    className="object-cover object-top"
+                    priority
