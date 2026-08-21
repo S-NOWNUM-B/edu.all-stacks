@@ -355,3 +355,24 @@ function AboutContent() {
                     </div>
                   </motion.div>
                 );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Key Competencies */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.4 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">
+              Ключевые компетенции
+            </h2>
+            <div className="p-8 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+              <ul className="grid md:grid-cols-2 gap-4">
+                {competencies.map((competency, index) => (
+                  <motion.li
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
