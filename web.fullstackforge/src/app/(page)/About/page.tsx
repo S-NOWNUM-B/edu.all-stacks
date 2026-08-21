@@ -334,3 +334,24 @@ function AboutContent() {
                   <motion.div
                     key={skill.title}
                     initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.2 + index * 0.1 }}
+                    className="group"
+                  >
+                    <div className="h-full p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm hover:border-red-500/50 transition-all hover:shadow-xl hover:shadow-red-500/10">
+                      <div className="flex items-start gap-4">
+                        <div className="p-3 rounded-full border-2 border-red-500/50 bg-red-500/5 shrink-0 group-hover:bg-red-500/10 group-hover:border-red-500 transition-all">
+                          <Icon className="w-7 h-7 text-red-500" />
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-red-400 transition-colors">
+                            {skill.title}
+                          </h3>
+                          <p className="text-sm text-gray-400 leading-relaxed">
+                            {skill.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
