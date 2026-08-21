@@ -313,3 +313,24 @@ function AboutContent() {
                     );
                   })
                 ) : (
+                  <div className="text-gray-500">Технологии не добавлены</div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Skills (Навыки) */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">Навыки</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {skills.map((skill, index) => {
+                const Icon = skill.icon;
+                return (
+                  <motion.div
+                    key={skill.title}
+                    initial={{ opacity: 0, y: 20 }}
