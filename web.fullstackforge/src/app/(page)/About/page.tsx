@@ -103,3 +103,24 @@ const experience = [
     icon: HardHat,
   },
   {
+    title:
+      "Helpdesk система для Агентство Республики Казахстан по регулированию и развитию финансового рынка",
+    description:
+      "Разработка веб-сервиса управления заявками для распределённых команд разработчиков. Система обеспечивает прозрачную коммуникацию между клиентами и разработчиками с отслеживанием проблем, назначением исполнителей и приоритизацией задач через административную панель и встраиваемые виджеты.",
+    icon: Ticket,
+  },
+];
+
+function AboutContent() {
+  const [mounted, setMounted] = useState(false);
+  const [technologiesData, setTechnologiesData] = useState<Technology[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    setMounted(true);
+    const fetchTech = async () => {
+      try {
+        const res = await fetch("/api/technologies");
+        const json = await res.json();
+        if (json.success) {
+          setTechnologiesData(
