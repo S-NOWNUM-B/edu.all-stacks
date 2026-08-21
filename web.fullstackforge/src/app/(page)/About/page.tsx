@@ -271,3 +271,24 @@ function AboutContent() {
                 ))}
               </ul>
             </div>
+          </motion.div>
+
+          {/* Technologies Stack */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">
+              Технологический стек
+            </h2>
+            <div className="p-8 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+              <div className="flex flex-wrap justify-center gap-3">
+                {isLoading ? (
+                  <div className="text-gray-400 py-4">
+                    Загрузка технологий...
+                  </div>
+                ) : technologiesData.length > 0 ? (
+                  technologiesData.map((tech, index) => {
+                    const Icon = getIconByName(tech.iconName!);
