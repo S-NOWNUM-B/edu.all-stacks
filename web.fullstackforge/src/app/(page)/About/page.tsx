@@ -292,3 +292,24 @@ function AboutContent() {
                 ) : technologiesData.length > 0 ? (
                   technologiesData.map((tech, index) => {
                     const Icon = getIconByName(tech.iconName!);
+                    const isHex = tech.color.startsWith("#");
+                    const bgColor = isHex ? tech.color : "";
+                    const className = isHex
+                      ? "px-5 py-2.5 rounded-lg font-bold text-sm transition-all cursor-pointer shadow-lg flex items-center gap-2 text-white hover:scale-105"
+                      : `px-5 py-2.5 rounded-lg font-bold text-sm transition-all cursor-pointer shadow-lg flex items-center gap-2 text-white hover:scale-105 ${tech.color}`;
+
+                    return (
+                      <motion.div
+                        key={tech.name}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.2 + index * 0.03 }}
+                        style={isHex ? { backgroundColor: bgColor } : {}}
+                        className={className}
+                      >
+                        <Icon className="text-base" />
+                        <span>{tech.name}</span>
+                      </motion.div>
+                    );
+                  })
+                ) : (
