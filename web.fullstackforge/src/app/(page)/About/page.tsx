@@ -208,3 +208,24 @@ function AboutContent() {
                 </motion.div>
               </div>
             </motion.div>
+
+            {/* About Text */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="lg:col-span-2 flex flex-col justify-center"
+            >
+              <div className="h-full min-h-130 sm:min-h-140 p-8 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+                <div className="flex flex-col gap-6">
+                  <h2 className="text-3xl font-bold text-white">О себе</h2>
+                  <p className="text-gray-300 text-[17px] md:text-lg leading-8 text-justify">
+                    Разрабатываю масштабируемые приложения — от современных
+                    веб-сервисов до кроссплатформенного программного
+                    обеспечения. Предпочитаю полный цикл разработки:
+                    проектирование архитектуры, работу с данными и создание
+                    удобных, продуманных интерфейсов. Меня отличает широкий
+                    кругозор — от физики и истории до геймдева и дизайна, что
+                    помогает находить нестандартные решения в коде и подходить к
+                    задачам системно. Увлекаюсь видеоиграми, литературой и
+                    вселенными вроде Warhammer 40,000 и Mass Effect — они
