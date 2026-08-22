@@ -26,3 +26,10 @@ export function VideoJS({ options, onReady, className }: TVideoJSProps) {
 			const el = document.createElement('video-js')
 			el.classList.add('vjs-big-play-centered')
 			root.appendChild(el)
+
+			const player = (playerRef.current = videojs(el, options, () => {
+				onReady?.(player)
+			}))
+		} else {
+			const player = playerRef.current
+			player.autoplay(Boolean(options?.autoplay))
