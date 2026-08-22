@@ -418,3 +418,25 @@ function AboutContent() {
                         <div className="mt-0.5 p-1.5 rounded-lg bg-red-600/10 border border-red-600/30">
                           <Icon className="w-4 h-4 text-red-600" />
                         </div>
+                        <h4 className="text-xl font-semibold text-white group-hover:text-red-400 transition-colors">
+                          {exp.title}
+                        </h4>
+                      </div>
+                      <p className="text-gray-400 leading-relaxed pl-0 group-hover:text-gray-300 transition-colors">
+                        {exp.description}
+                      </p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AboutPage() {
+  return <AboutContent />;
+}
