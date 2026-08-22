@@ -19,3 +19,10 @@ export function VideoJS({ options, onReady, className }: TVideoJSProps) {
 	const playerRef = useRef<TPlayer | null>(null)
 
 	useEffect(() => {
+		const root = rootRef.current
+		if (!root) return
+
+		if (!playerRef.current) {
+			const el = document.createElement('video-js')
+			el.classList.add('vjs-big-play-centered')
+			root.appendChild(el)
