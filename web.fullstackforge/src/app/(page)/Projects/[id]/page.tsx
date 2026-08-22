@@ -101,3 +101,28 @@ export default function ProjectDetailPage() {
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-red-600/10 rounded-full blur-2xl" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-400/10 rounded-full blur-2xl" />
 
+      {/* Content */}
+      <main className="relative z-10 w-full">
+        {/* Hero Section */}
+        <section className="border-b border-gray-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14">
+            {/* Back Button */}
+            <Link
+              href="/Projects"
+              className="inline-block mb-4 sm:mb-6 lg:mb-8"
+            >
+              <button className="flex items-center gap-2 text-sm sm:text-base text-gray-400 hover:text-white transition-colors">
+                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                <span>Вернуться к проектам</span>
+              </button>
+            </Link>
+
+            {/* Project Header */}
+            <div className="mb-4 sm:mb-6">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                <span className="px-3 py-1 sm:px-4 sm:py-1.5 bg-red-600/10 text-red-400 rounded-full text-xs sm:text-sm font-medium border border-red-600/20">
+                  {project.category}
+                </span>
+                {project.clientName && (
+                  <span className="px-3 py-1 sm:px-4 sm:py-1.5 bg-gray-800/50 text-gray-300 rounded-full text-xs sm:text-sm font-medium border border-gray-700/50 flex items-center gap-1.5 sm:gap-2">
+                    <Globe className="w-3 h-3 sm:w-4 sm:h-4" />
