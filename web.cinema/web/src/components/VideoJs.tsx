@@ -12,3 +12,10 @@ type TVideoJSProps = {
 	options: TOptions
 	onReady?: (player: TPlayer) => void
 	className?: string
+}
+
+export function VideoJS({ options, onReady, className }: TVideoJSProps) {
+	const rootRef = useRef<HTMLDivElement | null>(null)
+	const playerRef = useRef<TPlayer | null>(null)
+
+	useEffect(() => {
