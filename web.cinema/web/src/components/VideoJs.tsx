@@ -47,3 +47,10 @@ export function VideoJS({ options, onReady, className }: TVideoJSProps) {
 
 	return (
 		<div
+			data-vjs-player
+			className={className}
+		>
+			<div ref={rootRef} />
+		</div>
+	)
+}
