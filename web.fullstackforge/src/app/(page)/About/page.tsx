@@ -397,3 +397,24 @@ function AboutContent() {
             className="mb-20"
           >
             <h2 className="text-3xl font-bold text-white mb-8">
+              Профессиональный опыт
+            </h2>
+            <div className="p-8 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+              <h3 className="text-2xl font-bold text-white mb-8">
+                Ключевые проекты
+              </h3>
+              <div className="space-y-8">
+                {experience.map((exp, index) => {
+                  const Icon = exp.icon;
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 2 + index * 0.2 }}
+                      className={`group ${index < experience.length - 1 ? "pb-8 border-b border-gray-700/50" : ""}`}
+                    >
+                      <div className="flex items-start gap-3 mb-3">
+                        <div className="mt-0.5 p-1.5 rounded-lg bg-red-600/10 border border-red-600/30">
+                          <Icon className="w-4 h-4 text-red-600" />
+                        </div>
