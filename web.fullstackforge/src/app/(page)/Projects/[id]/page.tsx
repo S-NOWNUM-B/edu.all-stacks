@@ -126,3 +126,29 @@ export default function ProjectDetailPage() {
                 {project.clientName && (
                   <span className="px-3 py-1 sm:px-4 sm:py-1.5 bg-gray-800/50 text-gray-300 rounded-full text-xs sm:text-sm font-medium border border-gray-700/50 flex items-center gap-1.5 sm:gap-2">
                     <Globe className="w-3 h-3 sm:w-4 sm:h-4" />
+                    {project.clientName}
+                  </span>
+                )}
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight">
+                {project.title}
+              </h1>
+
+              <p className="text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl mb-6 sm:mb-8 leading-relaxed">
+                {project.shortDescription}
+              </p>
+
+              {/* Meta Info */}
+              <div className="flex flex-wrap gap-4 sm:gap-6 mb-6 sm:mb-8">
+                {project.startedAt && project.completedAt && (
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 shrink-0" />
+                    <div>
+                      <div className="text-xs text-gray-400 uppercase tracking-wide">
+                        Длительность
+                      </div>
+                      <div className="text-sm sm:text-base text-white font-semibold">
+                        {new Date(project.startedAt).toLocaleDateString(
+                          "ru-RU",
+                          {
