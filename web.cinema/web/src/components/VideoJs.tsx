@@ -33,3 +33,10 @@ export function VideoJS({ options, onReady, className }: TVideoJSProps) {
 		} else {
 			const player = playerRef.current
 			player.autoplay(Boolean(options?.autoplay))
+			if (options?.sources) player.src(options.sources)
+		}
+	}, [options, onReady])
+
+	useEffect(() => {
+		return () => {
+			const player = playerRef.current
