@@ -40,3 +40,10 @@ export function VideoJS({ options, onReady, className }: TVideoJSProps) {
 	useEffect(() => {
 		return () => {
 			const player = playerRef.current
+			if (player && !player.isDisposed()) player.dispose()
+			playerRef.current = null
+		}
+	}, [])
+
+	return (
+		<div
