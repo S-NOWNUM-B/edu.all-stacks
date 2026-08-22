@@ -49,3 +49,29 @@ export default function ProjectDetailPage() {
         setProject(data.data);
       }
     } catch (error) {
+      console.error("Ошибка загрузки проекта:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [projectId]);
+
+  useEffect(() => {
+    if (projectId) {
+      fetchProject();
+    }
+  }, [projectId, fetchProject]);
+
+  if (loading) {
+    return (
+      <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-linear-to-b from-gray-900 via-black to-gray-900" />
+        <Loader2 className="relative z-10 w-12 h-12 text-red-600 animate-spin" />
+      </div>
+    );
+  }
+
+  if (!project) {
+    return (
+      <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-linear-to-b from-gray-900 via-black to-gray-900" />
+        <div className="relative z-10 text-center px-4">
