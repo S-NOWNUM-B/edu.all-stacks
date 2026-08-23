@@ -178,3 +178,29 @@ export default function ProjectDetailPage() {
                             </span>
                           );
                         })()}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Project Thumbnail */}
+              {project.thumbnail && (
+                <div className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl overflow-hidden mb-6 sm:mb-8">
+                  <div className="relative w-full h-64 sm:h-80 md:h-96 lg:h-125 bg-gray-800">
+                    <Image
+                      src={project.thumbnail}
+                      alt={project.title}
+                      fill
+                      className="object-cover"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src =
+                          "https://placehold.co/1200x600/111/fff?text=No+Image";
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Links */}
