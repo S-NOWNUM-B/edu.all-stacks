@@ -435,3 +435,29 @@ export default function ProjectDetailPage() {
                                   <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                                   {new Date(step.startDate).toLocaleDateString(
                                     "ru-RU",
+                                    {
+                                      month: "short",
+                                      day: "numeric",
+                                    },
+                                  )}{" "}
+                                  -{" "}
+                                  {new Date(step.endDate).toLocaleDateString(
+                                    "ru-RU",
+                                    {
+                                      month: "short",
+                                      day: "numeric",
+                                    },
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                            <span
+                              className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${
+                                step.status === "completed"
+                                  ? "bg-green-600/20 text-green-400"
+                                  : step.status === "in-progress"
+                                    ? "bg-yellow-600/20 text-yellow-400"
+                                    : "bg-gray-700/50 text-gray-400"
+                              }`}
+                            >
+                              {step.status === "completed"
