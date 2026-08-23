@@ -358,3 +358,29 @@ export default function ProjectDetailPage() {
                     <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 shrink-0" />
                     Используемые технологии
                   </h2>
+                  <div className="flex flex-wrap gap-2 sm:gap-3">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-800/50 text-gray-300 rounded-lg text-xs sm:text-sm font-medium border border-gray-700/50 hover:border-red-600/50 hover:text-white transition-all"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Gallery Tab */}
+          {activeTab === "gallery" && gallery.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {gallery.map((img, idx) => (
+                <div
+                  key={idx}
+                  onClick={() => setSelectedImage(img.url)}
+                  className="group cursor-pointer bg-gray-900/40 border border-gray-800 rounded-xl overflow-hidden hover:border-red-600/50 transition-all shadow-lg hover:shadow-red-600/5"
+                >
+                  <div className="relative aspect-video bg-gray-800 overflow-hidden">
+                    <Image
