@@ -384,3 +384,29 @@ export default function ProjectDetailPage() {
                 >
                   <div className="relative aspect-video bg-gray-800 overflow-hidden">
                     <Image
+                      src={img.url}
+                      alt={img.title || `Screenshot ${idx + 1}`}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                      <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20">
+                        <Globe className="w-5 h-5 text-white" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Process Tab */}
+          {activeTab === "process" && processSteps.length > 0 && (
+            <div className="space-y-6 sm:space-y-8">
+              <div className="relative">
+                {/* Timeline Line */}
+                <div className="absolute left-3 sm:left-4 md:left-1/2 top-0 bottom-0 w-0.5 sm:w-1 bg-linear-to-b from-red-600/50 via-red-600/30 to-transparent transform md:-translate-x-1/2" />
+
+                {/* Steps */}
+                <div className="space-y-6 sm:space-y-8 md:space-y-12">
