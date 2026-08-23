@@ -332,3 +332,29 @@ export default function ProjectDetailPage() {
                     <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 shrink-0" />
                     Вызовы и решения
                   </h2>
+                  <p className="text-gray-300 leading-relaxed whitespace-pre-wrap text-base sm:text-lg">
+                    {project.challenges}
+                  </p>
+                </div>
+              )}
+
+              {/* Results */}
+              {project.results && (
+                <div className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+                    <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 shrink-0" />
+                    Результаты и итоги
+                  </h2>
+                  <p className="text-gray-300 leading-relaxed whitespace-pre-wrap text-base sm:text-lg">
+                    {project.results}
+                  </p>
+                </div>
+              )}
+
+              {/* Technologies */}
+              {project.technologies && project.technologies.length > 0 && (
+                <div className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+                    <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 shrink-0" />
+                    Используемые технологии
+                  </h2>
