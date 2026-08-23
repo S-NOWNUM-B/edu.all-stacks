@@ -281,3 +281,29 @@ export default function ProjectDetailPage() {
               {resultMetrics.length > 0 && (
                 <button
                   onClick={() => setActiveTab("results")}
+                  className={`px-6 py-4 font-semibold transition-all whitespace-nowrap border-b-2 ${
+                    activeTab === "results"
+                      ? "text-white border-red-600"
+                      : "text-gray-400 border-transparent hover:text-gray-300"
+                  }`}
+                >
+                  Результаты
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Tab Content */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+          {/* Overview Tab */}
+          {activeTab === "overview" && (
+            <div className="space-y-6 sm:space-y-8 lg:space-y-12">
+              {/* Main Description */}
+              {project.fullDescription && (
+                <div className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+                    <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 shrink-0" />
+                    О проекте
+                  </h2>
+                  <p className="text-gray-300 leading-relaxed whitespace-pre-wrap text-base sm:text-lg">
