@@ -255,3 +255,29 @@ export default function ProjectDetailPage() {
                 <button
                   onClick={() => setActiveTab("gallery")}
                   className={`px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-semibold transition-all whitespace-nowrap border-b-2 ${
+                    activeTab === "gallery"
+                      ? "text-white border-red-600"
+                      : "text-gray-400 border-transparent hover:text-gray-300"
+                  }`}
+                >
+                  <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline-block mr-1.5 sm:mr-2" />
+                  Галерея
+                </button>
+              )}
+
+              {processSteps.length > 0 && (
+                <button
+                  onClick={() => setActiveTab("process")}
+                  className={`px-6 py-4 font-semibold transition-all whitespace-nowrap border-b-2 ${
+                    activeTab === "process"
+                      ? "text-white border-red-600"
+                      : "text-gray-400 border-transparent hover:text-gray-300"
+                  }`}
+                >
+                  Процесс
+                </button>
+              )}
+
+              {resultMetrics.length > 0 && (
+                <button
+                  onClick={() => setActiveTab("results")}
