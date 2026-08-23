@@ -152,3 +152,29 @@ export default function ProjectDetailPage() {
                         {new Date(project.startedAt).toLocaleDateString(
                           "ru-RU",
                           {
+                            month: "short",
+                            year: "numeric",
+                          },
+                        )}{" "}
+                        -{" "}
+                        {new Date(project.completedAt).toLocaleDateString(
+                          "ru-RU",
+                          {
+                            month: "short",
+                            year: "numeric",
+                          },
+                        )}
+                        {(() => {
+                          const duration = calculateDuration(
+                            project.startedAt,
+                            project.completedAt,
+                          );
+                          return (
+                            <span className="text-gray-400 ml-2">
+                              (
+                              {duration.months > 0 && `${duration.months} мес.`}
+                              {duration.months > 0 && duration.days > 0 && " "}
+                              {duration.days > 0 && `${duration.days} дн.`})
+                            </span>
+                          );
+                        })()}
