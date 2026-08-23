@@ -461,3 +461,29 @@ export default function ProjectDetailPage() {
                               }`}
                             >
                               {step.status === "completed"
+                                ? "Завершено"
+                                : step.status === "in-progress"
+                                  ? "В процессе"
+                                  : "Запланировано"}
+                            </span>
+                          </div>
+                          <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+                            {step.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Results Tab */}
+          {activeTab === "results" && resultMetrics.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              {resultMetrics.map((metric) => (
+                <div
+                  key={metric.id}
+                  className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-6 sm:p-8 text-center hover:border-red-600/50 transition-all"
+                >
