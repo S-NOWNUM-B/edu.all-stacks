@@ -229,3 +229,29 @@ export default function ProjectDetailPage() {
                     <span className="whitespace-nowrap">Открыть проект</span>
                     <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Tabs Navigation */}
+        <div className="border-b border-gray-800 sticky top-0 bg-black/50 backdrop-blur-md z-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex gap-0 overflow-x-auto scrollbar-hide">
+              <button
+                onClick={() => setActiveTab("overview")}
+                className={`px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-semibold transition-all whitespace-nowrap border-b-2 ${
+                  activeTab === "overview"
+                    ? "text-white border-red-600"
+                    : "text-gray-400 border-transparent hover:text-gray-300"
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline-block mr-1.5 sm:mr-2" />
+                Обзор
+              </button>
+
+              {gallery.length > 0 && (
+                <button
+                  onClick={() => setActiveTab("gallery")}
+                  className={`px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-semibold transition-all whitespace-nowrap border-b-2 ${
