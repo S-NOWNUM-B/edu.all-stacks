@@ -513,3 +513,29 @@ export default function ProjectDetailPage() {
       {/* Lightbox / Modal */}
       {selectedImage && (
         <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm p-4 sm:p-8"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button
+            className="absolute top-4 right-4 z-60 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors"
+            onClick={() => setSelectedImage(null)}
+          >
+            <X className="w-6 h-6" />
+          </button>
+          <div
+            className="relative w-full h-full max-w-7xl max-h-[85vh] overflow-hidden rounded-lg shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={selectedImage}
+              alt="Увеличенное изображение"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
