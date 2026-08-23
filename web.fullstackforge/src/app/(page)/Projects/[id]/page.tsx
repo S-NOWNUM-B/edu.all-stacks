@@ -204,3 +204,28 @@ export default function ProjectDetailPage() {
               )}
 
               {/* Links */}
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-gray-900/50 border border-gray-800 rounded-lg text-sm sm:text-base text-white hover:border-red-600/50 hover:bg-gray-800 transition-all"
+                  >
+                    <Github className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <span className="whitespace-nowrap">Посмотреть код</span>
+                    <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </a>
+                )}
+
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-red-600 border border-red-600 rounded-lg text-sm sm:text-base text-white hover:bg-red-700 transition-all font-semibold"
+                  >
+                    <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <span className="whitespace-nowrap">Открыть проект</span>
+                    <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </a>
