@@ -410,3 +410,28 @@ export default function ProjectDetailPage() {
 
                 {/* Steps */}
                 <div className="space-y-6 sm:space-y-8 md:space-y-12">
+                  {processSteps.map((step, idx) => (
+                    <div
+                      key={step.id}
+                      className={`relative flex gap-4 sm:gap-6 md:gap-0 ${idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
+                    >
+                      {/* Timeline Dot */}
+                      <div className="absolute left-0 sm:left-0 md:left-1/2 top-4 sm:top-6 md:top-0 w-7 h-7 sm:w-9 sm:h-9 bg-red-600 rounded-full border-2 sm:border-4 border-black transform md:-translate-x-1/2 flex items-center justify-center">
+                        <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                      </div>
+
+                      {/* Content */}
+                      <div
+                        className={`flex-1 pl-12 sm:pl-16 md:pl-0 ${idx % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}
+                      >
+                        <div className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-4 sm:p-6">
+                          <div className="flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <div className="flex-1">
+                              <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
+                                {step.title}
+                              </h3>
+                              {step.startDate && step.endDate && (
+                                <div className="text-xs sm:text-sm text-gray-400 flex items-center gap-1.5 sm:gap-2">
+                                  <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                                  {new Date(step.startDate).toLocaleDateString(
+                                    "ru-RU",
