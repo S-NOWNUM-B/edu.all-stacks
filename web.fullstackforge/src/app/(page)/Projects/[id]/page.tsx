@@ -487,3 +487,29 @@ export default function ProjectDetailPage() {
                   key={metric.id}
                   className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-6 sm:p-8 text-center hover:border-red-600/50 transition-all"
                 >
+                  <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-red-600 mb-2 sm:mb-3">
+                    {metric.value}
+                    {metric.type === "percentage" && "%"}
+                    {metric.type === "currency" && "₽"}
+                  </div>
+                  <p className="text-gray-300 text-base sm:text-lg font-semibold">
+                    {metric.label}
+                  </p>
+                  {metric.type && (
+                    <p className="text-gray-400 text-xs uppercase tracking-widest mt-3">
+                      {metric.type === "percentage" && "Процент"}
+                      {metric.type === "number" && "Количество"}
+                      {metric.type === "time" && "Время"}
+                      {metric.type === "currency" && "Сумма"}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+
+      {/* Lightbox / Modal */}
+      {selectedImage && (
+        <div
