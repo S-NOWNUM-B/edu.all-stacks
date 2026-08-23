@@ -307,3 +307,28 @@ export default function ProjectDetailPage() {
                     О проекте
                   </h2>
                   <p className="text-gray-300 leading-relaxed whitespace-pre-wrap text-base sm:text-lg">
+                    {project.fullDescription}
+                  </p>
+                </div>
+              )}
+
+              {/* Functionality */}
+              {project.functionality && (
+                <div className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+                    <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 shrink-0" />
+                    Основной функционал
+                  </h2>
+                  <p className="text-gray-300 leading-relaxed whitespace-pre-wrap text-base sm:text-lg">
+                    {project.functionality}
+                  </p>
+                </div>
+              )}
+
+              {/* Challenges */}
+              {project.challenges && (
+                <div className="bg-gray-900/40 border border-gray-800 rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+                    <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 shrink-0" />
+                    Вызовы и решения
+                  </h2>
