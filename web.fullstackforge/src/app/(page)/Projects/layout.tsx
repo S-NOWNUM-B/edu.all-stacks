@@ -7,3 +7,12 @@ export const metadata: Metadata = {
     title: 'Проекты | FullStackForge',
     description: 'Портфолио реализованных проектов',
   },
+};
+
+export default function ProjectsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}
