@@ -78,3 +78,11 @@ function DialogContent({
               />
               <span className="sr-only">Close</span>
             </Button>
+          </DialogPrimitive.Close>
+        )}
+      </DialogPrimitive.Content>
+    </DialogPortal>
+  )
+}
+
+function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
