@@ -78,3 +78,23 @@ export default function ProjectsPage() {
       });
       const data = await res.json();
 
+      if (data.success) {
+        setProjects(data.projects || []);
+        setTotalPages(data.totalPages || 1);
+        setLoading(false);
+      }
+    } catch (error) {
+      console.error("Ошибка загрузки проектов:", error);
+      setLoading(false);
+    }
+  }, [search, selectedCategory, selectedTech, sortOrder, page]);
+
+  useEffect(() => {
+    fetchFilters();
+  }, []);
+
+  useEffect(() => {
+    fetchProjects();
+  }, [fetchProjects]);
+
+  const resetFilters = () => {
