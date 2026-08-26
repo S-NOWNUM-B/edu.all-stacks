@@ -118,3 +118,11 @@ function DialogFooter({
           <Button variant="outline">Close</Button>
         </DialogPrimitive.Close>
       )}
+    </div>
+  )
+}
+
+function DialogTitle({
+  className,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Title>) {
