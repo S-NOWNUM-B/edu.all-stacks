@@ -118,3 +118,23 @@ export default function ProjectsPage() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f20_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f20_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-red-600/10 rounded-full blur-2xl" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-400/10 rounded-full blur-2xl" />
+
+      {/* Content */}
+      <main className="relative z-10 w-full py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          {/* Заголовок */}
+          <div className="mb-12 text-center">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-white">
+              Мои <span className="text-red-600 font-semibold">проекты</span>
+            </h1>
+            <p className="text-gray-400 text-lg md:text-xl">
+              Здесь собраны лучшие работы и разработки
+            </p>
+          </div>
+
+          {/* Поиск и фильтры */}
+          <div className="mb-8">
+            <div className="bg-linear-to-br from-gray-900/70 via-black/60 to-gray-950/70 border border-gray-800/70 backdrop-blur-sm rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/40">
+              <div className="space-y-4">
+                {/* Первая строка: Поиск */}
+                <div className="flex flex-col sm:flex-row gap-4">
