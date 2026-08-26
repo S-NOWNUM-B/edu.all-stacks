@@ -178,3 +178,23 @@ export default function ProjectsPage() {
                     value={selectedTech}
                     onChange={(e) => {
                       setSelectedTech(e.target.value);
+                      setPage(1);
+                    }}
+                    className="px-4 py-2.5 rounded-xl border border-gray-800/70 bg-black/40 text-white text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600/20"
+                  >
+                    <option value="all">Все технологии</option>
+                    {technologies.map((tech) => (
+                      <option key={tech} value={tech}>
+                        {tech}
+                      </option>
+                    ))}
+                  </select>
+
+                  {/* Сортировка по дате */}
+                  <select
+                    value={sortOrder}
+                    onChange={(e) => {
+                      setSortOrder(e.target.value as "newest" | "oldest");
+                      setPage(1);
+                    }}
+                    className="px-4 py-2.5 rounded-xl border border-gray-800/70 bg-black/40 text-white text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600/20"
