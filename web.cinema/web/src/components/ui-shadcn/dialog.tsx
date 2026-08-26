@@ -134,3 +134,11 @@ function DialogTitle({
         className
       )}
       {...props}
+    />
+  )
+}
+
+function DialogDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Description>) {
