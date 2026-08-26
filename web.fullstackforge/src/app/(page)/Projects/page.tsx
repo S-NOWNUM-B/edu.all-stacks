@@ -38,3 +38,23 @@ export default function ProjectsPage() {
   const [selectedTech, setSelectedTech] = useState<string>("all");
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [technologies, setTechnologies] = useState<string[]>([]);
+
+  const fetchFilters = async () => {
+    try {
+      const res = await fetch("/api/projects/filters");
+      const data = await res.json();
+      if (data.success) {
+        setCategories(data.categories || []);
+        // Используем динамический список технологий из базы данных
+        setTechnologies(data.technologies || []);
+      }
+    } catch (error) {
+      console.error("Ошибка загрузки фильтров:", error);
+      // В случае ошибки используем пустой массив
+      setTechnologies([]);
+    }
+  };
+
