@@ -58,3 +58,23 @@ export default function ProjectsPage() {
     }
   };
 
+  const fetchProjects = useCallback(async () => {
+    try {
+      // Формируем URL с параметрами для серверной фильтрации и пагинации
+      const params = new URLSearchParams({
+        page: page.toString(),
+        limit: "10",
+        sort: sortOrder,
+      });
+
+      if (search) params.append("search", search);
+      if (selectedCategory !== "all")
+        params.append("category", selectedCategory);
+      if (selectedTech !== "all") params.append("tech", selectedTech);
+
+      const res = await fetch(`/api/projects?${params.toString()}`, {
+        // Отключаем кэш для корректной работы поиска и фильтров
+        cache: "no-store",
+      });
+      const data = await res.json();
+
