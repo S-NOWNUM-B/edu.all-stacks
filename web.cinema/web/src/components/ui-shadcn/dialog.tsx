@@ -150,3 +150,11 @@ function DialogDescription({
         className
       )}
       {...props}
+    />
+  )
+}
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
