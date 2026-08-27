@@ -279,3 +279,23 @@ export default function ProjectsPage() {
                                     "w-full h-full flex items-center justify-center text-gray-700 bg-gray-900/80";
                                   placeholder.innerHTML =
                                     '<svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12c0 1.2-4 6-9 6s-9-4.8-9-6c0-1.2 4-6 9-6s9 4.8 9 6Z"/><circle cx="12" cy="12" r="3"/></svg>';
+                                  parent.appendChild(placeholder);
+                                }
+                              }}
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-gray-600 bg-gray-900/50">
+                              <Eye className="w-12 h-12" />
+                            </div>
+                          )}
+                          {/* Overlay */}
+                          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent" />
+
+                          {/* Category Badge */}
+                          <div className="absolute top-4 left-4">
+                            <span className="px-4 py-1.5 bg-red-600/10 text-red-400 rounded-full text-xs font-bold border border-red-600/20 backdrop-blur-sm">
+                              {project.category}
+                            </span>
+                          </div>
+                        </div>
+
