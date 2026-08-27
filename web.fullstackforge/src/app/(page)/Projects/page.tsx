@@ -259,3 +259,23 @@ export default function ProjectsPage() {
                     >
                       <div className="h-full bg-linear-to-br from-gray-900/80 via-black to-gray-900/80 border border-gray-800 hover:border-red-600/50 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-red-600/10 flex flex-col">
                         {/* Header with Category */}
+                        <div className="relative h-48 overflow-hidden bg-gray-800/50">
+                          {project.thumbnail ? (
+                            <Image
+                              src={project.thumbnail}
+                              alt={project.title}
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                              className="object-cover group-hover:scale-110 transition-transform duration-500"
+                              onError={(e) => {
+                                // Если изображение не загрузилось, заменяем на заглушку
+                                const target = e.target as HTMLImageElement;
+                                target.style.display = "none";
+                                const parent = target.parentElement;
+                                if (parent) {
+                                  const placeholder =
+                                    document.createElement("div");
+                                  placeholder.className =
+                                    "w-full h-full flex items-center justify-center text-gray-700 bg-gray-900/80";
+                                  placeholder.innerHTML =
+                                    '<svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12c0 1.2-4 6-9 6s-9-4.8-9-6c0-1.2 4-6 9-6s9 4.8 9 6Z"/><circle cx="12" cy="12" r="3"/></svg>';
