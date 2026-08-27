@@ -299,3 +299,23 @@ export default function ProjectsPage() {
                           </div>
                         </div>
 
+                        {/* Content */}
+                        <div className="p-6 flex flex-col flex-1">
+                          <h3 className="text-xl font-bold mb-2 text-white group-hover:text-red-400 transition-colors line-clamp-2">
+                            {project.title}
+                          </h3>
+
+                          <p className="text-gray-400 text-sm mb-4 line-clamp-2 flex-1">
+                            {project.shortDescription}
+                          </p>
+
+                          {/* Meta Information */}
+                          <div className="space-y-3 mb-4 py-3 border-y border-gray-700/50">
+                            {/* Duration */}
+                            {duration && (
+                              <div className="flex items-center gap-2 text-xs text-gray-400">
+                                <Clock className="w-3.5 h-3.5 text-blue-400" />
+                                <span>{duration} разработки</span>
+                              </div>
+                            )}
+
