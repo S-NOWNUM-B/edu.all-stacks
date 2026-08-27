@@ -40,3 +40,10 @@ export function EpisodesCarousel({ series }: { series: TSeries }) {
 							<button
 								onClick={() => openEpisode(ep.number)}
 								className="block relative w-92 aspect-video shrink-0 bg-neutral-800 cursor-pointer rounded-2xl overflow-hidden"
+								style={{
+									backgroundImage: `url(${ep.thumbnailUrl})`,
+									backgroundSize: 'cover',
+									backgroundPosition: 'center'
+								}}
+							>
+								<div className="absolute inset-0 bg-black/40 " />
