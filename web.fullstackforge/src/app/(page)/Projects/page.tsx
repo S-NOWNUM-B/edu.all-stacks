@@ -319,3 +319,23 @@ export default function ProjectsPage() {
                               </div>
                             )}
 
+                            {/* Client */}
+                            {project.clientName && (
+                              <div className="flex items-center gap-2 text-xs text-gray-400">
+                                <Users className="w-3.5 h-3.5 text-green-400" />
+                                <span className="truncate">
+                                  {project.clientName}
+                                </span>
+                              </div>
+                            )}
+
+                            {/* Date */}
+                            <div className="flex items-center gap-2 text-xs text-gray-400">
+                              <Calendar className="w-3.5 h-3.5 text-purple-400" />
+                              <span>
+                                {new Date(
+                                  project.startedAt || project.createdAt,
+                                ).toLocaleDateString("ru-RU", {
+                                  day: "numeric",
+                                  month: "short",
+                                  year: "numeric",
