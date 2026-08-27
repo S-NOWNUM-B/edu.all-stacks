@@ -33,3 +33,10 @@ export function EpisodesCarousel({ series }: { series: TSeries }) {
 			<div
 				className="overflow-hidden"
 				ref={emblaRef}
+			>
+				<div className="flex gap-4">
+					{series.episodes.map(ep => (
+						<div key={ep.id}>
+							<button
+								onClick={() => openEpisode(ep.number)}
+								className="block relative w-92 aspect-video shrink-0 bg-neutral-800 cursor-pointer rounded-2xl overflow-hidden"
