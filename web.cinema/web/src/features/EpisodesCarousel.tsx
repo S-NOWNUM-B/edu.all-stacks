@@ -19,3 +19,10 @@ export function EpisodesCarousel({ series }: { series: TSeries }) {
 	const [emblaRef] = useEmblaCarousel({ align: 'start' })
 	const router = useRouter()
 	const searchParams = useSearchParams()
+
+	const openEpisode = (number: number) => {
+		const params = new URLSearchParams(searchParams.toString())
+		params.set('ep', String(number))
+		router.push(`?${params.toString()}`, { scroll: false })
+	}
+
