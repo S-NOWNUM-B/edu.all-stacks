@@ -379,3 +379,23 @@ export default function ProjectsPage() {
                 <div className="flex justify-center items-center gap-3">
                   <Button
                     variant="secondary"
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    disabled={page === 1}
+                  >
+                    Назад
+                  </Button>
+                  <div className="flex items-center gap-2">
+                    {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+                      if (totalPages <= 7) return i + 1;
+                      if (page <= 4) return i + 1;
+                      if (page >= totalPages - 3) return totalPages - 6 + i;
+                      return page - 3 + i;
+                    }).map((pageNum) => (
+                      <button
+                        key={pageNum}
+                        onClick={() => setPage(pageNum)}
+                        className={`w-10 h-10 rounded-lg font-medium transition-all ${
+                          pageNum === page
+                            ? "bg-red-600 text-white"
+                            : "bg-gray-800/50 text-gray-400 hover:bg-gray-700/50 border border-gray-700/50"
+                        }`}
