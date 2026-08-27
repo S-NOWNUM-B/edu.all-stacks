@@ -12,3 +12,10 @@ const DynamicProgressBar = dynamic(
 type TSeries = {
 	posterUrl: string
 	episodes: Episode[]
+	slug: string
+}
+
+export function EpisodesCarousel({ series }: { series: TSeries }) {
+	const [emblaRef] = useEmblaCarousel({ align: 'start' })
+	const router = useRouter()
+	const searchParams = useSearchParams()
