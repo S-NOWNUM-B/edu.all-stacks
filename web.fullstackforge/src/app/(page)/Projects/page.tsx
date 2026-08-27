@@ -239,3 +239,23 @@ export default function ProjectsPage() {
                 <Button variant="secondary" onClick={resetFilters}>
                   Сбросить фильтры
                 </Button>
+              )}
+            </div>
+          ) : (
+            <>
+              {/* Сетка проектов */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                {projects.map((project) => {
+                  const duration = calculateDuration(
+                    project.startedAt,
+                    project.completedAt,
+                  );
+
+                  return (
+                    <Link
+                      key={project._id}
+                      href={`/Projects/${project._id}`}
+                      className="group"
+                    >
+                      <div className="h-full bg-linear-to-br from-gray-900/80 via-black to-gray-900/80 border border-gray-800 hover:border-red-600/50 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-red-600/10 flex flex-col">
+                        {/* Header with Category */}
