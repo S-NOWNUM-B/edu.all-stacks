@@ -359,3 +359,23 @@ export default function ProjectsPage() {
                                         {tech}
                                       </span>
                                     ))}
+                                  {project.technologies.length > 3 && (
+                                    <span className="px-2.5 py-1 bg-gray-800/50 text-gray-400 text-xs rounded border border-gray-700/50">
+                                      +{project.technologies.length - 3}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* Пагинация */}
+              {totalPages > 1 && (
+                <div className="flex justify-center items-center gap-3">
+                  <Button
+                    variant="secondary"
