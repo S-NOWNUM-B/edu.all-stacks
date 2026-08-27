@@ -26,3 +26,10 @@ export function EpisodesCarousel({ series }: { series: TSeries }) {
 		router.push(`?${params.toString()}`, { scroll: false })
 	}
 
+	return (
+		<section className="px-10 py-10 relative">
+			<h2 className="mb-4 text-2xl font-semibold text-white">Episodes</h2>
+
+			<div
+				className="overflow-hidden"
+				ref={emblaRef}
