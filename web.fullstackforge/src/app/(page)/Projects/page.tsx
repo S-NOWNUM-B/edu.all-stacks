@@ -399,3 +399,24 @@ export default function ProjectsPage() {
                             ? "bg-red-600 text-white"
                             : "bg-gray-800/50 text-gray-400 hover:bg-gray-700/50 border border-gray-700/50"
                         }`}
+                      >
+                        {pageNum}
+                      </button>
+                    ))}
+                  </div>
+                  <Button
+                    variant="secondary"
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={page === totalPages}
+                  >
+                    Вперёд
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
