@@ -219,3 +219,23 @@ export default function ProjectsPage() {
 
           {/* Список проектов */}
           {loading ? (
+            <div className="flex justify-center items-center py-20">
+              <Loader2 className="w-10 h-10 animate-spin text-red-600" />
+            </div>
+          ) : projects.length === 0 ? (
+            <div className="text-center py-20">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-gray-800/50 rounded-full mb-6 border border-gray-700/50">
+                <Search className="w-10 h-10 text-gray-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-2">
+                Проектов пока нет
+              </h3>
+              <p className="text-gray-400 mb-8">
+                {hasActiveFilters
+                  ? "Попробуйте изменить параметры поиска"
+                  : "Скоро здесь появятся интересные проекты"}
+              </p>
+              {hasActiveFilters && (
+                <Button variant="secondary" onClick={resetFilters}>
+                  Сбросить фильтры
+                </Button>
