@@ -27,3 +27,11 @@ export function ProgressBar({
 			{getEpisodeProgress(ep.number, ep.durationSec) > 0 && (
 				<div
 					className="absolute bottom-0 left-0 w-0 h-full bg-red-600 rounded-full"
+					style={{
+						width: `${getEpisodeProgress(ep.number, ep.durationSec)}%`
+					}}
+				/>
+			)}
+		</div>
+	)
+}
