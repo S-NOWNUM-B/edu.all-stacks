@@ -124,3 +124,29 @@ const excludedServices = [
 const workFormats = [
   "Гибкие форматы сотрудничества под любые задачи",
   "Поэтапная разработка с промежуточными результатами",
+  "Прозрачный процесс и регулярная отчетность",
+  "Еженедельные созвоны и демонстрация прогресса",
+  "Исходный код и документация в собственность",
+  "Обучение работе с админ-панелью после запуска",
+  "Консультации по техническим вопросам",
+  "Фиксированная стоимость согласованного функционала"
+];
+
+const limitations = [
+  "Проекты с неопределенными требованиями",
+  "Задачи без технического задания и брифа",
+  "Работа без договора и предоплаты",
+  "Бесконечные правки за рамками ТЗ",
+  "Проекты с нереалистичными сроками",
+  "Копирование существующих сайтов и приложений",
+  "Задачи, нарушающие авторские права",
+  "Клиенты без обратной связи более 3 дней",
+];
+
+export default function WorkPage() {
+  return (
+    <div className="relative min-h-screen flex items-start justify-center overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-linear-to-b from-gray-900 via-black to-gray-900" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f20_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f20_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-red-600/10 rounded-full blur-2xl" />
