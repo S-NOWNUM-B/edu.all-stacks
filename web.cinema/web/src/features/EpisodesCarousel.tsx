@@ -54,3 +54,10 @@ export function EpisodesCarousel({ series }: { series: TSeries }) {
 								/>
 							</button>
 							<div className="text-white font-medium mt-1">{ep.title}</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
