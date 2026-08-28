@@ -20,3 +20,10 @@ export function ProgressBar({
 	return (
 		<div
 			className="absolute bottom-1 left-1 h-1 bg-white/60 rounded-full"
+			style={{
+				width: 'calc(100% - 0.7rem)'
+			}}
+		>
+			{getEpisodeProgress(ep.number, ep.durationSec) > 0 && (
+				<div
+					className="absolute bottom-0 left-0 w-0 h-full bg-red-600 rounded-full"
