@@ -47,3 +47,10 @@ export function EpisodesCarousel({ series }: { series: TSeries }) {
 								}}
 							>
 								<div className="absolute inset-0 bg-black/40 " />
+
+								<DynamicProgressBar
+									ep={{ number: ep.number, durationSec: ep.durationSec }}
+									series={{ slug: series.slug }}
+								/>
+							</button>
+							<div className="text-white font-medium mt-1">{ep.title}</div>
