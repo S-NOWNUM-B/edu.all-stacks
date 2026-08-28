@@ -12,3 +12,11 @@ export function ProgressBar({
 
 		const savedTime = localStorage.getItem(key)
 
+		if (!savedTime) return 0
+
+		return (Number(savedTime) / duration) * 100
+	}
+
+	return (
+		<div
+			className="absolute bottom-1 left-1 h-1 bg-white/60 rounded-full"
