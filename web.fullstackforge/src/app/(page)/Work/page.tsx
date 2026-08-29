@@ -327,3 +327,29 @@ export default function WorkPage() {
             <div className="grid md:grid-cols-2 gap-6">
               {/* Что входит */}
               <div className="p-8 rounded-2xl bg-linear-to-br from-green-900/20 to-gray-900/40 border border-green-700/30 backdrop-blur-sm">
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+                  <CheckCircle2 className="w-6 h-6 text-red-500" />
+                  Входит в стоимость
+                </h3>
+                <ul className="space-y-3">
+                  {includedServices.map((service, index) => (
+                    <li key={index} className="flex items-start gap-3 text-gray-300">
+                      <CheckCircle2 className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />
+                      <span>{service}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Что не входит */}
+              <div className="p-8 rounded-2xl bg-linear-to-br from-red-900/20 to-gray-900/40 border border-red-700/30 backdrop-blur-sm">
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+                  <XCircle className="w-6 h-6 text-red-500" />
+                  Не входит в стоимость
+                </h3>
+                <ul className="space-y-3">
+                  {excludedServices.map((service, index) => (
+                    <li key={index} className="flex items-start gap-3 text-gray-400">
+                      <XCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />
+                      <span>{service}</span>
+                    </li>
