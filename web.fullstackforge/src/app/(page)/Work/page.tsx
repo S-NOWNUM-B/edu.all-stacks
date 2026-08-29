@@ -302,3 +302,28 @@ export default function WorkPage() {
                     </div>
                   </motion.div>
                 );
+              })}
+            </div>
+            
+            <div className="mt-6 p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+              <div className="flex items-start gap-3">
+                <Globe className="w-5 h-5 text-red-500 mt-1 shrink-0" />
+                <div>
+                  <h3 className="font-semibold text-white mb-2">Языки общения</h3>
+                  <p className="text-gray-400">Русский (Родной), Английский (Pre-Intermediate)</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Что входит, а что нет */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.9 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">Что входит, а что нет</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Что входит */}
+              <div className="p-8 rounded-2xl bg-linear-to-br from-green-900/20 to-gray-900/40 border border-green-700/30 backdrop-blur-sm">
