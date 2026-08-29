@@ -4,3 +4,10 @@ import type { Episode, Genre, Series } from '@prisma/generated/prisma/client'
 import { Info, Play } from 'lucide-react'
 
 type TProps = {
+	series: Series & {
+		genres: Genre[]
+		episodes: Episode[]
+	}
+}
+
+export function SeriesMain({ series }: TProps) {
