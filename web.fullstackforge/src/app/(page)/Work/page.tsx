@@ -404,3 +404,28 @@ export default function WorkPage() {
 
                 <div className="flex items-start gap-3">
                   <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">Прозрачная поэтапная оплата</div>
+                    <div className="text-sm text-gray-400">50% перед стартом фиксирует ваш проект в графике, 50% после</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">Согласование перед каждым этапом</div>
+                    <div className="text-sm text-gray-400">Вы утверждаете дизайн перед версткой, верстку перед бэкендом</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">Документирование всех договоренностей</div>
+                    <div className="text-sm text-gray-400">Все изменения фиксируются письменно, чтобы избежать путаницы и споров в процессе</div>
