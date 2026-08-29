@@ -201,3 +201,28 @@ export default function WorkPage() {
                       <h3 className="text-lg font-semibold text-white mb-2">{type.title}</h3>
                       <p className="text-gray-400 text-sm">{type.description}</p>
                     </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Формат работы и ограничения */}
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+                <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-red-500" />
+                  Формат работы
+                </h3>
+                <ul className="space-y-2">
+                  {workFormats.map((format, index) => (
+                    <li key={index} className="flex items-start gap-2 text-gray-300">
+                      <div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0" />
+                      <span>{format}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
+                <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                  <XCircle className="w-5 h-5 text-red-500" />
