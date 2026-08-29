@@ -251,3 +251,29 @@ export default function WorkPage() {
             <div className="space-y-4">
               {workProcess.map((step, index) => (
                 <motion.div
+                  key={step.step}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.6 + index * 0.1 }}
+                  className="group"
+                >
+                  <div className="flex gap-6 p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm hover:border-red-500/50 transition-all">
+                    <div className="shrink-0">
+                      <div className="w-12 h-12 rounded-full bg-linear-to-br from-red-600 to-red-800 flex items-center justify-center font-bold text-white">
+                        {step.step}
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-red-400 transition-colors">
+                        {step.title}
+                      </h3>
+                      <p className="text-gray-400">{step.description}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Условия и цены */}
+          <motion.div
