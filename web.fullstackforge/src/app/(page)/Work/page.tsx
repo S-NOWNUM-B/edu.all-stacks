@@ -175,3 +175,29 @@ export default function WorkPage() {
 
           {/* Кого и с чем беру */}
           <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">Кого и с чем беру</h2>
+            
+            {/* Типы проектов */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              {projectTypes.map((type, index) => {
+                const Icon = type.icon;
+                return (
+                  <motion.div
+                    key={type.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 + index * 0.1 }}
+                    className="group"
+                  >
+                    <div className="h-full p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm hover:border-red-500/50 transition-all">
+                      <div className="p-3 rounded-full border-2 border-red-500/50 bg-red-500/5 w-fit mb-4 group-hover:bg-red-500/10 transition-all">
+                        <Icon className="w-6 h-6 text-red-500" />
+                      </div>
+                      <h3 className="text-lg font-semibold text-white mb-2">{type.title}</h3>
+                      <p className="text-gray-400 text-sm">{type.description}</p>
+                    </div>
