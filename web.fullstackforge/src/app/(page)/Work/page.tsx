@@ -454,3 +454,29 @@ export default function WorkPage() {
               </div>
 
               <div className="p-4 bg-red-900/10 border-t border-red-700/30">
+                <div className="flex items-start gap-2 text-sm">
+                  <Shield className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+                  <div className="text-gray-300">
+                    <span className="font-semibold text-white">Гарантия качества:</span> Если результат не соответствует согласованному ТЗ — дорабатываю бесплатно. 
+                    При изменении требований после согласования — обсуждаем дополнительное время и стоимость
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Как со мной связаться */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.1 }}
+            className="text-center"
+          >
+              
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Готовы обсудить проект?
+            </h2>
+
+            <div className="p-8 rounded-2xl bg-linear-to-br from-red-900/20 via-gray-800/40 to-gray-900/40 border border-red-700/30 backdrop-blur-sm">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 max-w-lg mx-auto">
+                <a
