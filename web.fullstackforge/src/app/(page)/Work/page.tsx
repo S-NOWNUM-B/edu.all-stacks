@@ -226,3 +226,28 @@ export default function WorkPage() {
               <div className="p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm">
                 <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
                   <XCircle className="w-5 h-5 text-red-500" />
+                  С чем не работаю
+                </h3>
+                <ul className="space-y-2">
+                  {limitations.map((limit, index) => (
+                    <li key={index} className="flex items-start gap-2 text-gray-400">
+                      <div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0" />
+                      <span>{limit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Как я работаю */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-2">Как я работаю</h2>
+            <div className="space-y-4">
+              {workProcess.map((step, index) => (
+                <motion.div
