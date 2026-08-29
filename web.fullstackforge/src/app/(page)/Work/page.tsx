@@ -505,3 +505,29 @@ export default function WorkPage() {
                   <h3 className="font-semibold text-white text-lg text-left">Что написать в первом сообщении</h3>
                 </div>
                 <ul className="space-y-2.5 text-left">
+                  <li className="flex items-start gap-2 text-gray-300">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 mt-1 shrink-0" />
+                    <span>Кратко опишите задачу и цели проекта</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-gray-300">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 mt-1 shrink-0" />
+                    <span>Приложите ссылки на прототип или примеры референсов</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-gray-300">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 mt-1 shrink-0" />
+                    <span>Укажите желаемые сроки и примерный бюджет</span>
+                  </li>
+                </ul>
+              </div>
+
+              <p className="mt-6 text-sm text-gray-400">
+                Отвечу на ваше сообщение в течение 24 часов. Все остальные способы связи со мной найдёте внизу страницы.
+              </p>
+            </div>
+          </motion.div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
