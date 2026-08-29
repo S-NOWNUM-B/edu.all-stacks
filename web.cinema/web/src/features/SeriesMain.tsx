@@ -11,3 +11,9 @@ type TProps = {
 }
 
 export function SeriesMain({ series }: TProps) {
+	return (
+		<section className="relative h-[60vh] w-full">
+			<div className="absolute bottom-16 left-10 max-w-xl">
+				<h1 className="text-6xl font-bold mb-2">{series.title}</h1>
+				<div className="flex items-center gap-4 text-lg">
+					<span>{series.genres.map(g => g.name).join(', ')}</span>
