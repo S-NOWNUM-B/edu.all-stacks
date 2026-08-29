@@ -480,3 +480,28 @@ export default function WorkPage() {
             <div className="p-8 rounded-2xl bg-linear-to-br from-red-900/20 via-gray-800/40 to-gray-900/40 border border-red-700/30 backdrop-blur-sm">
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 max-w-lg mx-auto">
                 <a
+                  href="mailto:mamayev.stas@gmail.com"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold transition-colors"
+                >
+                  <Mail className="w-5 h-5" />
+                  mamayev.stas@gmail.com
+                </a>
+                <a
+                  href="https://t.me/snownumb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-700/50 backdrop-blur-sm border border-gray-600/50 text-white rounded-xl font-semibold hover:bg-gray-600/50 hover:border-red-500/50 transition-all"
+                >
+                  <Send className="w-5 h-5" />
+                  @snownumb
+                </a>
+              </div>
+
+              <div className="max-w-2xl mx-auto p-6 rounded-xl bg-gray-800/40 border border-gray-700/50">
+                <div className="flex items-start gap-3 mb-4">
+                  <div className="p-2 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <FileText className="w-5 h-5 text-red-500" />
+                  </div>
+                  <h3 className="font-semibold text-white text-lg text-left">Что написать в первом сообщении</h3>
+                </div>
+                <ul className="space-y-2.5 text-left">
