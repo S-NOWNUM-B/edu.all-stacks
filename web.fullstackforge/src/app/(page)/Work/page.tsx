@@ -378,3 +378,29 @@ export default function WorkPage() {
                   </div>
                   <div>
                     <div className="font-medium text-white mb-1">Регулярные демонстрации прогресса</div>
+                    <div className="text-sm text-gray-400">Вы видите результат на каждом этапе и можете корректировать направление до перехода к следующему шагу</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">Фиксация требований в начале проекта</div>
+                    <div className="text-sm text-gray-400">Детальное ТЗ защищает от недопониманий и гарантирует, что результат соответствует вашим ожиданиям</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">Структурированный процесс правок</div>
+                    <div className="text-sm text-gray-400">2 раунда правок на дизайне и 1 на функционале</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
