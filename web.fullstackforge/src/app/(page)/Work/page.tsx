@@ -429,3 +429,28 @@ export default function WorkPage() {
                   <div>
                     <div className="font-medium text-white mb-1">Документирование всех договоренностей</div>
                     <div className="text-sm text-gray-400">Все изменения фиксируются письменно, чтобы избежать путаницы и споров в процессе</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">3 дня технической поддержки</div>
+                    <div className="text-sm text-gray-400">После сдачи проекта помогаю с мелкими правками и исправлением возможных багов</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">Постоянная связь на всех этапах</div>
+                    <div className="text-sm text-gray-400">Отвечаю в течение 24 часов, еженедельные созвоны для обсуждения прогресса</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-4 bg-red-900/10 border-t border-red-700/30">
