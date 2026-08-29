@@ -277,3 +277,28 @@ export default function WorkPage() {
 
           {/* Условия и цены */}
           <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">Условия и цены</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {pricingInfo.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.8 + index * 0.1 }}
+                    className="group"
+                  >
+                    <div className="h-full p-6 rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm hover:border-red-500/50 transition-all">
+                      <Icon className="w-8 h-8 text-red-500 mb-4" />
+                      <h3 className="text-sm font-medium text-gray-400 mb-2">{item.title}</h3>
+                      <div className="text-2xl font-bold text-white mb-3">{item.value}</div>
+                      <p className="text-sm text-gray-400">{item.description}</p>
+                    </div>
+                  </motion.div>
+                );
