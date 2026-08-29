@@ -353,3 +353,28 @@ export default function WorkPage() {
                       <XCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />
                       <span>{service}</span>
                     </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Как проходит работа */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.0 }}
+            className="mb-20"
+          >
+            <h2 className="text-3xl font-bold text-white mb-2">
+              Как проходит работа
+            </h2>
+
+            <div className="rounded-2xl bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm overflow-hidden">
+              <div className="p-6 space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1.5 rounded-lg bg-red-500/10 border border-red-500/20">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-white mb-1">Регулярные демонстрации прогресса</div>
