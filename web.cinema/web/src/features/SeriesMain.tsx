@@ -37,3 +37,9 @@ export function SeriesMain({ series }: TProps) {
 				</div>
 
 				<p className="text-neutral-400 mt-5 max-w-sm text-lg">
+					{series.description}
+				</p>
+
+				{/* 2 buttons watch now and more info with icons from lucide react. button first white, second gray. from shadcn */}
+
+				<div className="flex items-center gap-4 mt-6">
