@@ -46,3 +46,9 @@ const socialLinks = [
     {
         icon: WhatsappIcon,
         href: "https://wa.me/message/7TZW2OWPDQY4E1",
+        label: "WhatsApp",
+        color: "hover:bg-[#25D366]"
+    },
+];
+
+export default function Footer() {
