@@ -32,3 +32,10 @@ const socialLinks = [
         color: "hover:bg-gray-700"
     },
     {
+        icon: Mail,
+        href: "mailto:mamayev.stas@gmail.com",
+        label: "Email",
+        color: "hover:bg-red-600"
+    },
+    {
+        icon: TelegramIcon,
