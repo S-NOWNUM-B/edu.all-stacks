@@ -24,3 +24,9 @@ export function SeriesMain({ series }: TProps) {
 					<Badge
 						className="mt-4"
 						variant="secondary"
+					>
+						{series.year}
+					</Badge>
+
+					<Badge
+						className="mt-4"
