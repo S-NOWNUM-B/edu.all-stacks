@@ -56,3 +56,10 @@ export function SeriesMain({ series }: TProps) {
 						className="rounded-3xl"
 					>
 						More Info
+						<Info />
+					</Button>
+				</div>
+			</div>
+		</section>
+	)
+}
