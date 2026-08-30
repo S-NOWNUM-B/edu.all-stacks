@@ -39,3 +39,10 @@ const socialLinks = [
     },
     {
         icon: TelegramIcon,
+        href: "https://t.me/snownumb",
+        label: "Telegram",
+        color: "hover:bg-[#0088cc]"
+    },
+    {
+        icon: WhatsappIcon,
+        href: "https://wa.me/message/7TZW2OWPDQY4E1",
