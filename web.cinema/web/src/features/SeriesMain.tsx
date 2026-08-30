@@ -30,3 +30,10 @@ export function SeriesMain({ series }: TProps) {
 
 					<Badge
 						className="mt-4"
+						variant="secondary"
+					>
+						{series.ratingAge}
+					</Badge>
+				</div>
+
+				<p className="text-neutral-400 mt-5 max-w-sm text-lg">
