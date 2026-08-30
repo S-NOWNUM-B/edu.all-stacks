@@ -25,3 +25,10 @@ const socialLinks = [
         label: "LinkedIn",
         color: "hover:bg-[#0077B5]"
     },
+    {
+        icon: Github,
+        href: "https://github.com/S-NOWNUM-B",
+        label: "GitHub",
+        color: "hover:bg-gray-700"
+    },
+    {
