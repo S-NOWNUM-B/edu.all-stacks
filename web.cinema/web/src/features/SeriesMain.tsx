@@ -17,3 +17,10 @@ export function SeriesMain({ series }: TProps) {
 				<h1 className="text-6xl font-bold mb-2">{series.title}</h1>
 				<div className="flex items-center gap-4 text-lg">
 					<span>{series.genres.map(g => g.name).join(', ')}</span>
+					<span>{series.episodes.length} Episodes</span>
+				</div>
+
+				<div className="flex items-center gap-2">
+					<Badge
+						className="mt-4"
+						variant="secondary"
