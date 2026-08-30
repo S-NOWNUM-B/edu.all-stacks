@@ -50,3 +50,9 @@ export function SeriesMain({ series }: TProps) {
 						<Play fill="black" />
 						Watch Now
 					</Button>
+					<Button
+						size="lg"
+						variant="secondary"
+						className="rounded-3xl"
+					>
+						More Info
