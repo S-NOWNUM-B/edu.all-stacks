@@ -18,3 +18,10 @@ const WhatsappIcon = () => (
     </svg>
 );
 
+const socialLinks = [
+    {
+        icon: Linkedin,
+        href: "https://www.linkedin.com/in/стас-мамаев-b9a868316/",
+        label: "LinkedIn",
+        color: "hover:bg-[#0077B5]"
+    },
