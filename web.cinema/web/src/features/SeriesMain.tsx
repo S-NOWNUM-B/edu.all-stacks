@@ -43,3 +43,10 @@ export function SeriesMain({ series }: TProps) {
 				{/* 2 buttons watch now and more info with icons from lucide react. button first white, second gray. from shadcn */}
 
 				<div className="flex items-center gap-4 mt-6">
+					<Button
+						size="lg"
+						className="rounded-3xl"
+					>
+						<Play fill="black" />
+						Watch Now
+					</Button>
