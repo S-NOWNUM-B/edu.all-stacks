@@ -44,3 +44,10 @@ export function VideoModal({
 						controls: true,
 						responsive: true,
 						fluid: true,
+						sources: [
+							{
+								src: '/demo-cut.mp4',
+								type: 'video/mp4'
+							}
+						]
+					}}
