@@ -66,3 +66,10 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-3">
             {socialLinks.map((social) => {
               const Icon = social.icon;
+              return (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.05, y: -2 }}
