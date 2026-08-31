@@ -94,3 +94,10 @@ export default function Footer() {
             © {currentYear ?? ""} FullStackForge. Все права защищены.
           </p>
         </div>
+      </div>
+
+      {/* Decorative gradient */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-red-600/30 to-transparent" />
+    </footer>
+  );
+}
