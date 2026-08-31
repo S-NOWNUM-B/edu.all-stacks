@@ -73,3 +73,10 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`px-6 py-3 bg-gray-800 rounded-lg text-white transition-all font-medium flex items-center gap-2 ${social.color}`}
+                  aria-label={social.label}
+                >
+                  <Icon />
+                  {social.label}
+                </motion.a>
