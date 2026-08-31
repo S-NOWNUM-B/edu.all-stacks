@@ -64,3 +64,10 @@ export function VideoModal({
 						player.on('timeupdate', () => {
 							const current = player.currentTime()
 							localStorage.setItem(key, String(current))
+						})
+					}}
+				/>
+			</DialogContent>
+		</Dialog>
+	)
+}
