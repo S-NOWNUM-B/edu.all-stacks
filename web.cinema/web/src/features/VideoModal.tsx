@@ -51,3 +51,9 @@ export function VideoModal({
 							}
 						]
 					}}
+					onReady={player => {
+						player.currentTime(20)
+
+						const key = `progress:${seriesSlug}:${episode.number}`
+						const savedTime = localStorage.getItem(key)
+
