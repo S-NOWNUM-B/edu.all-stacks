@@ -24,3 +24,10 @@ export function VideoModal({
 	const router = useRouter()
 	const searchParams = useSearchParams()
 
+	const close = () => {
+		const params = new URLSearchParams(searchParams.toString())
+		params.delete('ep')
+		const qs = params.toString()
+		router.push(qs ? `?${qs}` : '?', { scroll: false })
+	}
+
