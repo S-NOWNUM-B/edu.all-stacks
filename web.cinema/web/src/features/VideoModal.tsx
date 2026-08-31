@@ -11,3 +11,9 @@ import { useRouter, useSearchParams } from 'next/navigation'
 type TEpisode = {
 	title: string
 	videoUrl: string
+	number: number
+}
+
+export function VideoModal({
+	episode,
+	seriesSlug
