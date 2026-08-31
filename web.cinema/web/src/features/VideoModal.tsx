@@ -37,3 +37,10 @@ export function VideoModal({
 			onOpenChange={open => !open && close()}
 		>
 			<DialogContent className="max-w-7xl p-0 bg-black border-none">
+				<DialogTitle className="sr-only">{episode.title}</DialogTitle>
+
+				<VideoJS
+					options={{
+						controls: true,
+						responsive: true,
+						fluid: true,
