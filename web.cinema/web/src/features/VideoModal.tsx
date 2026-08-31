@@ -17,3 +17,10 @@ type TEpisode = {
 export function VideoModal({
 	episode,
 	seriesSlug
+}: {
+	episode: TEpisode
+	seriesSlug: string
+}) {
+	const router = useRouter()
+	const searchParams = useSearchParams()
+
