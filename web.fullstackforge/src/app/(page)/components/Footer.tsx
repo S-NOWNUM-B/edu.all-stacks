@@ -80,3 +80,10 @@ export default function Footer() {
                   <Icon />
                   {social.label}
                 </motion.a>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="h-px bg-linear-to-r from-transparent via-gray-700 to-transparent mb-6" />
