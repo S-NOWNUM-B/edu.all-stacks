@@ -59,3 +59,10 @@ export default function Footer() {
   }, []);
 
   return (
+    <footer className="relative bg-black py-8 md:py-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center justify-center mb-8">
+          {/* Social Links */}
+          <div className="flex flex-wrap justify-center gap-3">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
