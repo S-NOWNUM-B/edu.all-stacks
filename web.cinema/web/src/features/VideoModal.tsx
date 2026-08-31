@@ -57,3 +57,10 @@ export function VideoModal({
 						const key = `progress:${seriesSlug}:${episode.number}`
 						const savedTime = localStorage.getItem(key)
 
+						if (savedTime) {
+							player.currentTime(parseFloat(savedTime))
+						}
+
+						player.on('timeupdate', () => {
+							const current = player.currentTime()
+							localStorage.setItem(key, String(current))
