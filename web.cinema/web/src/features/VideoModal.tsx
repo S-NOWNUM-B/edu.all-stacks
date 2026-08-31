@@ -4,3 +4,10 @@ import {
 	Dialog,
 	DialogContent,
 	DialogTitle
+} from '@/components/ui-shadcn/dialog'
+import { VideoJS } from '@/components/VideoJs'
+import { useRouter, useSearchParams } from 'next/navigation'
+
+type TEpisode = {
+	title: string
+	videoUrl: string
