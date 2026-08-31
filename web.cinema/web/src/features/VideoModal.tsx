@@ -31,3 +31,9 @@ export function VideoModal({
 		router.push(qs ? `?${qs}` : '?', { scroll: false })
 	}
 
+	return (
+		<Dialog
+			open
+			onOpenChange={open => !open && close()}
+		>
+			<DialogContent className="max-w-7xl p-0 bg-black border-none">
