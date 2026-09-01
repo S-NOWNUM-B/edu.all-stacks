@@ -51,3 +51,9 @@ export default function Header() {
                 <Link key={link.href} href={link.href}>
                   <motion.div
                     whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="relative px-4 py-2"
+                  >
+                    <span
+                      className={`text-sm lg:text-base font-medium transition-colors ${
+                        isActive
