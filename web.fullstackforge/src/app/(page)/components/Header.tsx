@@ -70,3 +70,10 @@ export default function Header() {
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
+                  </motion.div>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Menu Button */}
