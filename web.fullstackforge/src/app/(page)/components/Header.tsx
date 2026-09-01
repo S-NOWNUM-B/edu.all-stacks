@@ -90,3 +90,10 @@ export default function Header() {
       {/* Mobile Menu */}
       <motion.div
         initial={false}
+        animate={{
+          height: isMobileMenuOpen ? "auto" : 0,
+          opacity: isMobileMenuOpen ? 1 : 0,
+        }}
+        transition={{ duration: 0.3 }}
+        className="md:hidden overflow-hidden bg-gray-900/95 backdrop-blur-md border-t border-gray-800/50"
+      >
