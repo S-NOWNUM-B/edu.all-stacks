@@ -11,3 +11,9 @@ const navLinks = [
   { href: "/About", label: "Обо мне" },
   { href: "/Projects", label: "Проекты" },
   { href: "/Work", label: "Условия работы" },
+];
+
+export default function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
