@@ -64,3 +64,9 @@ export default function Header() {
                       {link.label}
                     </span>
                     {isActive && (
+                      <motion.div
+                        layoutId="activeNav"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-linear-to-r from-red-600 to-red-400"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
