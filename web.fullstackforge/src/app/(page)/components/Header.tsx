@@ -37,3 +37,10 @@ export default function Header() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="text-xl md:text-2xl font-bold"
+            >
+              <span className="text-white">FullStack</span>
+              <span className="text-red-600 neon-glow">Forge</span>
+            </motion.div>
+          </Link>
+
+          {/* Desktop Navigation */}
