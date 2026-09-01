@@ -44,3 +44,10 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+            {navLinks.map((link) => {
+              const isActive = mounted && pathname === link.href;
+              return (
+                <Link key={link.href} href={link.href}>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
