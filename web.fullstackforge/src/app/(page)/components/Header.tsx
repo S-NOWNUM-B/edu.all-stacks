@@ -97,3 +97,10 @@ export default function Header() {
         transition={{ duration: 0.3 }}
         className="md:hidden overflow-hidden bg-gray-900/95 backdrop-blur-md border-t border-gray-800/50"
       >
+        <nav className="container mx-auto px-4 py-4 flex flex-col space-y-2">
+          {navLinks.map((link) => {
+            const isActive = mounted && pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
