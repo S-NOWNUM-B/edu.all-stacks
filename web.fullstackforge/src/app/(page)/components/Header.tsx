@@ -104,3 +104,9 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <motion.div
+                  whileTap={{ scale: 0.95 }}
+                  className={`px-4 py-3 rounded-md transition-colors ${
+                    isActive
