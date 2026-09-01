@@ -57,3 +57,10 @@ export default function Header() {
                     <span
                       className={`text-sm lg:text-base font-medium transition-colors ${
                         isActive
+                          ? "text-red-600"
+                          : "text-gray-300 hover:text-white"
+                      }`}
+                    >
+                      {link.label}
+                    </span>
+                    {isActive && (
