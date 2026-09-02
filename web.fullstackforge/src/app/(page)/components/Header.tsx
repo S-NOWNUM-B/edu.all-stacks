@@ -110,3 +110,10 @@ export default function Header() {
                   whileTap={{ scale: 0.95 }}
                   className={`px-4 py-3 rounded-md transition-colors ${
                     isActive
+                      ? "bg-red-600/10 text-red-600 border border-red-600/30"
+                      : "text-gray-300 hover:bg-gray-800/50 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </motion.div>
+              </Link>
