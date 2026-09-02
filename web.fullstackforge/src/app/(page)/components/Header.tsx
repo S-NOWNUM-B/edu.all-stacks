@@ -117,3 +117,10 @@ export default function Header() {
                   {link.label}
                 </motion.div>
               </Link>
+            );
+          })}
+        </nav>
+      </motion.div>
+    </motion.header>
+  );
+}
