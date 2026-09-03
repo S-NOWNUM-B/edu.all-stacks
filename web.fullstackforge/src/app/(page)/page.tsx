@@ -63,3 +63,9 @@ export default function HomePage() {
               </Link>
             </motion.div>
             
+            <motion.div
+              className="w-full sm:w-auto"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link href="/Work">
