@@ -24,3 +24,9 @@ export default function HomePage() {
           {/* Main Title */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-slide-up">
             Fullstack Developer
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-lg sm:text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto animate-slide-up-delay">
+            Помогаю бизнесу и людям через создание надёжных и современных цифровых решений
+          </p>
