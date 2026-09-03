@@ -37,3 +37,9 @@ export default function HomePage() {
               className="w-full sm:w-auto"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+            >
+              <Link href="/Projects">
+                <motion.button
+                  className="w-full px-8 py-3 bg-linear-to-r from-gray-800/60 to-gray-800/40 hover:from-red-600/30 hover:to-red-600/20 border border-gray-700 hover:border-red-600 rounded-lg text-white font-semibold transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:shadow-red-600/20 hover:shadow-2xl"
+                >
+                    <Code className="w-5 h-5 text-red-600" />
