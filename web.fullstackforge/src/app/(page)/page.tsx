@@ -30,3 +30,10 @@ export default function HomePage() {
           <p className="text-lg sm:text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto animate-slide-up-delay">
             Помогаю бизнесу и людям через создание надёжных и современных цифровых решений
           </p>
+
+          {/* CTAs with Icons - Unified animations */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up-delay-2">
+            <motion.div
+              className="w-full sm:w-auto"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
