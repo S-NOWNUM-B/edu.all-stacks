@@ -11,3 +11,9 @@ export default function HomePage() {
       {/* Background Effects */}
       <div className="absolute inset-0 bg-linear-to-b from-gray-900 via-black to-gray-900" />
       
+      {/* Static Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f20_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f20_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+      
+      {/* Static Orbs - упростили blur */}
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-red-600/10 rounded-full blur-2xl" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-400/10 rounded-full blur-2xl" />
