@@ -76,3 +76,10 @@ export default function HomePage() {
                   <span>Условия работы</span>
                 </motion.button>
               </Link>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
