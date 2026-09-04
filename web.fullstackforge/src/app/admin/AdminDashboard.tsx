@@ -11,3 +11,10 @@ import TechnologyManager from "./components/TechnologyManager";
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<"projects" | "technologies">(
     "projects",
+  );
+
+  const handleLogout = async () => {
+    try {
+      await signOut({ callbackUrl: "/admin" });
+      toast.success("Вы вышли из системы");
+    } catch (error) {
