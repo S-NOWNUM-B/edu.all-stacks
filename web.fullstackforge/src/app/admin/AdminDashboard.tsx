@@ -71,3 +71,10 @@ export default function AdminDashboard() {
                       : "text-gray-400 hover:text-white hover:bg-gray-800"
                   }`}
                 >
+                  Технологии
+                </button>
+              </nav>
+            </div>
+
+            <motion.button
+              initial={{ opacity: 0, x: 20 }}
