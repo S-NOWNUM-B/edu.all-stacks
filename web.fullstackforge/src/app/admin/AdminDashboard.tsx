@@ -18,3 +18,9 @@ export default function AdminDashboard() {
       await signOut({ callbackUrl: "/admin" });
       toast.success("Вы вышли из системы");
     } catch (error) {
+      console.error("Ошибка при выходе:", error);
+      toast.error("Ошибка при выходе");
+    }
+  };
+
+  return (
