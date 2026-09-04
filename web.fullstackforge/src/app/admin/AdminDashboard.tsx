@@ -51,3 +51,10 @@ export default function AdminDashboard() {
                   Админ-панель
                 </h1>
               </motion.div>
+
+              <nav className="flex items-center gap-1">
+                <button
+                  onClick={() => setActiveTab("projects")}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                    activeTab === "projects"
+                      ? "bg-red-600/10 text-red-500 border border-red-600/20"
