@@ -65,3 +65,9 @@ export default function AdminDashboard() {
                 </button>
                 <button
                   onClick={() => setActiveTab("technologies")}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                    activeTab === "technologies"
+                      ? "bg-red-600/10 text-red-500 border border-red-600/20"
+                      : "text-gray-400 hover:text-white hover:bg-gray-800"
+                  }`}
+                >
