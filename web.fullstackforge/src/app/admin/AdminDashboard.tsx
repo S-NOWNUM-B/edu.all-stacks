@@ -45,3 +45,9 @@ export default function AdminDashboard() {
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <h1 className="text-sm font-bold bg-linear-to-r from-white to-gray-400 bg-clip-text text-transparent">
+                  Админ-панель
+                </h1>
+              </motion.div>
