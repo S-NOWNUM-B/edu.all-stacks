@@ -112,3 +112,10 @@ export default function AdminDashboard() {
               exit={{ opacity: 0, y: -10 }}
             >
               <TechnologyManager />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+    </div>
+  );
+}
