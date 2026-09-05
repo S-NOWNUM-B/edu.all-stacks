@@ -19,3 +19,10 @@ export default async function Home() {
 		}
 	})
 
+	return (
+		<main className="min-h-screen bg-black text-white px-6 py-10">
+			<header className="mb-10 flex items-center justify-between">
+				<h1 className="text-3xl font-bold tracking-wide text-[#e6220f]">
+					RED Series
+				</h1>
+			</header>
