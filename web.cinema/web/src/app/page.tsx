@@ -26,3 +26,10 @@ export default async function Home() {
 					RED Series
 				</h1>
 			</header>
+
+			<div className="grid grid-cols-2 md:grid-cols-6 gap-6">
+				{series.map(item => (
+					<Link
+						key={item.id}
+						href={`/series/${item.slug}`}
+						className="group"
