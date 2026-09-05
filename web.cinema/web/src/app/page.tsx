@@ -47,3 +47,10 @@ export default async function Home() {
 
 						<p className="text-xs text-neutral-400">
 							{item.year} • {item.genres.map(g => g.name).join(', ')}
+						</p>
+					</Link>
+				))}
+			</div>
+		</main>
+	)
+}
