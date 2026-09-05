@@ -1,0 +1,7 @@
+import type { Metadata } from 'next'
+
+import prisma from '@/lib/prisma/prisma'
+import Image from 'next/image'
+import Link from 'next/link'
+
+export const metadata: Metadata = {
