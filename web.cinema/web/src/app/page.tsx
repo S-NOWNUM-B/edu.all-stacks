@@ -40,3 +40,10 @@ export default async function Home() {
 								alt={item.title}
 								fill
 								className="object-cover transition-transform duration-300 group-hover:scale-105"
+							/>
+						</div>
+
+						<h2 className="mt-3 text-sm font-semibold">{item.title}</h2>
+
+						<p className="text-xs text-neutral-400">
+							{item.year} • {item.genres.map(g => g.name).join(', ')}
