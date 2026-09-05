@@ -12,3 +12,10 @@ export const metadata: Metadata = {
 
 export const revalidate = 60
 
+export default async function Home() {
+	const series = await prisma.series.findMany({
+		include: {
+			genres: true
+		}
+	})
+
