@@ -33,3 +33,10 @@ export default async function Home() {
 						key={item.id}
 						href={`/series/${item.slug}`}
 						className="group"
+					>
+						<div className="relative aspect-2/3 overflow-hidden rounded-lg">
+							<Image
+								src={item.posterUrl}
+								alt={item.title}
+								fill
+								className="object-cover transition-transform duration-300 group-hover:scale-105"
