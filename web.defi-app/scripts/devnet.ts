@@ -33,3 +33,15 @@ import {
   PROGRAM_ID,
   rpc,
 } from "../app/src/client";
+import { confirm } from "../app/src/wallet";
+import { swapQuote, withdrawQuote } from "../app/src/math";
+
+const walletPath =
+  process.env.SOLANA_WALLET ?? `${homedir()}/.config/solana/id.json`;
+const signer = await createKeyPairSignerFromBytes(
+  new Uint8Array(JSON.parse(await readFile(walletPath, "utf8"))),
+);
+if (
+  (await rpc.getGenesisHash().send()) !==
+  "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+)
