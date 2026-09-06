@@ -81,3 +81,15 @@ if (mode === "fund") {
   const instructions: Instruction[] = [];
   for (const mint of [address(config.mintA), address(config.mintB)]) {
     const [token] = await findAssociatedTokenPda({
+      owner,
+      mint,
+      tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
+    });
+    instructions.push(
+      await getCreateAssociatedTokenIdempotentInstructionAsync({
+        payer: signer,
+        owner,
+        mint,
+        tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
+      }),
+    );
