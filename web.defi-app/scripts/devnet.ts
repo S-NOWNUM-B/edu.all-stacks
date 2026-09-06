@@ -93,3 +93,15 @@ if (mode === "fund") {
         tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
       }),
     );
+    instructions.push(
+      getMintToCheckedInstruction({
+        mint,
+        token,
+        mintAuthority: signer,
+        amount: 1_000_000_000n,
+        decimals: 6,
+      }),
+    );
+  }
+  await send(instructions);
+  console.log(`Выдано по 1000 демо-токенов: ${owner}`);
