@@ -141,3 +141,15 @@ if (mode === "fund") {
     writeFile(
       file,
       JSON.stringify(
+        {
+          cluster: "devnet",
+          programId: PROGRAM_ID,
+          mintA: p.mintA,
+          mintB: p.mintB,
+          pool: p.pool,
+          transactions,
+        },
+        null,
+        2,
+      ) + "\n",
+    );
