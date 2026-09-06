@@ -129,3 +129,15 @@ if (mode === "fund") {
       getInitializeMint2Instruction({
         mint: mint.address,
         decimals: 6,
+        mintAuthority: signer.address,
+        freezeAuthority: null,
+      }),
+    );
+  }
+  const mintTransaction = await send(mintIxs);
+  const p = await derivePool(mints[0].address, mints[1].address);
+  const transactions: Record<string, string> = { createMints: mintTransaction };
+  const persist = () =>
+    writeFile(
+      file,
+      JSON.stringify(
