@@ -69,3 +69,15 @@ async function send(instructions: readonly Instruction[]) {
     .send();
   console.log(explorer(signature));
   await confirm(signature, blockhash.lastValidBlockHeight);
+  return signature;
+}
+const file = new URL("../app/src/deployment.json", import.meta.url);
+const mode = process.argv[2] ?? "run";
+if (mode === "fund") {
+  const config = JSON.parse(await readFile(file, "utf8"));
+  if (!config.mintA || !config.mintB)
+    throw new Error("Сначала запустите pnpm demo run.");
+  const owner = address(process.argv[3] ?? signer.address);
+  const instructions: Instruction[] = [];
+  for (const mint of [address(config.mintA), address(config.mintB)]) {
+    const [token] = await findAssociatedTokenPda({
