@@ -237,3 +237,15 @@ if (mode === "fund") {
   for (const signature of Object.values(transactions)) {
     const tx = await rpc
       .getTransaction(parseSignature(signature), {
+        encoding: "json",
+        commitment: "confirmed",
+        maxSupportedTransactionVersion: 0,
+      })
+      .send();
+    assert.ok(tx);
+    assert.equal(tx.meta?.err, null);
+  }
+  console.log(`Проверено. Пул: ${explorer(p.pool, "address")}`);
+} else {
+  throw new Error("Команда: pnpm demo run | pnpm demo fund <адрес кошелька>");
+}
