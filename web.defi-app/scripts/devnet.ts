@@ -213,3 +213,15 @@ if (mode === "fund") {
     assert.equal(
       direction ? state.reserveB : state.reserveA,
       (direction ? before.reserveB : before.reserveA) - expected,
+    );
+  }
+  const lp = 20_000_000n;
+  const outputs = withdrawQuote(
+    lp,
+    state.reserveA,
+    state.reserveB,
+    state.supply,
+  );
+  transactions.remove = await send([
+    await ammInstruction("remove_liquidity", p, signer.address, [
+      lp,
