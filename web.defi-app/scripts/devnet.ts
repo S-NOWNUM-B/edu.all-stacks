@@ -105,3 +105,15 @@ if (mode === "fund") {
   }
   await send(instructions);
   console.log(`Выдано по 1000 демо-токенов: ${owner}`);
+} else if (mode === "run") {
+  const program = await rpc.getAccountInfo(PROGRAM_ID).send();
+  if (!program.value?.executable)
+    throw new Error("Сначала разверните AMM: bash scripts/deploy.sh");
+  const mints = await Promise.all([
+    generateKeyPairSigner(),
+    generateKeyPairSigner(),
+  ]);
+  const mintIxs: Instruction[] = [];
+  const rent = await rpc.getMinimumBalanceForRentExemption(82n).send();
+  for (const mint of mints) {
+    mintIxs.push(
