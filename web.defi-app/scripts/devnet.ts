@@ -45,3 +45,15 @@ if (
   (await rpc.getGenesisHash().send()) !==
   "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
 )
+  throw new Error("Разрешён только Solana Devnet.");
+console.log(`Кошелёк: ${signer.address}`);
+async function send(instructions: readonly Instruction[]) {
+  const { value: blockhash } = await rpc
+    .getLatestBlockhash({ commitment: "confirmed" })
+    .send();
+  const message = pipe(
+    createTransactionMessage({ version: 0 }),
+    (m) => setTransactionMessageFeePayerSigner(signer, m),
+    (m) => setTransactionMessageLifetimeUsingBlockhash(blockhash, m),
+    (m) => appendTransactionMessageInstructions(instructions, m),
+  );
