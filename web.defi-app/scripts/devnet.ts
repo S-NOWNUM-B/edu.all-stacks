@@ -165,3 +165,15 @@ if (mode === "fund") {
       mint,
       tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
     });
+    accounts.push(
+      getMintToCheckedInstruction({
+        mint,
+        token,
+        mintAuthority: signer,
+        amount: 1_000_000_000n,
+        decimals: 6,
+      }),
+    );
+  }
+  transactions.fund = await send(accounts);
+  await persist();
