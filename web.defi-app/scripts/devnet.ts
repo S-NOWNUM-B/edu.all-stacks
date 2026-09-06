@@ -225,3 +225,15 @@ if (mode === "fund") {
   transactions.remove = await send([
     await ammInstruction("remove_liquidity", p, signer.address, [
       lp,
+      outputs.a,
+      outputs.b,
+    ]),
+  ]);
+  await persist();
+  const after = await loadPool(p, signer.address);
+  assert.equal(after.supply, state.supply - lp);
+  assert.equal(after.reserveA, state.reserveA - outputs.a);
+  assert.equal(after.reserveB, state.reserveB - outputs.b);
+  for (const signature of Object.values(transactions)) {
+    const tx = await rpc
+      .getTransaction(parseSignature(signature), {
