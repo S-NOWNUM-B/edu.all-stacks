@@ -177,3 +177,15 @@ if (mode === "fund") {
   }
   transactions.fund = await send(accounts);
   await persist();
+  transactions.add = await send([
+    await ammInstruction("add_liquidity", p, signer.address, [
+      100_000_000n,
+      400_000_000n,
+      200_000_000n,
+    ]),
+  ]);
+  await persist();
+  let state = await loadPool(p, signer.address);
+  assert.equal(state.supply, 200_000_000n);
+  assert.equal(state.reserveA, 100_000_000n);
+  assert.equal(state.reserveB, 400_000_000n);
