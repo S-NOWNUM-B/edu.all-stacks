@@ -189,3 +189,15 @@ if (mode === "fund") {
   assert.equal(state.supply, 200_000_000n);
   assert.equal(state.reserveA, 100_000_000n);
   assert.equal(state.reserveB, 400_000_000n);
+  for (const direction of [true, false]) {
+    const amount = 1_000_000n;
+    const expected: bigint = swapQuote(
+      amount,
+      direction ? state.reserveA : state.reserveB,
+      direction ? state.reserveB : state.reserveA,
+    ).output;
+    const before = state;
+    transactions[direction ? "swapAtoB" : "swapBtoA"] = await send([
+      await ammInstruction("swap_exact_in", p, signer.address, [
+        direction,
+        amount,
