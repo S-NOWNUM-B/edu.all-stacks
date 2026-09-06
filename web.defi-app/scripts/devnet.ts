@@ -57,3 +57,15 @@ async function send(instructions: readonly Instruction[]) {
     (m) => setTransactionMessageLifetimeUsingBlockhash(blockhash, m),
     (m) => appendTransactionMessageInstructions(instructions, m),
   );
+  const tx = await signTransactionMessageWithSigners(message);
+  const signature = getSignatureFromTransaction(tx);
+  await rpc
+    .sendTransaction(getBase64EncodedWireTransaction(tx), {
+      encoding: "base64",
+      preflightCommitment: "confirmed",
+      skipPreflight: false,
+      maxRetries: 3n,
+    })
+    .send();
+  console.log(explorer(signature));
+  await confirm(signature, blockhash.lastValidBlockHeight);
