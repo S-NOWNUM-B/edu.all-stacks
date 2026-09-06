@@ -153,3 +153,15 @@ if (mode === "fund") {
         2,
       ) + "\n",
     );
+  await persist();
+  transactions.initialize = await send([
+    await ammInstruction("initialize_pool", p, signer.address),
+  ]);
+  await persist();
+  const accounts: Instruction[] = await ensureAccounts(p, signer);
+  for (const mint of [p.mintA, p.mintB]) {
+    const [token] = await findAssociatedTokenPda({
+      owner: signer.address,
+      mint,
+      tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
+    });
