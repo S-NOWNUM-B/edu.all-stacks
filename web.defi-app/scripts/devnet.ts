@@ -117,3 +117,15 @@ if (mode === "fund") {
   const rent = await rpc.getMinimumBalanceForRentExemption(82n).send();
   for (const mint of mints) {
     mintIxs.push(
+      getCreateAccountInstruction({
+        payer: signer,
+        newAccount: mint,
+        lamports: rent,
+        space: 82n,
+        programAddress: TOKEN_2022_PROGRAM_ADDRESS,
+      }),
+    );
+    mintIxs.push(
+      getInitializeMint2Instruction({
+        mint: mint.address,
+        decimals: 6,
