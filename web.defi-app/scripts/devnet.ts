@@ -201,3 +201,15 @@ if (mode === "fund") {
       await ammInstruction("swap_exact_in", p, signer.address, [
         direction,
         amount,
+        expected,
+      ]),
+    ]);
+    await persist();
+    state = await loadPool(p, signer.address);
+    assert.equal(
+      direction ? state.reserveA : state.reserveB,
+      (direction ? before.reserveA : before.reserveB) + amount,
+    );
+    assert.equal(
+      direction ? state.reserveB : state.reserveA,
+      (direction ? before.reserveB : before.reserveA) - expected,
