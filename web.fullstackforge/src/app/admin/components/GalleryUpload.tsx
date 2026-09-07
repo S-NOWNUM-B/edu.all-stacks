@@ -33,3 +33,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
         const storageRef = ref(storage, `${folder}/${fileName}`);
 
         try {
+          const uploadTask = await uploadBytesResumable(storageRef, file);
+          const url = await getDownloadURL(uploadTask.ref);
+          const newImage: GalleryImage = {
+            url,
+            description: "",
+            title: file.name,
+            type: "screenshot",
