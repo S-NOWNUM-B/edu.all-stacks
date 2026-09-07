@@ -19,3 +19,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
   images,
   onChange,
   folder = "projects/gallery",
+}) => {
+  const [uploadingCount, setUploadingCount] = useState(0);
+
+  const onDrop = useCallback(
+    async (acceptedFiles: File[]) => {
+      if (acceptedFiles.length === 0) return;
+
