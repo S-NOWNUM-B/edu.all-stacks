@@ -47,3 +47,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
           toast.error(`Ошибка при загрузке ${file.name}`);
           return null;
         }
+      });
+
+      const newImages = (await Promise.all(uploadPromises)).filter(
+        (img): img is GalleryImage => img !== null,
+      );
+
+      onChange([...images, ...newImages]);
