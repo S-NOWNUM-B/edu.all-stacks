@@ -26,3 +26,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
     async (acceptedFiles: File[]) => {
       if (acceptedFiles.length === 0) return;
 
+      setUploadingCount((prev) => prev + acceptedFiles.length);
+
+      const uploadPromises = acceptedFiles.map(async (file) => {
+        const fileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, "_")}`;
+        const storageRef = ref(storage, `${folder}/${fileName}`);
+
+        try {
