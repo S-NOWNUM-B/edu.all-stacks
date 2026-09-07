@@ -68,3 +68,11 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
     onChange(newImages);
   };
 
+  const updateDescription = (index: number, description: string) => {
+    const newImages = [...images];
+    newImages[index] = { ...newImages[index], description };
+    onChange(newImages);
+  };
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
