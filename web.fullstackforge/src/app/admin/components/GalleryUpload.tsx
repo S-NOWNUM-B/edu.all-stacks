@@ -118,3 +118,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
         {uploadingCount > 0 &&
           Array.from({ length: uploadingCount }).map((_, i) => (
             <div
+              key={`uploading-${i}`}
+              className="flex aspect-video items-center justify-center rounded-lg border border-dashed border-gray-700 bg-gray-800/50"
+            >
+              <Loader2 className="h-5 w-5 animate-spin text-red-500" />
+            </div>
+          ))}
+
