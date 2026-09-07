@@ -111,3 +111,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
                 onChange={(e) => updateDescription(index, e.target.value)}
                 className="w-full bg-transparent text-[10px] text-gray-300 outline-none placeholder:text-gray-600"
               />
+            </div>
+          </div>
+        ))}
+
+        {uploadingCount > 0 &&
+          Array.from({ length: uploadingCount }).map((_, i) => (
+            <div
