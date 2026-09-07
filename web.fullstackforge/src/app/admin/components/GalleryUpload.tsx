@@ -40,3 +40,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
             description: "",
             title: file.name,
             type: "screenshot",
+          };
+          return newImage;
+        } catch (error) {
+          console.error("Upload error:", error);
+          toast.error(`Ошибка при загрузке ${file.name}`);
+          return null;
+        }
