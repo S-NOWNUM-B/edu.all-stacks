@@ -12,3 +12,10 @@ import { GalleryImage } from "@/types/api";
 interface GalleryUploadProps {
   images: GalleryImage[];
   onChange: (images: GalleryImage[]) => void;
+  folder?: string;
+}
+
+export const GalleryUpload: React.FC<GalleryUploadProps> = ({
+  images,
+  onChange,
+  folder = "projects/gallery",
