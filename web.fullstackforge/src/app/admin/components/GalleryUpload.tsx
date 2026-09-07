@@ -90,3 +90,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
           >
             <div className="relative aspect-video overflow-hidden">
               <Image
+                src={image.url}
+                alt={image.title || "Gallery image"}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                unoptimized
+              />
+              <button
