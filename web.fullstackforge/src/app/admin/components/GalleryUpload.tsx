@@ -76,3 +76,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
+    accept: { "image/*": [".jpeg", ".jpg", ".png", ".webp", ".gif"] },
+    multiple: true,
+  });
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
