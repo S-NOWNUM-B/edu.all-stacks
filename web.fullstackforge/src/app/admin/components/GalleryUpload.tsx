@@ -83,3 +83,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        {images.map((image, index) => (
+          <div
+            key={`${image.url}-${index}`}
+            className="group relative flex flex-col overflow-hidden rounded-lg border border-gray-700 bg-gray-800/30 transition-all hover:border-red-500/50"
+          >
+            <div className="relative aspect-video overflow-hidden">
+              <Image
