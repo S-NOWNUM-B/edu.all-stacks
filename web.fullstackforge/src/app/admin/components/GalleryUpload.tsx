@@ -97,3 +97,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
                 unoptimized
               />
               <button
+                onClick={() => removeImage(index)}
+                className="absolute right-1 top-1 z-10 rounded-md bg-red-500 p-1 text-white opacity-0 transition-opacity hover:bg-red-600 group-hover:opacity-100 shadow-lg"
+              >
+                <Trash2 className="h-3 w-3" />
+              </button>
+            </div>
+            <div className="p-1.5 flex items-center bg-gray-900/40">
