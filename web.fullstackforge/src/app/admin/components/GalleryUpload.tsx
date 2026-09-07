@@ -54,3 +54,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
       );
 
       onChange([...images, ...newImages]);
+      setUploadingCount((prev) => Math.max(0, prev - acceptedFiles.length));
+      if (newImages.length > 0) {
+        toast.success(`Загружено ${newImages.length} изображений`);
+      }
+    },
+    [images, onChange, folder],
+  );
