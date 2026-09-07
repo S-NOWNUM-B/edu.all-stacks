@@ -104,3 +104,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
               </button>
             </div>
             <div className="p-1.5 flex items-center bg-gray-900/40">
+              <input
+                type="text"
+                placeholder="Описание..."
+                value={image.description}
+                onChange={(e) => updateDescription(index, e.target.value)}
+                className="w-full bg-transparent text-[10px] text-gray-300 outline-none placeholder:text-gray-600"
+              />
