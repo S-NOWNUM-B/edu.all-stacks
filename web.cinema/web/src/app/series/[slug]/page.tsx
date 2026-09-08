@@ -64,3 +64,9 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
+	const series = await prisma.series.findMany({
+		select: { slug: true }
+	})
+
+	return series.map(item => ({
+		slug: item.slug
