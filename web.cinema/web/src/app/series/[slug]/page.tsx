@@ -17,3 +17,10 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 	const resolvedParams = await params
 
 	const series = await prisma.series.findUnique({
+		where: { slug: resolvedParams.slug },
+		select: {
+			title: true,
+			description: true,
+			imageUrl: true,
+			slug: true
+		}
