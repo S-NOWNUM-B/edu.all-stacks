@@ -83,3 +83,10 @@ export default async function Page({ params, searchParams }: TParams) {
 			genres: true,
 			episodes: {
 				orderBy: { number: 'asc' }
+			}
+		}
+	})
+
+	if (!series) notFound()
+
+	const activeEpisode =
