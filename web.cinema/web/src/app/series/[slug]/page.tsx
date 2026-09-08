@@ -70,3 +70,10 @@ export async function generateStaticParams() {
 
 	return series.map(item => ({
 		slug: item.slug
+	}))
+}
+
+export default async function Page({ params, searchParams }: TParams) {
+	const resolvedParams = await params
+	const resolvedSearchParams = await searchParams
+
