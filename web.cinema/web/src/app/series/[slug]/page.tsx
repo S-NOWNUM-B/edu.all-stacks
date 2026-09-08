@@ -50,3 +50,10 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 				}
 			]
 		},
+		twitter: {
+			card: 'summary_large_image',
+			title: series.title,
+			description: series.description,
+			images: [series.imageUrl]
+		},
+		robots: {
