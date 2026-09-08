@@ -11,3 +11,9 @@ type TParams = {
 	searchParams: Promise<{ ep?: string }>
 }
 
+export const revalidate = 60
+
+export async function generateMetadata({ params }: TParams): Promise<Metadata> {
+	const resolvedParams = await params
+
+	const series = await prisma.series.findUnique({
