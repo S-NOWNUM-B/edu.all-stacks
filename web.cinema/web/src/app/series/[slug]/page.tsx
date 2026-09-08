@@ -77,3 +77,9 @@ export default async function Page({ params, searchParams }: TParams) {
 	const resolvedParams = await params
 	const resolvedSearchParams = await searchParams
 
+	const series = await prisma.series.findUnique({
+		where: { slug: resolvedParams.slug },
+		include: {
+			genres: true,
+			episodes: {
+				orderBy: { number: 'asc' }
