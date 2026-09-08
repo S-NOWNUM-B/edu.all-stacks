@@ -44,3 +44,9 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 			type: 'video.tv_show',
 			images: [
 				{
+					url: series.imageUrl,
+					width: 1200,
+					height: 630
+				}
+			]
+		},
