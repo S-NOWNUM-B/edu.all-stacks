@@ -37,3 +37,10 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 			canonical: url
 		},
 		openGraph: {
+			title: series.title,
+			description: series.description,
+			url,
+			siteName: 'RED Series',
+			type: 'video.tv_show',
+			images: [
+				{
