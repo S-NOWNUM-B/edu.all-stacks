@@ -139,3 +139,11 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
             {isDragActive ? "Отпустите" : "Добавить"}
           </span>
         </div>
+      </div>
+      <p className="text-[10px] text-gray-500">
+        Вы можете загрузить несколько файлов одновременно. Рекомендуемый размер:
+        1920x1080.
+      </p>
+    </div>
+  );
+};
