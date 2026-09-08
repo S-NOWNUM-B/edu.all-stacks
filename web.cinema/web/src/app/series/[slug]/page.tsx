@@ -24,3 +24,10 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 			imageUrl: true,
 			slug: true
 		}
+	})
+
+	if (!series) return {}
+
+	const url = `https://localhost:3000/series/${series.slug}`
+
+	return {
