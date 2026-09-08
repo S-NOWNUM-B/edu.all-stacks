@@ -57,3 +57,10 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 			images: [series.imageUrl]
 		},
 		robots: {
+			index: true,
+			follow: true
+		}
+	}
+}
+
+export async function generateStaticParams() {
