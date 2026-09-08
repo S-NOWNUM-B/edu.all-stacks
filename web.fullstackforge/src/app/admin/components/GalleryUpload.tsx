@@ -125,3 +125,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
             </div>
           ))}
 
+        <div
+          {...getRootProps()}
+          className={`flex aspect-video cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed transition-all ${
+            isDragActive
+              ? "border-red-500 bg-red-500/10"
+              : "border-gray-700 bg-gray-800/30 hover:border-gray-600 hover:bg-gray-800/50"
+          }`}
