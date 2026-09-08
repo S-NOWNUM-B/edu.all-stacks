@@ -132,3 +132,10 @@ export const GalleryUpload: React.FC<GalleryUploadProps> = ({
               ? "border-red-500 bg-red-500/10"
               : "border-gray-700 bg-gray-800/30 hover:border-gray-600 hover:bg-gray-800/50"
           }`}
+        >
+          <input {...getInputProps()} />
+          <Plus className="h-5 w-5 text-gray-500" />
+          <span className="text-[10px] font-medium text-gray-500">
+            {isDragActive ? "Отпустите" : "Добавить"}
+          </span>
+        </div>
