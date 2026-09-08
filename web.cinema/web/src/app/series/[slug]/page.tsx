@@ -31,3 +31,9 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 	const url = `https://localhost:3000/series/${series.slug}`
 
 	return {
+		title: series.title,
+		description: series.description,
+		alternates: {
+			canonical: url
+		},
+		openGraph: {
