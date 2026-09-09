@@ -97,3 +97,9 @@ export default async function Page({ params, searchParams }: TParams) {
 
 	return (
 		<main className="min-h-screen bg-black text-white relative">
+			<Image
+				src={series.imageUrl}
+				alt={series.title}
+				fill
+				priority
+				className="object-cover"
