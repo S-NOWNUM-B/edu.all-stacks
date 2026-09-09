@@ -75,3 +75,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
         <label className="text-sm font-medium text-gray-400">{label}</label>
         <div className="relative group aspect-video w-full overflow-hidden rounded-xl border-2 border-gray-700">
           <Image
+            src={value}
+            alt="Uploaded"
+            fill
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            unoptimized
+          />
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
