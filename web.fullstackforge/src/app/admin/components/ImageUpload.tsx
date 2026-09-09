@@ -68,3 +68,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     multiple: false,
     disabled: isUploading || !!value,
   });
+
+  if (value) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-2">
+        <label className="text-sm font-medium text-gray-400">{label}</label>
+        <div className="relative group aspect-video w-full overflow-hidden rounded-xl border-2 border-gray-700">
+          <Image
