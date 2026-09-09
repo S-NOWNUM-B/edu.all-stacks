@@ -33,3 +33,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       const file = acceptedFiles[0];
       const fileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, "_")}`;
       const storageRef = ref(storage, `${folder}/${fileName}`);
+
+      setIsUploading(true);
+      setProgress(0);
+
+      const uploadTask = uploadBytesResumable(storageRef, file);
+
+      uploadTask.on(
