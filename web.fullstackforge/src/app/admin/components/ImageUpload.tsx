@@ -47,3 +47,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
         },
         (error) => {
           console.error("Upload error:", error);
+          toast.error("Ошибка при загрузке изображения");
+          setIsUploading(false);
+        },
+        async () => {
+          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+          onUpload(downloadURL);
+          setIsUploading(false);
