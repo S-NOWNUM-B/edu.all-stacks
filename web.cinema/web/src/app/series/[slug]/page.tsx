@@ -110,3 +110,10 @@ export default async function Page({ params, searchParams }: TParams) {
 			<EpisodesCarousel series={series} />
 			{activeEpisode && (
 				<VideoModal
+					seriesSlug={series.slug}
+					episode={activeEpisode}
+				/>
+			)}
+		</main>
+	)
+}
