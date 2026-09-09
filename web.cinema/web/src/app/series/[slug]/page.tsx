@@ -90,3 +90,10 @@ export default async function Page({ params, searchParams }: TParams) {
 	if (!series) notFound()
 
 	const activeEpisode =
+		resolvedSearchParams.ep &&
+		series.episodes.find(
+			ep => ep.number === parseInt(resolvedSearchParams?.ep ?? '1', 10)
+		)
+
+	return (
+		<main className="min-h-screen bg-black text-white relative">
