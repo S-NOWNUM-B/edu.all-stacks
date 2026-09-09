@@ -54,3 +54,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
           onUpload(downloadURL);
           setIsUploading(false);
+          toast.success("Изображение успешно загружено");
+        },
+      );
+    },
+    [onUpload, folder],
+  );
+
