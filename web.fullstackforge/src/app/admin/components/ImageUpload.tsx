@@ -19,3 +19,10 @@ interface ImageUploadProps {
 export const ImageUpload: React.FC<ImageUploadProps> = ({
   onUpload,
   onRemove,
+  value,
+  label = "Изображение",
+  folder = "projects",
+}) => {
+  const [isUploading, setIsUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+
