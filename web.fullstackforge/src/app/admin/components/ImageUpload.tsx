@@ -12,3 +12,10 @@ interface ImageUploadProps {
   onUpload: (url: string) => void;
   onRemove: () => void;
   value?: string;
+  label?: string;
+  folder?: string;
+}
+
+export const ImageUpload: React.FC<ImageUploadProps> = ({
+  onUpload,
+  onRemove,
