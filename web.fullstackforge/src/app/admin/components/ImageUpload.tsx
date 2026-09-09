@@ -82,3 +82,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
             unoptimized
           />
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onRemove();
+              }}
+              className="rounded-full bg-red-500 p-2 text-white shadow-lg transition-transform hover:scale-110 hover:bg-red-600 active:scale-95"
+            >
