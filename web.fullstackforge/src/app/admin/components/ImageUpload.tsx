@@ -40,3 +40,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       const uploadTask = uploadBytesResumable(storageRef, file);
 
       uploadTask.on(
+        "state_changed",
+        (snapshot) => {
+          const p = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+          setProgress(Math.round(p));
+        },
+        (error) => {
+          console.error("Upload error:", error);
