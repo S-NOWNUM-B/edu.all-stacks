@@ -61,3 +61,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     [onUpload, folder],
   );
 
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: { "image/*": [".jpeg", ".jpg", ".png", ".webp", ".gif"] },
+    maxFiles: 1,
+    multiple: false,
+    disabled: isUploading || !!value,
+  });
