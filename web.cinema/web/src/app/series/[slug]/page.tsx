@@ -103,3 +103,10 @@ export default async function Page({ params, searchParams }: TParams) {
 				fill
 				priority
 				className="object-cover"
+			/>
+			<div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+
+			<SeriesMain series={series} />
+			<EpisodesCarousel series={series} />
+			{activeEpisode && (
+				<VideoModal
