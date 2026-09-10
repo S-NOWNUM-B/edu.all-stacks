@@ -31,3 +31,9 @@ export default function PasswordReset({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ answer, newPassword }),
       });
+
+      const data = await res.json();
+      if (data.success) {
+        onSuccess();
+      } else {
+        setError(data.error || "Не удалось сбросить пароль");
