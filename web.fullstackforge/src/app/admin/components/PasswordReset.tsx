@@ -37,3 +37,10 @@ export default function PasswordReset({
         onSuccess();
       } else {
         setError(data.error || "Не удалось сбросить пароль");
+      }
+    } catch {
+      setError("Произошла ошибка");
+    } finally {
+      setLoading(false);
+    }
+  };
