@@ -110,3 +110,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       >
         <input {...getInputProps()} />
         {isUploading ? (
+          <div className="flex flex-col items-center gap-3 text-center">
+            <div className="relative flex items-center justify-center">
+              <Loader2 className="h-8 w-8 animate-spin text-red-500" />
+              <span className="absolute text-[8px] font-bold text-white">
+                {progress}%
+              </span>
+            </div>
