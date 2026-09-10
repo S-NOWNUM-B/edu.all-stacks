@@ -17,3 +17,10 @@ export default function PasswordReset({
 }: PasswordResetProps) {
   const [answer, setAnswer] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
