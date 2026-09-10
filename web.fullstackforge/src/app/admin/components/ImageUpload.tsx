@@ -96,3 +96,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       </div>
     );
   }
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-2">
+      <label className="text-sm font-medium text-gray-400">{label}</label>
+      <div
+        {...getRootProps()}
+        className={`relative flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed transition-all duration-200 ${
