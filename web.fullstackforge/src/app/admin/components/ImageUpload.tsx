@@ -131,3 +131,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           <div className="flex flex-col items-center gap-2 text-center p-4">
             <Upload className="h-6 w-6 text-gray-400" />
             <div className="space-y-0.5">
+              <p className="text-sm font-medium text-gray-300">
+                {isDragActive
+                  ? "Отпустите файл"
+                  : "Нажмите или перетащите файл"}
+              </p>
+              <p className="text-[10px] text-gray-500">
+                Макс. 10МБ (JPEG, PNG, WebP)
