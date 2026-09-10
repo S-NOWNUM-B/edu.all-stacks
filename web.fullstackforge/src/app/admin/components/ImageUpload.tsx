@@ -138,3 +138,11 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
               </p>
               <p className="text-[10px] text-gray-500">
                 Макс. 10МБ (JPEG, PNG, WebP)
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
