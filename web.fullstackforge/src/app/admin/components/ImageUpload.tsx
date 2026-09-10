@@ -89,3 +89,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
               }}
               className="rounded-full bg-red-500 p-2 text-white shadow-lg transition-transform hover:scale-110 hover:bg-red-600 active:scale-95"
             >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
