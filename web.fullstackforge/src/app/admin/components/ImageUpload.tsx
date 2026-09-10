@@ -124,3 +124,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
               <div
                 className="h-full bg-red-500 transition-all duration-300"
                 style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center gap-2 text-center p-4">
+            <Upload className="h-6 w-6 text-gray-400" />
+            <div className="space-y-0.5">
