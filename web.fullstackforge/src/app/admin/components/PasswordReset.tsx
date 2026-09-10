@@ -24,3 +24,10 @@ export default function PasswordReset({
     e.preventDefault();
     setLoading(true);
     setError("");
+
+    try {
+      const res = await fetch("/api/admin/security/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer, newPassword }),
+      });
