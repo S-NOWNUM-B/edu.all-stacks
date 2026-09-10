@@ -11,3 +11,9 @@ interface PasswordResetProps {
 }
 
 export default function PasswordReset({
+  question,
+  onBack,
+  onSuccess,
+}: PasswordResetProps) {
+  const [answer, setAnswer] = useState("");
+  const [newPassword, setNewPassword] = useState("");
