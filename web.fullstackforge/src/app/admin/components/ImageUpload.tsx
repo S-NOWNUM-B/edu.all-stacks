@@ -117,3 +117,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
                 {progress}%
               </span>
             </div>
+            <div className="space-y-0.5">
+              <p className="text-sm font-medium text-white">Загрузка...</p>
+            </div>
+            <div className="h-1 w-32 overflow-hidden rounded-full bg-gray-700">
+              <div
+                className="h-full bg-red-500 transition-all duration-300"
+                style={{ width: `${progress}%` }}
