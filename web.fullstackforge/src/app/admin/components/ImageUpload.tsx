@@ -103,3 +103,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       <div
         {...getRootProps()}
         className={`relative flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed transition-all duration-200 ${
+          isDragActive
+            ? "border-red-500 bg-red-500/10"
+            : "border-gray-700 bg-gray-800/30 hover:border-gray-600 hover:bg-gray-800/50"
+        } ${isUploading ? "pointer-events-none opacity-50" : ""}`}
+      >
+        <input {...getInputProps()} />
+        {isUploading ? (
