@@ -44,3 +44,10 @@ export default function PasswordReset({
       setLoading(false);
     }
   };
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center">
+        <div className="flex justify-center mb-4">
+          <KeyRound className="w-12 h-12 text-red-600" />
+        </div>
