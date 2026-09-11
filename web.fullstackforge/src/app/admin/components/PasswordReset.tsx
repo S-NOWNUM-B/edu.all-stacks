@@ -64,3 +64,9 @@ export default function PasswordReset({
           Ваш вопрос:
         </p>
         <p className="text-white font-medium">{question}</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-gray-300">Ваш ответ</label>
+          <input
