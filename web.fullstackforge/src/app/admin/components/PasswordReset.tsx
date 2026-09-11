@@ -110,3 +110,10 @@ export default function PasswordReset({
             {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
             Сбросить и войти
           </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full text-gray-400 hover:text-white"
+            onClick={onBack}
+            disabled={loading}
+          >
