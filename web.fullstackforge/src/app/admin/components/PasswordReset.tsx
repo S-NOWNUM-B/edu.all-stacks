@@ -117,3 +117,10 @@ export default function PasswordReset({
             onClick={onBack}
             disabled={loading}
           >
+            Назад к логину
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
+}
