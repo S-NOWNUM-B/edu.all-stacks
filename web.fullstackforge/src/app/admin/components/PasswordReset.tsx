@@ -70,3 +70,10 @@ export default function PasswordReset({
         <div className="space-y-2">
           <label className="text-sm font-medium text-gray-300">Ваш ответ</label>
           <input
+            type="text"
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-600 outline-none"
+            placeholder="Введите секретный ответ"
+            required
+            autoFocus
