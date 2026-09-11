@@ -132,3 +132,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
   });
 
   React.useEffect(() => {
+    const fetchTechs = async () => {
+      try {
+        const res = await fetch("/api/technologies");
+        const json = await res.json();
+        if (json.success) {
+          const projectTechs = json.data
+            .filter((t: Technology) => t.isProjectTech)
+            .map((t: Technology) => t.name);
+          setAvailableTechs(projectTechs);
+        }
+      } catch (error) {
+        console.error("Failed to fetch project technologies:", error);
+      } finally {
+        setIsTechLoading(false);
+      }
+    };
+    fetchTechs();
+  }, []);
+
+  const validateField = (field: string, value: string) => {
+    const newErrors = { ...validationErrors };
+
+    switch (field) {
+      case "title":
+        if (!value || value.trim().length === 0) {
+          newErrors.title = "Название обязательно";
+        } else if (value.length > 100) {
+          newErrors.title = "Название не должно быть длиннее 100 символов";
+        } else {
+          delete newErrors.title;
+        }
+        break;
+      case "shortDescription":
+        if (!value || value.trim().length === 0) {
+          newErrors.shortDescription = "Краткое описание обязательно";
+        } else if (value.length > 200) {
+          newErrors.shortDescription = "Максимум 200 символов";
+        } else {
+          delete newErrors.shortDescription;
+        }
+        break;
+      case "category":
+        if (!value) {
+          newErrors.category = "Выберите категорию";
+        } else {
