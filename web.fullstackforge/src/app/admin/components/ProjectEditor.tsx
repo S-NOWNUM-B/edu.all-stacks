@@ -87,3 +87,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
         shortDescription: project.shortDescription || "",
         fullDescription: project.fullDescription || "",
         functionality: project.functionality || "",
+        thumbnail: project.thumbnail || "",
+        gallery: Array.isArray(project.gallery) ? project.gallery : [],
+        processSteps: project.processSteps || [],
+        resultMetrics: project.resultMetrics || [],
+        technologies: project.technologies || [],
+        category: project.category || "Web",
+        githubUrl: project.githubUrl || "",
+        demoUrl: project.demoUrl || "",
+        status: project.status || "draft",
+        featured: project.featured || false,
+        startedAt: project.startedAt
+          ? new Date(project.startedAt).toISOString().split("T")[0]
+          : "",
+        completedAt: project.completedAt
+          ? new Date(project.completedAt).toISOString().split("T")[0]
+          : "",
+        clientName: project.clientName || "",
+        challenges: project.challenges || "",
+        results: project.results || "",
+      };
+    }
+    return {
+      title: "",
+      shortDescription: "",
+      fullDescription: "",
+      functionality: "",
+      thumbnail: "",
+      gallery: [],
+      processSteps: [],
+      resultMetrics: [],
+      technologies: [],
+      category: "Web",
+      githubUrl: "",
+      demoUrl: "",
+      status: "published",
+      featured: false,
+      startedAt: "",
+      completedAt: "",
+      clientName: "",
+      challenges: "",
+      results: "",
+    };
+  });
+
+  React.useEffect(() => {
