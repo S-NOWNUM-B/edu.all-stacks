@@ -42,3 +42,48 @@ interface ProjectData {
   completedAt?: string;
   clientName?: string;
   challenges?: string;
+  results?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+interface ProjectEditorProps {
+  project?: ProjectData | null;
+  onSave: () => void;
+}
+
+const CATEGORIES = ["Web", "Mobile", "Desktop", "Design", "AI/ML", "Другое"];
+
+const STEPS = [
+  {
+    id: 1,
+    name: "Основная информация",
+    description: "Название, категория, клиент",
+  },
+  { id: 2, name: "Описание", description: "Описания проекта" },
+  { id: 3, name: "Медиа", description: "Главное изображение проекта" },
+  { id: 4, name: "Процесс разработки", description: "Timeline этапов" },
+  { id: 5, name: "Результаты", description: "Метрики и результаты" },
+  { id: 6, name: "Технологии", description: "Технологии и ссылки" },
+];
+
+import { ImageUpload } from "./ImageUpload";
+import { GalleryUpload } from "./GalleryUpload";
+
+const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isTechLoading, setIsTechLoading] = useState(true);
+  const [availableTechs, setAvailableTechs] = useState<string[]>([]);
+  const [validationErrors, setValidationErrors] = useState<
+    Record<string, string>
+  >({});
+
+  const [formData, setFormData] = useState<ProjectData>(() => {
+    if (project) {
+      return {
+        _id: project._id,
+        title: project.title || "",
+        shortDescription: project.shortDescription || "",
+        fullDescription: project.fullDescription || "",
+        functionality: project.functionality || "",
