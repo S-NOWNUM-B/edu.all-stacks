@@ -104,3 +104,9 @@ export default function PasswordReset({
           <Button
             type="submit"
             variant="neon"
+            className="w-full"
+            disabled={loading}
+          >
+            {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+            Сбросить и войти
+          </Button>
