@@ -177,3 +177,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
         if (!value) {
           newErrors.category = "Выберите категорию";
         } else {
+          delete newErrors.category;
+        }
+        break;
+    }
+
+    setValidationErrors(newErrors);
+  };
+
+  const handleUploadThumbnail = (url: string) => {
+    setFormData((prev) => ({ ...prev, thumbnail: url }));
+  };
+
+  const handleRemoveThumbnail = () => {
+    setFormData((prev) => ({ ...prev, thumbnail: "" }));
+  };
+
+  const toggleTechnology = (tech: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      technologies: prev.technologies.includes(tech)
+        ? prev.technologies.filter((t) => t !== tech)
+        : [...prev.technologies, tech],
+    }));
+  };
+
+  const addProcessStep = () => {
+    const newStep: ProcessStep = {
+      id: Date.now().toString(),
+      title: "",
+      description: "",
+      status: "completed",
+    };
+    setFormData((prev) => ({
+      ...prev,
+      processSteps: [...(prev.processSteps || []), newStep],
+    }));
+  };
+
+  const removeProcessStep = (id: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      processSteps: (prev.processSteps || []).filter((s) => s.id !== id),
+    }));
+  };
+
