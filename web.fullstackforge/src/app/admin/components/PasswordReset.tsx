@@ -51,3 +51,9 @@ export default function PasswordReset({
         <div className="flex justify-center mb-4">
           <KeyRound className="w-12 h-12 text-red-600" />
         </div>
+        <h2 className="text-xl font-bold text-white mb-2">
+          Восстановление доступа
+        </h2>
+        <p className="text-sm text-gray-400">
+          Ответьте на секретный вопрос, чтобы задать новый пароль.
+        </p>
