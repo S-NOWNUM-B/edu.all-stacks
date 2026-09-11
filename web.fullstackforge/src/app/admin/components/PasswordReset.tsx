@@ -57,3 +57,10 @@ export default function PasswordReset({
         <p className="text-sm text-gray-400">
           Ответьте на секретный вопрос, чтобы задать новый пароль.
         </p>
+      </div>
+
+      <div className="bg-gray-900/50 p-4 rounded-lg border border-gray-700">
+        <p className="text-xs text-gray-500 uppercase tracking-wider mb-1 font-semibold">
+          Ваш вопрос:
+        </p>
+        <p className="text-white font-medium">{question}</p>
