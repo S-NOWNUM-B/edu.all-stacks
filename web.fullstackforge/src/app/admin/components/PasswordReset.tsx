@@ -97,3 +97,10 @@ export default function PasswordReset({
         {error && (
           <p className="text-red-500 text-sm text-center font-medium bg-red-500/10 py-2 rounded-lg">
             {error}
+          </p>
+        )}
+
+        <div className="space-y-2 pt-2">
+          <Button
+            type="submit"
+            variant="neon"
