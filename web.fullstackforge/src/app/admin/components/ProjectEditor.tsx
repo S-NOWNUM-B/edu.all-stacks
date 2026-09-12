@@ -536,3 +536,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
         </p>
       </div>
 
+      <div>
+        <Label htmlFor="functionality">Функционал</Label>
+        <Textarea
+          id="functionality"
+          value={formData.functionality}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, functionality: e.target.value }))
+          }
+          placeholder="Описание ключевого функционала..."
+          maxLength={5000}
+          rows={6}
+          className="mt-2"
+        />
+        <p className="text-xs text-gray-500 mt-1">
+          {(formData.functionality || "").length}/5000
+        </p>
+      </div>
+
+      <div>
+        <Label htmlFor="challenges">Вызовы и проблемы</Label>
+        <Textarea
+          id="challenges"
+          value={formData.challenges || ""}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, challenges: e.target.value }))
+          }
+          placeholder="Какие технические вызовы были решены..."
+          maxLength={2000}
+          rows={4}
+          className="mt-2"
+        />
+      </div>
+
+      <div>
+        <Label htmlFor="results">Результаты и итоги</Label>
+        <Textarea
+          id="results"
+          value={formData.results || ""}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, results: e.target.value }))
+          }
+          placeholder="Достигнутые результаты..."
+          maxLength={2000}
+          rows={4}
+          className="mt-2"
