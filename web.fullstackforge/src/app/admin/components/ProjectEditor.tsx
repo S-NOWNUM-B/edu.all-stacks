@@ -267,3 +267,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
       ),
     }));
   };
+
+  const handleSubmit = async () => {
+    setIsLoading(true);
+    try {
+      const dataToSave: Record<string, unknown> = {
+        title: formData.title,
+        shortDescription: formData.shortDescription,
+        fullDescription: formData.fullDescription,
+        functionality: formData.functionality,
+        thumbnail: formData.thumbnail,
+        gallery: formData.gallery || [],
+        processSteps: formData.processSteps || [],
+        resultMetrics: formData.resultMetrics || [],
+        technologies: formData.technologies,
+        category: formData.category,
+        githubUrl: formData.githubUrl || "",
+        demoUrl: formData.demoUrl || "",
+        status: formData.status,
+        featured: formData.featured,
+        clientName: formData.clientName || "",
+        challenges: formData.challenges || "",
+        results: formData.results || "",
+      };
+
+      if (formData.startedAt) {
+        dataToSave.startedAt = new Date(formData.startedAt).toISOString();
+      }
+      if (formData.completedAt) {
+        dataToSave.completedAt = new Date(formData.completedAt).toISOString();
+      }
+
+      if (project) {
+        dataToSave._id = project._id;
+      }
+
+      const url = project ? `/api/projects/${project._id}` : "/api/projects";
+      const method = project ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dataToSave),
+      });
+
+      if (res.ok) {
