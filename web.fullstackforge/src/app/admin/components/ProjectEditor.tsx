@@ -312,3 +312,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
       });
 
       if (res.ok) {
+        toast.success(project ? "Проект обновлен" : "Проект создан");
+        onSave();
+      } else {
+        const error = await res.json();
+        toast.error(error.error || "Ошибка сохранения проекта");
+      }
+    } catch {
+      toast.error("Ошибка сохранения проекта");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const nextStep = () => {
+    if (currentStep < STEPS.length) setCurrentStep(currentStep + 1);
+  };
+
+  const prevStep = () => {
+    if (currentStep > 1) setCurrentStep(currentStep - 1);
+  };
+
+  const renderStepIndicator = () => (
+    <div className="flex items-center justify-between mb-8 overflow-x-auto pb-2">
+      {STEPS.map((step, index) => (
+        <React.Fragment key={step.id}>
+          <div className="flex flex-col items-center flex-1 min-w-max px-2">
+            <motion.div
+              className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${
+                currentStep === step.id
+                  ? "border-red-500 bg-red-500 text-white shadow-lg shadow-red-500/50"
+                  : currentStep > step.id
+                    ? "border-green-500 bg-green-500 text-white"
+                    : "border-gray-600 bg-gray-800 text-gray-400"
+              }`}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {currentStep > step.id ? <Check className="w-5 h-5" /> : step.id}
+            </motion.div>
+            <div className="mt-2 text-center">
+              <p
+                className={`text-xs font-medium ${currentStep === step.id ? "text-red-500" : "text-gray-400"}`}
+              >
+                {step.name}
+              </p>
