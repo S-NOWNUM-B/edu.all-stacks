@@ -402,3 +402,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
           )}
         </div>
         {validationErrors.title && (
+          <p className="text-xs text-red-500 mt-1">{validationErrors.title}</p>
+        )}
+        <p className="text-xs text-gray-500 mt-1">
+          {(formData.title || "").length}/100
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <Label htmlFor="category">Категория *</Label>
+          <select
+            id="category"
+            value={formData.category}
+            onChange={(e) => {
+              setFormData((prev) => ({ ...prev, category: e.target.value }));
+              validateField("category", e.target.value);
+            }}
+            className={`mt-2 w-full px-4 py-2 bg-gray-800 border-2 rounded-lg text-white focus:border-red-500 focus:outline-none transition-all ${validationErrors.category ? "border-red-500" : "border-gray-700"}`}
+          >
+            {CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+          {validationErrors.category && (
+            <p className="text-xs text-red-500 mt-1">
+              {validationErrors.category}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <Label htmlFor="startedAt">Дата начала</Label>
+          <Input
+            type="date"
+            id="startedAt"
+            value={formData.startedAt}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, startedAt: e.target.value }))
+            }
+            className="mt-2"
+          />
