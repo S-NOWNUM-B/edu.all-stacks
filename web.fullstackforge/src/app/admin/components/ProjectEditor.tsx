@@ -761,3 +761,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label className="text-xs">Значение</Label>
+                    <Input
+                      value={metric.value}
+                      onChange={(e) =>
+                        updateResultMetric(metric.id, "value", e.target.value)
+                      }
+                      placeholder="300"
+                      maxLength={50}
+                      className="mt-1"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-xs">Тип</Label>
+                    <select
+                      value={metric.type || "percentage"}
+                      onChange={(e) =>
+                        updateResultMetric(metric.id, "type", e.target.value)
+                      }
+                      className="mt-1 w-full px-3 py-2 bg-gray-700 rounded text-xs text-white border border-gray-600"
+                    >
+                      <option value="percentage">%</option>
+                      <option value="number">Число</option>
+                      <option value="time">Время</option>
+                      <option value="currency">Сумма</option>
+                    </select>
+                  </div>
+                </div>
+                <button
+                  onClick={() => removeResultMetric(metric.id)}
+                  className="w-full p-2 bg-red-500/20 text-red-400 hover:bg-red-500/30 rounded transition-all text-xs"
+                >
+                  Удалить
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-8 text-gray-400">
+          <TrendingUp className="w-8 h-8 mx-auto mb-2 opacity-50" />
+          <p>Метрики еще не добавлены</p>
+        </div>
+      )}
+    </motion.div>
