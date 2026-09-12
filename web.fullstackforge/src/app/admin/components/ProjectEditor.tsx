@@ -716,3 +716,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
       ) : (
         <div className="text-center py-8 text-gray-400">
           <Clock className="w-8 h-8 mx-auto mb-2 opacity-50" />
+          <p>Этапы еще не добавлены</p>
+        </div>
+      )}
+    </motion.div>
+  );
+
+  const renderStep5 = () => (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-6"
+    >
+      <div className="flex items-center justify-between">
+        <Label className="text-base">Метрики результатов</Label>
+        <button
+          onClick={addResultMetric}
+          className="flex items-center gap-2 px-3 py-1.5 bg-red-500/20 text-red-400 hover:bg-red-500/30 rounded-lg text-sm transition-all"
+        >
+          <Plus className="w-4 h-4" />
+          Добавить метрику
+        </button>
+      </div>
+
+      {formData.resultMetrics && formData.resultMetrics.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {formData.resultMetrics.map((metric) => (
+            <div
+              key={metric.id}
+              className="bg-gray-800/30 rounded-lg p-4 border border-gray-700"
+            >
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs">Название метрики</Label>
+                  <Input
+                    value={metric.label}
+                    onChange={(e) =>
+                      updateResultMetric(metric.id, "label", e.target.value)
+                    }
+                    placeholder="Например: Увеличение трафика"
+                    maxLength={50}
+                    className="mt-1"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
