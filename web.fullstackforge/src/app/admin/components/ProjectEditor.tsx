@@ -896,3 +896,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
         {/* Footer */}
         <div className="py-6 border-t border-red-600/10 shrink-0">
           <div className="flex items-center justify-between gap-4">
+            <Button
+              onClick={prevStep}
+              disabled={currentStep === 1}
+              variant="secondary"
+              className="flex items-center gap-2"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              Назад
+            </Button>
+
+            <div className="flex gap-3">
+              {currentStep === STEPS.length && (
+                <Button
+                  onClick={() => handleSubmit()}
+                  disabled={
+                    isLoading || Object.keys(validationErrors).length > 0
+                  }
+                  variant="neon"
+                >
+                  {isLoading
+                    ? "Сохранение..."
+                    : project
+                      ? "Обновить"
+                      : "Создать"}
+                </Button>
+              )}
+              {currentStep < STEPS.length && (
+                <Button
+                  onClick={nextStep}
+                  variant="neon"
+                  className="flex items-center gap-2"
+                >
+                  Далее
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProjectEditor;
