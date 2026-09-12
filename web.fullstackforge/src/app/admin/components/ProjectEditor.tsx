@@ -806,3 +806,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
         </div>
       )}
     </motion.div>
+  );
+
+  const renderStep6 = () => (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-6"
+    >
+      <div>
+        <Label>Технологии * ({formData.technologies.length} выбрано)</Label>
+        <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-64 overflow-y-auto p-2 bg-gray-800/50 rounded-xl border-2 border-gray-700">
+          {isTechLoading ? (
+            <div className="col-span-full py-4 text-center text-gray-500 text-sm">
+              Загрузка технологий...
+            </div>
+          ) : availableTechs.length > 0 ? (
+            availableTechs.map((tech) => (
+              <button
+                key={tech}
+                type="button"
+                onClick={() => toggleTechnology(tech)}
+                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                  formData.technologies.includes(tech)
+                    ? "bg-red-500 text-white shadow-lg shadow-red-500/30"
+                    : "bg-gray-700/50 text-gray-400 hover:bg-gray-700 hover:text-white border border-transparent"
+                }`}
+              >
+                {tech}
+              </button>
+            ))
+          ) : (
+            <div className="col-span-full py-4 text-center text-gray-500 text-sm">
+              Нет доступных технологий
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <Label htmlFor="githubUrl">GitHub URL</Label>
+          <Input
+            id="githubUrl"
+            value={formData.githubUrl}
