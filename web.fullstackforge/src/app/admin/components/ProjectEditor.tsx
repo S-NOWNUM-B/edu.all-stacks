@@ -491,3 +491,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
         <div className="relative">
           <Textarea
             id="shortDescription"
+            value={formData.shortDescription}
+            onChange={(e) => {
+              setFormData((prev) => ({
+                ...prev,
+                shortDescription: e.target.value,
+              }));
+              validateField("shortDescription", e.target.value);
+            }}
+            placeholder="Краткое описание проекта"
+            maxLength={200}
+            rows={3}
+            className={`mt-2 ${validationErrors.shortDescription ? "border-red-500 focus:border-red-500" : ""}`}
+          />
+        </div>
+        {validationErrors.shortDescription && (
+          <p className="text-xs text-red-500 mt-1">
+            {validationErrors.shortDescription}
+          </p>
+        )}
+        <p className="text-xs text-gray-500 mt-1">
+          {(formData.shortDescription || "").length}/200
+        </p>
+      </div>
+
+      <div>
+        <Label htmlFor="fullDescription">Полное описание</Label>
+        <Textarea
+          id="fullDescription"
+          value={formData.fullDescription}
+          onChange={(e) =>
+            setFormData((prev) => ({
+              ...prev,
+              fullDescription: e.target.value,
+            }))
+          }
+          placeholder="Подробное описание проекта..."
+          maxLength={5000}
+          rows={6}
+          className="mt-2"
+        />
+        <p className="text-xs text-gray-500 mt-1">
+          {(formData.fullDescription || "").length}/5000
+        </p>
+      </div>
+
