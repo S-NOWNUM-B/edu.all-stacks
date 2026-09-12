@@ -851,3 +851,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
           <Input
             id="githubUrl"
             value={formData.githubUrl}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, githubUrl: e.target.value }))
+            }
+            placeholder="https://github.com/username/repo"
+            className="mt-2"
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="demoUrl">Demo URL</Label>
+          <Input
+            id="demoUrl"
+            value={formData.demoUrl}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, demoUrl: e.target.value }))
+            }
+            placeholder="https://example.com"
+            className="mt-2"
+          />
+        </div>
+      </div>
+    </motion.div>
+  );
+
+  return (
+    <div className="w-full">
+      <div className="w-full overflow-visible flex flex-col">
+        {/* Step Indicator */}
+        <div className="pt-2 shrink-0">{renderStepIndicator()}</div>
+
+        {/* Content */}
+        <div className="flex-1 py-6">
+          <AnimatePresence mode="wait">
+            {currentStep === 1 && <div key="step1">{renderStep1()}</div>}
+            {currentStep === 2 && <div key="step2">{renderStep2()}</div>}
+            {currentStep === 3 && <div key="step3">{renderStep3()}</div>}
+            {currentStep === 4 && <div key="step4">{renderStep4()}</div>}
+            {currentStep === 5 && <div key="step5">{renderStep5()}</div>}
+            {currentStep === 6 && <div key="step6">{renderStep6()}</div>}
+          </AnimatePresence>
+        </div>
+
+        {/* Footer */}
+        <div className="py-6 border-t border-red-600/10 shrink-0">
+          <div className="flex items-center justify-between gap-4">
