@@ -357,3 +357,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
               >
                 {step.name}
               </p>
+              <p className="text-[10px] text-gray-500 hidden sm:block">
+                {step.description}
+              </p>
+            </div>
+          </div>
+          {index < STEPS.length - 1 && (
+            <div
+              className={`flex-1 h-0.5 mx-2 transition-all ${
+                currentStep > step.id ? "bg-green-500" : "bg-gray-700"
+              }`}
+            />
+          )}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+
+  const renderStep1 = () => (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-6"
+    >
+      <div>
+        <Label htmlFor="title">Название проекта *</Label>
+        <div className="relative">
+          <Input
+            id="title"
+            value={formData.title}
+            onChange={(e) => {
+              setFormData((prev) => ({ ...prev, title: e.target.value }));
+              validateField("title", e.target.value);
+            }}
+            placeholder="Мой потрясающий проект"
+            maxLength={100}
+            className={`mt-2 ${validationErrors.title ? "border-red-500 focus:border-red-500" : ""}`}
+          />
+          {validationErrors.title && (
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 mt-1">
+              <AlertCircle className="w-5 h-5 text-red-500" />
+            </div>
+          )}
+        </div>
+        {validationErrors.title && (
