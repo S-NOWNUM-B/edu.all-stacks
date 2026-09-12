@@ -626,3 +626,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
       className="space-y-6"
+    >
+      <div className="flex items-center justify-between">
+        <Label className="text-base">Этапы разработки</Label>
+        <button
+          onClick={addProcessStep}
+          className="flex items-center gap-2 px-3 py-1.5 bg-red-500/20 text-red-400 hover:bg-red-500/30 rounded-lg text-sm transition-all"
+        >
+          <Plus className="w-4 h-4" />
+          Добавить этап
+        </button>
+      </div>
+      {formData.processSteps && formData.processSteps.length > 0 ? (
+        <div className="space-y-4">
+          {formData.processSteps.map((step) => (
+            <div
+              key={step.id}
+              className="bg-gray-800/30 rounded-lg p-4 border border-gray-700"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1 space-y-3">
+                  <div>
+                    <Label className="text-xs">Название этапа</Label>
+                    <Input
+                      value={step.title}
+                      onChange={(e) =>
+                        updateProcessStep(step.id, "title", e.target.value)
+                      }
+                      placeholder="Например: Дизайн UI/UX"
+                      className="mt-1"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-xs">Описание</Label>
+                    <Textarea
+                      value={step.description}
+                      onChange={(e) =>
+                        updateProcessStep(
+                          step.id,
+                          "description",
+                          e.target.value,
+                        )
+                      }
+                      placeholder="Что было сделано на этом этапе..."
+                      maxLength={500}
+                      rows={2}
