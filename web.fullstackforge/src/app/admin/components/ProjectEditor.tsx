@@ -671,3 +671,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
                       placeholder="Что было сделано на этом этапе..."
                       maxLength={500}
                       rows={2}
+                      className="mt-1"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-xs">Дата начала</Label>
+                      <Input
+                        type="date"
+                        value={step.startDate || ""}
+                        onChange={(e) =>
+                          updateProcessStep(
+                            step.id,
+                            "startDate",
+                            e.target.value,
+                          )
+                        }
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-xs">Дата завершения</Label>
+                      <Input
+                        type="date"
+                        value={step.endDate || ""}
+                        onChange={(e) =>
+                          updateProcessStep(step.id, "endDate", e.target.value)
+                        }
+                        className="mt-1"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => removeProcessStep(step.id)}
+                  className="p-2 bg-red-500/20 text-red-400 hover:bg-red-500/30 rounded transition-all"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-8 text-gray-400">
+          <Clock className="w-8 h-8 mx-auto mb-2 opacity-50" />
