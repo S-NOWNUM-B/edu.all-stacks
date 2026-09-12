@@ -222,3 +222,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
     }));
   };
 
+  const updateProcessStep = (
+    id: string,
+    field: keyof ProcessStep,
+    value: string,
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      processSteps: (prev.processSteps || []).map((s) =>
+        s.id === id ? { ...s, [field]: value } : s,
+      ),
+    }));
+  };
+
+  const addResultMetric = () => {
+    const newMetric: ResultMetric = {
+      id: Date.now().toString(),
+      label: "",
+      value: "",
+      type: "percentage",
+    };
+    setFormData((prev) => ({
+      ...prev,
+      resultMetrics: [...(prev.resultMetrics || []), newMetric],
+    }));
+  };
+
+  const removeResultMetric = (id: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      resultMetrics: (prev.resultMetrics || []).filter((m) => m.id !== id),
+    }));
+  };
+
+  const updateResultMetric = (
+    id: string,
+    field: keyof ResultMetric,
+    value: string,
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      resultMetrics: (prev.resultMetrics || []).map((m) =>
+        m.id === id ? { ...m, [field]: value } : m,
+      ),
+    }));
+  };
