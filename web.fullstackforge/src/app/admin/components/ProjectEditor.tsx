@@ -581,3 +581,48 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
           maxLength={2000}
           rows={4}
           className="mt-2"
+        />
+      </div>
+    </motion.div>
+  );
+
+  const renderStep3 = () => (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-8"
+    >
+      <div className="space-y-6">
+        <ImageUpload
+          label="Главное изображение проекта *"
+          value={formData.thumbnail}
+          onUpload={handleUploadThumbnail}
+          onRemove={handleRemoveThumbnail}
+          folder="projects/thumbnails"
+        />
+      </div>
+
+      <div className="pt-6 border-t border-gray-800">
+        <Label className="text-lg font-semibold text-white mb-4 block">
+          Галерея проекта
+        </Label>
+        <p className="text-sm text-gray-400 mb-6">
+          Загрузите дополнительные скриншоты или изображения процесса
+          разработки.
+        </p>
+        <GalleryUpload
+          images={formData.gallery || []}
+          onChange={(gallery) => setFormData((prev) => ({ ...prev, gallery }))}
+          folder="projects/galleries"
+        />
+      </div>
+    </motion.div>
+  );
+
+  const renderStep4 = () => (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-6"
