@@ -447,3 +447,47 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
             }
             className="mt-2"
           />
+        </div>
+
+        <div>
+          <Label htmlFor="completedAt">Дата завершения</Label>
+          <Input
+            type="date"
+            id="completedAt"
+            value={formData.completedAt}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, completedAt: e.target.value }))
+            }
+            className="mt-2"
+          />
+        </div>
+      </div>
+
+      <div>
+        <Label htmlFor="clientName">Название клиента</Label>
+        <Input
+          id="clientName"
+          value={formData.clientName || ""}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, clientName: e.target.value }))
+          }
+          placeholder="ООО 'Компания'"
+          maxLength={100}
+          className="mt-2"
+        />
+      </div>
+    </motion.div>
+  );
+
+  const renderStep2 = () => (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-6"
+    >
+      <div>
+        <Label htmlFor="shortDescription">Краткое описание *</Label>
+        <div className="relative">
+          <Textarea
+            id="shortDescription"
