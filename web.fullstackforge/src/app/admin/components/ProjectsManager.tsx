@@ -23,3 +23,16 @@ export default function ProjectsManager() {
   }, []);
 
   const fetchFilters = async () => {
+    try {
+      const res = await fetch('/api/projects/filters');
+      const data = await res.json();
+      if (data.success) {
+        setCategories(data.categories || []);
+        setTechnologies(data.technologies || []);
+      }
+    } catch (error) {
+      console.error('Ошибка загрузки фильтров:', error);
+    }
+  };
+
+  const fetchProjects = async () => {
