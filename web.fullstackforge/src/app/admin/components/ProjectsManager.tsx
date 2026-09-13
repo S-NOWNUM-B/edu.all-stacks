@@ -62,3 +62,16 @@ export default function ProjectsManager() {
       if (res.ok) {
         toast.success('Проект удален');
         fetchProjects();
+      } else {
+        toast.error('Не удалось удалить проект');
+      }
+    } catch (error) {
+      console.error('Ошибка удаления:', error);
+      toast.error('Ошибка при удалении');
+    }
+  };
+
+
+  const filteredProjects = (projects || [])
+    .filter(p => {
+      // Фильтр по поиску
