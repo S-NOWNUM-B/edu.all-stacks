@@ -101,3 +101,16 @@ export default function ProjectsManager() {
   const resetFilters = () => {
     setSearch('');
     setSelectedCategory('all');
+    setSelectedTech('all');
+    setSortOrder('newest');
+  };
+
+  const hasActiveFilters = search !== '' || selectedCategory !== 'all' || selectedTech !== 'all' || sortOrder !== 'newest';
+
+  return (
+    <div className="space-y-6">
+      {/* Controls */}
+      <div className="bg-linear-to-br from-gray-900/70 via-black/60 to-gray-950/70 border border-gray-800/70 backdrop-blur-sm rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/40">
+        <div className="space-y-4">
+          {/* Первая строка: Кнопка создания + Поиск */}
+          <div className="flex flex-col sm:flex-row gap-4">
