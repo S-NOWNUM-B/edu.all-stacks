@@ -88,3 +88,16 @@ export default function ProjectsManager() {
       
       // Фильтр по технологии
       if (selectedTech !== 'all' && !p.technologies.includes(selectedTech)) return false;
+      
+      return true;
+    })
+    .sort((a, b) => {
+      // Сортировка по дате
+      const dateA = new Date(a.createdAt).getTime();
+      const dateB = new Date(b.createdAt).getTime();
+      return sortOrder === 'newest' ? dateB - dateA : dateA - dateB;
+    });
+
+  const resetFilters = () => {
+    setSearch('');
+    setSelectedCategory('all');
