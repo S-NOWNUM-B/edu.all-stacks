@@ -49,3 +49,16 @@ export default function ProjectsManager() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm('Удалить этот проект?')) return;
+
+    try {
+      const res = await fetch(`/api/projects/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (res.ok) {
+        toast.success('Проект удален');
+        fetchProjects();
