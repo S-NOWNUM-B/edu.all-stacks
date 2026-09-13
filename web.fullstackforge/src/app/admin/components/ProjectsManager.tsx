@@ -218,3 +218,16 @@ export default function ProjectsManager() {
                 </div>
 
                 {/* Content */}
+                <div className="p-4 space-y-3">
+                  <div>
+                    <h3 className="font-bold text-lg text-white line-clamp-1 group-hover:text-red-400 transition-colors duration-200">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-gray-400 line-clamp-2 mt-1">
+                      {project.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-xs text-gray-400">
+                    <span className="flex-1 text-right">
+                      {new Date(project.createdAt).toLocaleDateString('ru')}
