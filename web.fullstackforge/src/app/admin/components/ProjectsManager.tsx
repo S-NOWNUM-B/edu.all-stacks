@@ -127,3 +127,16 @@ export default function ProjectsManager() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                placeholder="Поиск по названию, описанию или технологиям..."
+                className="w-full pl-12 pr-4 py-3 bg-black/40 border border-gray-800/70 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all"
+              />
+            </div>
+          </div>
+
+          {/* Вторая строка: Фильтры */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {/* Категория */}
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="px-4 py-2.5 rounded-xl border border-gray-800/70 bg-black/40 text-white text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600/20"
