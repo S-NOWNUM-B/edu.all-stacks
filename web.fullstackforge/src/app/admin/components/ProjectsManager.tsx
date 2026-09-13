@@ -36,3 +36,16 @@ export default function ProjectsManager() {
   };
 
   const fetchProjects = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/projects?limit=100&showAll=true');
+      const data = await res.json();
+      if (data.success) {
+        setProjects(data.projects || []);
+      }
+    } catch (error) {
+      console.error('Ошибка загрузки проектов:', error);
+      toast.error('Не удалось загрузить проекты');
+    } finally {
+      setLoading(false);
+    }
