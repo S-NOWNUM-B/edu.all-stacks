@@ -140,3 +140,16 @@ export default function ProjectsManager() {
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="px-4 py-2.5 rounded-xl border border-gray-800/70 bg-black/40 text-white text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600/20"
+            >
+              <option value="all">Все категории</option>
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+
+            {/* Технология */}
+            <select
+              value={selectedTech}
+              onChange={(e) => setSelectedTech(e.target.value)}
+              className="px-4 py-2.5 rounded-xl border border-gray-800/70 bg-black/40 text-white text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600/20"
+            >
