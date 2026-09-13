@@ -75,3 +75,16 @@ export default function ProjectsManager() {
   const filteredProjects = (projects || [])
     .filter(p => {
       // Фильтр по поиску
+      if (search) {
+        const searchLower = search.toLowerCase();
+        const matchTitle = p.title.toLowerCase().includes(searchLower);
+        const matchDesc = p.shortDescription.toLowerCase().includes(searchLower);
+        const matchTech = p.technologies.some(t => t.toLowerCase().includes(searchLower));
+        if (!matchTitle && !matchDesc && !matchTech) return false;
+      }
+      
+      // Фильтр по категории
+      if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
+      
+      // Фильтр по технологии
+      if (selectedTech !== 'all' && !p.technologies.includes(selectedTech)) return false;
