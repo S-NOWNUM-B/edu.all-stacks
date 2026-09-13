@@ -192,3 +192,16 @@ export default function ProjectsManager() {
                 <div className="h-6 bg-gray-700/50 rounded animate-pulse w-3/4" />
                 <div className="h-4 bg-gray-700/50 rounded animate-pulse w-full" />
                 <div className="h-4 bg-gray-700/50 rounded animate-pulse w-2/3" />
+                <div className="pt-4 grid grid-cols-2 gap-2">
+                  <div className="h-10 bg-gray-700/50 rounded animate-pulse" />
+                  <div className="h-10 bg-gray-700/50 rounded animate-pulse" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {filteredProjects.map((project) => (
+              <div
+                key={project._id}
