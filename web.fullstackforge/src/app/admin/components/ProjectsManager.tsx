@@ -114,3 +114,16 @@ export default function ProjectsManager() {
         <div className="space-y-4">
           {/* Первая строка: Кнопка создания + Поиск */}
           <div className="flex flex-col sm:flex-row gap-4">
+            <Link href="/admin/projects/new">
+              <button className="flex items-center justify-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 active:scale-95 text-white rounded-xl transition-all shadow-lg shadow-red-600/20 font-medium whitespace-nowrap transform duration-200">
+                <Plus className="w-5 h-5" />
+                Создать проект
+              </button>
+            </Link>
+
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
