@@ -257,3 +257,16 @@ export default function ProjectsManager() {
       )}
 
       {filteredProjects.length === 0 && !loading && (
+        <div className="col-span-full">
+          <div className="text-center py-16 bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm rounded-xl">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-800/50 mb-4">
+              <Search className="w-8 h-8 text-gray-500" />
+            </div>
+            <h3 className="text-lg font-semibold text-gray-300 mb-2">Проекты не найдены</h3>
+            <p className="text-gray-500 mb-6">Попробуйте изменить фильтры или создайте новый проект</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
