@@ -30,3 +30,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
       });
 
       const data = await res.json();
+      if (data.success) {
+        setSuccess(true);
+        setTimeout(onComplete, 2000);
+      } else {
+        setError(data.error || "Ошибка при настройке");
+      }
+    } catch {
