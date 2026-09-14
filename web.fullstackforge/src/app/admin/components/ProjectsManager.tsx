@@ -231,3 +231,16 @@ export default function ProjectsManager() {
                   <div className="flex items-center gap-4 text-xs text-gray-400">
                     <span className="flex-1 text-right">
                       {new Date(project.createdAt).toLocaleDateString('ru')}
+                    </span>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="pt-2 border-t border-gray-700/50 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <Link href={`/admin/projects/${project._id}/edit`}>
+                      <button className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-gray-700/50 hover:bg-gray-600/70 active:scale-95 rounded-lg transition-all border border-gray-600 hover:border-gray-500 transform duration-200 shadow-md hover:shadow-lg">
+                        <Pencil className="w-4 h-4" />
+                        Редактировать
+                      </button>
+                    </Link>
+                    <button
+                      onClick={() => handleDelete(project._id)}
