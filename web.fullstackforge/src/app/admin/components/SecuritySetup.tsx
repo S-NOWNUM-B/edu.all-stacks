@@ -43,3 +43,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
     }
   };
 
+  if (success) {
+    return (
+      <div className="text-center space-y-4 py-8">
+        <div className="flex justify-center">
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
