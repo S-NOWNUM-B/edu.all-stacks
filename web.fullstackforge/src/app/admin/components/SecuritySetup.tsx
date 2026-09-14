@@ -11,3 +11,9 @@ interface SecuritySetupProps {
 
 export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
   const [password, setPassword] = useState("");
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+
