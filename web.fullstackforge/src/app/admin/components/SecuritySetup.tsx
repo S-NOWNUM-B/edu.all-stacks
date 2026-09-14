@@ -37,3 +37,9 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
         setError(data.error || "Ошибка при настройке");
       }
     } catch {
+      setError("Произошла ошибка");
+    } finally {
+      setLoading(false);
+    }
+  };
+
