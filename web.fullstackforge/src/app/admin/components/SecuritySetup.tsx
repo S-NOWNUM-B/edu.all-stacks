@@ -76,3 +76,9 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
           восстановления доступа.
         </p>
       </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-gray-300">
+            Новый пароль админа
+          </label>
