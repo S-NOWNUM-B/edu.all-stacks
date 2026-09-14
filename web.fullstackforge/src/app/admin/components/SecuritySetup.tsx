@@ -63,3 +63,9 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
         </p>
       </div>
     );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center">
+        <h2 className="text-xl font-bold text-white mb-2">
