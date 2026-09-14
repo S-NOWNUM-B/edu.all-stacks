@@ -24,3 +24,9 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
 
     try {
       const res = await fetch("/api/admin/security/setup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password, question, answer }),
+      });
+
+      const data = await res.json();
