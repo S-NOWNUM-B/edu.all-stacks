@@ -69,3 +69,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
     <div className="space-y-6">
       <div className="text-center">
         <h2 className="text-xl font-bold text-white mb-2">
+          Настройка безопасности
+        </h2>
+        <p className="text-sm text-gray-400">
+          Пожалуйста, установите мастер-пароль и секретный вопрос для
+          восстановления доступа.
+        </p>
+      </div>
