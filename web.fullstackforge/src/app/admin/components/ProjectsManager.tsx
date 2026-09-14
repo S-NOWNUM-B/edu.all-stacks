@@ -244,3 +244,16 @@ export default function ProjectsManager() {
                     </Link>
                     <button
                       onClick={() => handleDelete(project._id)}
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-red-400 hover:text-red-300 bg-red-900/20 hover:bg-red-900/40 active:scale-95 rounded-lg transition-all border border-red-600/30 hover:border-red-600/50 transform duration-200 shadow-md hover:shadow-lg hover:shadow-red-900/20"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                      Удалить
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+        </div>
+      )}
+
+      {filteredProjects.length === 0 && !loading && (
