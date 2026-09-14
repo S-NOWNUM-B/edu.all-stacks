@@ -56,3 +56,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
           </motion.div>
         </div>
         <h2 className="text-xl font-bold text-white">
+          Безопасность настроена!
+        </h2>
+        <p className="text-gray-400">
+          Теперь вы можете войти в панель управления.
+        </p>
+      </div>
+    );
