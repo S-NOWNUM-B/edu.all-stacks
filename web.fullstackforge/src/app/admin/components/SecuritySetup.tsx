@@ -50,3 +50,9 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
+            className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center"
+          >
+            <ShieldCheck className="w-10 h-10 text-green-500" />
+          </motion.div>
+        </div>
+        <h2 className="text-xl font-bold text-white">
