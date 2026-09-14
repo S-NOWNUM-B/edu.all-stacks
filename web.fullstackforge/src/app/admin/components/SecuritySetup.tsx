@@ -17,3 +17,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/admin/security/setup", {
