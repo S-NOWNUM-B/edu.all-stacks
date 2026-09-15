@@ -121,3 +121,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
         </div>
 
         {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+
+        <Button
+          type="submit"
+          variant="neon"
+          className="w-full"
+          disabled={loading}
+        >
