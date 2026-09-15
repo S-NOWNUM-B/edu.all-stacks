@@ -75,3 +75,22 @@ const TechnologyManager = () => {
   };
 
   const handleEdit = (tech: Technology) => {
+    setEditingTech(tech);
+    setIsEditing(true);
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("Вы уверены, что хотите удалить эту технологию?")) return;
+
+    try {
+      const res = await fetch("/api/admin/technologies", {
+        method: "DELETE",
+        body: JSON.stringify({ id }),
+        headers: { "Content-Type": "application/json" },
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success("Технология удалена");
+        fetchTechnologies();
+      } else {
+        toast.error(data.error);
