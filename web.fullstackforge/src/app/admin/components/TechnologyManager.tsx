@@ -94,3 +94,23 @@ const TechnologyManager = () => {
         fetchTechnologies();
       } else {
         toast.error(data.error);
+      }
+    } catch {
+      toast.error("Ошибка при удалении");
+    }
+  };
+
+  const handleSave = async () => {
+    if (!editingTech) return;
+
+    const normalizedTech: Partial<Technology> = {
+      ...editingTech,
+      name: editingTech.name?.trim() || "",
+      group: editingTech.group?.trim() || "",
+      iconName: editingTech.iconName?.trim() || DEFAULT_TECH_ICON,
+      color: editingTech.color?.trim() || DEFAULT_TECH_COLOR,
+      order: Number.isFinite(editingTech.order)
+        ? Number(editingTech.order)
+        : technologies.length,
+      showInAbout: Boolean(editingTech.showInAbout),
+      isProjectTech: Boolean(editingTech.isProjectTech),
