@@ -82,3 +82,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
           <label className="text-sm font-medium text-gray-300">
             Новый пароль админа
           </label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-600 outline-none"
+            placeholder="Придумайте надежный пароль"
+            required
