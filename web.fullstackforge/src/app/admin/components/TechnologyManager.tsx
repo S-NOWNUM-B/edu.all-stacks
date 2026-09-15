@@ -153,3 +153,22 @@ const TechnologyManager = () => {
         <div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
             <Settings2 className="w-5 h-5 text-red-600" />
+            Управление технологиями
+          </h2>
+          <p className="text-gray-400 text-sm mt-1">
+            Добавляйте и настраивайте стек технологий для сайта
+          </p>
+        </div>
+        <Button
+          onClick={handleCreate}
+          variant="neon"
+          className="shrink-0 flex items-center gap-2"
+        >
+          <Plus className="w-4 h-4" />
+          Добавить
+        </Button>
+      </div>
+
+      <div className="relative group">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-red-500 transition-colors" />
+        <Input
