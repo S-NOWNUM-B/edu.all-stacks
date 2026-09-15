@@ -17,3 +17,22 @@ import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 import { toast } from "sonner";
 import { Technology } from "@/types/api";
+import { getIconByName } from "@/utils/getIcon";
+
+const DEFAULT_TECH_COLOR = "#6b7280";
+const DEFAULT_TECH_ICON = "FaCode";
+
+const createDefaultTechnology = (order: number): Partial<Technology> => ({
+  name: "",
+  color: DEFAULT_TECH_COLOR,
+  iconName: DEFAULT_TECH_ICON,
+  group: "",
+  showInAbout: false,
+  isProjectTech: false,
+  order,
+});
+
+const TechnologyManager = () => {
+  const [technologies, setTechnologies] = useState<Technology[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
