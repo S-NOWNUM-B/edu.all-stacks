@@ -36,3 +36,23 @@ const TechnologyManager = () => {
   const [technologies, setTechnologies] = useState<Technology[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
+  const [editingTech, setEditingTech] = useState<Partial<Technology> | null>(
+    null,
+  );
+
+  const fetchTechnologies = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/technologies", { cache: "no-store" });
+      const json = await res.json();
+      if (json.success) {
+        setTechnologies(
+          json.data.sort(
+            (a: Technology, b: Technology) => (a.order || 0) - (b.order || 0),
+          ),
+        );
+      }
+    } catch {
+      toast.error("Ошибка при загрузке технологий");
+    } finally {
