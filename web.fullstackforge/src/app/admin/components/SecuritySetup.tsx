@@ -89,3 +89,9 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-600 outline-none"
             placeholder="Придумайте надежный пароль"
             required
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-gray-300">
+            Секретный вопрос
