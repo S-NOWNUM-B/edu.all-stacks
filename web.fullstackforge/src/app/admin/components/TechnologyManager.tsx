@@ -114,3 +114,22 @@ const TechnologyManager = () => {
         : technologies.length,
       showInAbout: Boolean(editingTech.showInAbout),
       isProjectTech: Boolean(editingTech.isProjectTech),
+    };
+
+    if (!normalizedTech.name) {
+      toast.error("Название обязательно");
+      return;
+    }
+
+    try {
+      const method = normalizedTech._id ? "PUT" : "POST";
+      const res = await fetch("/api/admin/technologies", {
+        method,
+        body: JSON.stringify(normalizedTech),
+        headers: { "Content-Type": "application/json" },
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success(normalizedTech._id ? "Обновлено" : "Создано");
+        closeEditor();
+        fetchTechnologies();
