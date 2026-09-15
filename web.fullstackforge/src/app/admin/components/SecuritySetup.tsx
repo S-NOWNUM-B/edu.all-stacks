@@ -128,3 +128,10 @@ export default function SecuritySetup({ onComplete }: SecuritySetupProps) {
           className="w-full"
           disabled={loading}
         >
+          {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+          Сохранить настройки
+        </Button>
+      </form>
+    </div>
+  );
+}
