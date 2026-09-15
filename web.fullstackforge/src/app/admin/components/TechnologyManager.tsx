@@ -133,3 +133,23 @@ const TechnologyManager = () => {
         toast.success(normalizedTech._id ? "Обновлено" : "Создано");
         closeEditor();
         fetchTechnologies();
+      } else {
+        toast.error(data.error);
+      }
+    } catch {
+      toast.error("Ошибка при сохранении");
+    }
+  };
+
+  const filteredTechs = technologies.filter(
+    (t) =>
+      t.name.toLowerCase().includes(search.toLowerCase()) ||
+      t.group?.toLowerCase().includes(search.toLowerCase()),
+  );
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-800/40 p-6 rounded-2xl border border-gray-700/50 backdrop-blur-xl">
+        <div>
+          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+            <Settings2 className="w-5 h-5 text-red-600" />
