@@ -56,3 +56,22 @@ const TechnologyManager = () => {
     } catch {
       toast.error("Ошибка при загрузке технологий");
     } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTechnologies();
+  }, []);
+
+  const closeEditor = () => {
+    setIsEditing(false);
+    setEditingTech(null);
+  };
+
+  const handleCreate = () => {
+    setEditingTech(createDefaultTechnology(technologies.length));
+    setIsEditing(true);
+  };
+
+  const handleEdit = (tech: Technology) => {
