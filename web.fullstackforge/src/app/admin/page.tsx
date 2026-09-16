@@ -17,3 +17,13 @@ export default function AdminPage() {
   const [securityData, setSecurityData] = useState<{
     isSetup: boolean;
     question: string | null;
+  }>({
+    isSetup: false,
+    question: null,
+  });
+
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  // Проверяем статус безопасности при загрузке
