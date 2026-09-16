@@ -27,3 +27,13 @@ export default function AdminPage() {
   const [error, setError] = useState("");
 
   // Проверяем статус безопасности при загрузке
+  const checkSecurityStatus = async () => {
+    try {
+      const res = await fetch("/api/admin/security/status");
+      const data = await res.json();
+      setSecurityData(data);
+
+      if (!data.isSetup) {
+        setMode("setup");
+      } else {
+        setMode("login");
