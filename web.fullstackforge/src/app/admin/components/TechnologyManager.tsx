@@ -366,3 +366,22 @@ const TechnologyManager = () => {
                 </div>
 
                 <div className="space-y-2">
+                  <Label>Порядок сортировки</Label>
+                  <Input
+                    type="number"
+                    value={editingTech?.order ?? 0}
+                    onChange={(e) =>
+                      setEditingTech({
+                        ...editingTech!,
+                        order: Number(e.target.value),
+                      })
+                    }
+                  />
+                </div>
+
+                <div className="pt-4 flex gap-3">
+                  <Button
+                    onClick={closeEditor}
+                    variant="secondary"
+                    className="flex-1"
+                  >
