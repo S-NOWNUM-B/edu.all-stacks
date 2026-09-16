@@ -172,3 +172,22 @@ const TechnologyManager = () => {
       <div className="relative group">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-red-500 transition-colors" />
         <Input
+          className="pl-11 py-6 bg-gray-900/60 border-gray-700 rounded-xl"
+          placeholder="Поиск по названию или группе..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <AnimatePresence mode="popLayout">
+          {filteredTechs.map((tech) => {
+            const IconComponent = getIconByName(tech.iconName);
+            const isHex = tech.color.startsWith("#");
+
+            return (
+              <motion.div
+                key={tech._id}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
