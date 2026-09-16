@@ -308,3 +308,22 @@ const TechnologyManager = () => {
                         })
                       }
                       placeholder="#6B7280"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Группа</Label>
+                  <Input
+                    value={editingTech?.group || ""}
+                    onChange={(e) =>
+                      setEditingTech({ ...editingTech!, group: e.target.value })
+                    }
+                    placeholder="Напр. Frontend, Backend"
+                  />
+                </div>
+
+                <div className="space-y-4 pt-2">
+                  <div className="flex items-center justify-between p-3 bg-gray-900/50 rounded-xl border border-gray-700/50">
+                    <div className="flex gap-2 items-center">
+                      <Eye className="w-4 h-4 text-emerald-500" />
