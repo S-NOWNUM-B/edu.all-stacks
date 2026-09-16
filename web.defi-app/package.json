@@ -1,0 +1,46 @@
+{
+  "name": "fluxpool",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev": "vite app --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build app",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app/src scripts",
+    "test": "node --import tsx --test app/src/*.test.ts",
+    "demo": "node --import tsx scripts/devnet.ts",
+    "sync-idl": "node --import tsx scripts/sync-idl.ts",
+    "format": "prettier --write app/src scripts package.json eslint.config.js tsconfig.json",
+    "format:check": "prettier --check app/src scripts package.json eslint.config.js tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/golos-text": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@solana-program/system": "0.14.1",
+    "@solana-program/token-2022": "0.17.0",
+    "@solana/kit": "8.3.0",
+    "@solana/wallet-standard-features": "1.5.0",
+    "@wallet-standard/app": "1.1.1",
+    "@wallet-standard/base": "1.1.1",
+    "@wallet-standard/features": "1.1.1",
+    "lucide-react": "0.468.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "globals": "16.5.0",
+    "prettier": "3.9.6",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1",
+    "vite": "8.3.0"
+  }
+}
