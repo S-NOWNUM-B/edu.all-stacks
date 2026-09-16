@@ -7,3 +7,13 @@ import { Loader2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import AdminDashboard from "./AdminDashboard";
 import SecuritySetup from "./components/SecuritySetup";
+import PasswordReset from "./components/PasswordReset";
+
+type AdminMode = "loading" | "login" | "setup" | "reset";
+
+export default function AdminPage() {
+  const { data: session, status: sessionStatus } = useSession();
+  const [mode, setMode] = useState<AdminMode>("loading");
+  const [securityData, setSecurityData] = useState<{
+    isSetup: boolean;
+    question: string | null;
