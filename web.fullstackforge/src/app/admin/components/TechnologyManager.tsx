@@ -385,3 +385,23 @@ const TechnologyManager = () => {
                     variant="secondary"
                     className="flex-1"
                   >
+                    Отмена
+                  </Button>
+                  <Button
+                    onClick={handleSave}
+                    variant="neon"
+                    className="flex-1"
+                  >
+                    Сохранить
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default TechnologyManager;
