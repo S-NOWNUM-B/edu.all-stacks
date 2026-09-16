@@ -191,3 +191,23 @@ const TechnologyManager = () => {
                 layout
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="bg-gray-800/40 border border-gray-700/50 rounded-xl p-5 hover:border-red-600/30 transition-all flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-4">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center text-white"
+                    style={isHex ? { backgroundColor: tech.color } : {}}
+                  >
+                    <IconComponent className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold">{tech.name}</h3>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-[10px] uppercase tracking-wider text-gray-500 bg-gray-900/50 px-2 py-0.5 rounded border border-gray-700/50">
+                        {tech.group || "Без группы"}
+                      </span>
+                      <div className="flex gap-1">
+                        {tech.showInAbout && (
+                          <span title="В 'Обо мне'">
+                            <Eye className="w-3 h-3 text-emerald-500" />
