@@ -269,3 +269,22 @@ const TechnologyManager = () => {
                 >
                   <X className="w-6 h-6" />
                 </button>
+              </div>
+
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label>Название</Label>
+                  <Input
+                    value={editingTech?.name || ""}
+                    onChange={(e) =>
+                      setEditingTech({ ...editingTech!, name: e.target.value })
+                    }
+                    placeholder="Напр. TypeScript, Node.js, Figma..."
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Иконка</Label>
+                    <Input
+                      value={editingTech?.iconName || ""}
