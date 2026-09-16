@@ -288,3 +288,23 @@ const TechnologyManager = () => {
                     <Label>Иконка</Label>
                     <Input
                       value={editingTech?.iconName || ""}
+                      onChange={(e) =>
+                        setEditingTech({
+                          ...editingTech!,
+                          iconName: e.target.value,
+                        })
+                      }
+                      placeholder="FaCode, SiReact, DiPython..."
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Цвет</Label>
+                    <Input
+                      value={editingTech?.color || ""}
+                      onChange={(e) =>
+                        setEditingTech({
+                          ...editingTech!,
+                          color: e.target.value,
+                        })
+                      }
+                      placeholder="#6B7280"
