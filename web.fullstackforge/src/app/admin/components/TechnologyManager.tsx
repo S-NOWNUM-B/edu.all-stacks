@@ -346,3 +346,23 @@ const TechnologyManager = () => {
 
                   <div className="flex items-center justify-between p-3 bg-gray-900/50 rounded-xl border border-gray-700/50">
                     <div className="flex gap-2 items-center">
+                      <Briefcase className="w-4 h-4 text-blue-500" />
+                      <span className="text-sm text-gray-300">
+                        Использовать в проектах
+                      </span>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(editingTech?.isProjectTech)}
+                      onChange={(e) =>
+                        setEditingTech({
+                          ...editingTech!,
+                          isProjectTech: e.target.checked,
+                        })
+                      }
+                      className="w-5 h-5 rounded border-gray-700 bg-gray-800 text-red-600 focus:ring-red-600"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
