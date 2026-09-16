@@ -327,3 +327,22 @@ const TechnologyManager = () => {
                   <div className="flex items-center justify-between p-3 bg-gray-900/50 rounded-xl border border-gray-700/50">
                     <div className="flex gap-2 items-center">
                       <Eye className="w-4 h-4 text-emerald-500" />
+                      <span className="text-sm text-gray-300">
+                        Показывать в &quot;Обо мне&quot;
+                      </span>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(editingTech?.showInAbout)}
+                      onChange={(e) =>
+                        setEditingTech({
+                          ...editingTech!,
+                          showInAbout: e.target.checked,
+                        })
+                      }
+                      className="w-5 h-5 rounded border-gray-700 bg-gray-800 text-red-600 focus:ring-red-600"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between p-3 bg-gray-900/50 rounded-xl border border-gray-700/50">
+                    <div className="flex gap-2 items-center">
