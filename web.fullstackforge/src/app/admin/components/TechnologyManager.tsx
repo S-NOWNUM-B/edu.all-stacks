@@ -230,3 +230,22 @@ const TechnologyManager = () => {
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
+                  <button
+                    onClick={() => handleDelete(tech._id!)}
+                    className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+
+      {loading && (
+        <div className="flex justify-center py-12">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600"></div>
+        </div>
+      )}
+
