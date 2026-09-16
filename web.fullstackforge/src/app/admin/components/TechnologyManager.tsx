@@ -211,3 +211,22 @@ const TechnologyManager = () => {
                         {tech.showInAbout && (
                           <span title="В 'Обо мне'">
                             <Eye className="w-3 h-3 text-emerald-500" />
+                          </span>
+                        )}
+                        {tech.isProjectTech && (
+                          <span title="В проектах">
+                            <Briefcase className="w-3 h-3 text-blue-500" />
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleEdit(tech)}
+                    className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-all"
+                  >
+                    <Edit2 className="w-4 h-4" />
+                  </button>
