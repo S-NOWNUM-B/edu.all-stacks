@@ -95,3 +95,13 @@ export default function AdminPage() {
           <AnimatePresence mode="wait">
             {mode === "setup" && (
               <motion.div
+                key="setup"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+              >
+                <SecuritySetup onComplete={() => checkSecurityStatus()} />
+              </motion.div>
+            )}
+
+            {mode === "reset" && (
