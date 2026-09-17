@@ -37,3 +37,12 @@ export default function AdminPage() {
         setMode("setup");
       } else {
         setMode("login");
+      }
+    } catch {
+      setMode("login");
+    }
+  };
+
+  useEffect(() => {
+    if (sessionStatus !== "loading") {
+      checkSecurityStatus();
