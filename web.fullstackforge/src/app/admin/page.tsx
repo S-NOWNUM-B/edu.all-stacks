@@ -56,3 +56,13 @@ export default function AdminPage() {
 
     try {
       const result = await signIn("credentials", {
+        password,
+        redirect: false,
+      });
+
+      if (result?.error) {
+        setError("Неверный пароль");
+      }
+    } catch {
+      setError("Ошибка авторизации");
+    } finally {
