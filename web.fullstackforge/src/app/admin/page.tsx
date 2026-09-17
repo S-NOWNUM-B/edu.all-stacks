@@ -105,3 +105,13 @@ export default function AdminPage() {
             )}
 
             {mode === "reset" && (
+              <motion.div
+                key="reset"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+              >
+                <PasswordReset
+                  question={securityData.question || ""}
+                  onBack={() => setMode("login")}
+                  onSuccess={() => setMode("login")}
