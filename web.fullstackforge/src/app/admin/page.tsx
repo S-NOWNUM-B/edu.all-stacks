@@ -134,3 +134,13 @@ export default function AdminPage() {
                     <div className="text-lg font-bold text-white leading-tight justify-center">
                       Админ-панель
                     </div>
+                    <p className="text-gray-500 text-sm mt-0.5">
+                      Панель управления
+                    </p>
+                  </div>
+                </div>
+
+                <form onSubmit={handleLogin} className="space-y-4">
+                  <div className="space-y-2">
+                    <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider ml-1">
+                      Пароль
