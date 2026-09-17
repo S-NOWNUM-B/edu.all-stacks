@@ -154,3 +154,12 @@ export default function AdminPage() {
                       required
                       autoFocus
                     />
+                  </div>
+
+                  {error && (
+                    <motion.p
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-red-500 text-sm text-center font-medium bg-red-500/10 py-2 rounded-lg"
+                    >
+                      {error}
