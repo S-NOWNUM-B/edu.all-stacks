@@ -66,3 +66,13 @@ export default function AdminPage() {
     } catch {
       setError("Ошибка авторизации");
     } finally {
+      setLoading(false);
+    }
+  };
+
+  if (sessionStatus === "loading" || mode === "loading") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-b from-gray-900 via-black to-gray-900">
+        <Loader2 className="w-8 h-8 text-red-600 animate-spin" />
+      </div>
+    );
