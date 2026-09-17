@@ -173,3 +173,13 @@ export default function AdminPage() {
                     disabled={loading}
                   >
                     {loading ? (
+                      <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                    ) : (
+                      "Войти в систему"
+                    )}
+                  </Button>
+
+                  <div className="pt-2 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setMode("reset")}
