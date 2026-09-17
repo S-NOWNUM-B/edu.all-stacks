@@ -193,3 +193,13 @@ export default function AdminPage() {
             )}
           </AnimatePresence>
 
+          <div className="mt-8 pt-6 border-t border-gray-700/50 text-center">
+            <p className="text-[10px] text-gray-600 uppercase tracking-[0.2em]">
+              Защищено FullStackForge Security Suite
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
