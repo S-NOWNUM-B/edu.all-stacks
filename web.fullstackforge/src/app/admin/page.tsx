@@ -163,3 +163,13 @@ export default function AdminPage() {
                       className="text-red-500 text-sm text-center font-medium bg-red-500/10 py-2 rounded-lg"
                     >
                       {error}
+                    </motion.p>
+                  )}
+
+                  <Button
+                    type="submit"
+                    variant="neon"
+                    className="w-full py-6 text-lg"
+                    disabled={loading}
+                  >
+                    {loading ? (
