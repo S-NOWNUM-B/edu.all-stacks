@@ -115,3 +115,12 @@ export default function AdminPage() {
                   question={securityData.question || ""}
                   onBack={() => setMode("login")}
                   onSuccess={() => setMode("login")}
+                />
+              </motion.div>
+            )}
+
+            {mode === "login" && (
+              <motion.div
+                key="login"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
