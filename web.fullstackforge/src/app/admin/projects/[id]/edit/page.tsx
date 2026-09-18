@@ -18,3 +18,9 @@ export default function EditProjectPage() {
 
   useEffect(() => {
     setMounted(true);
+    const fetchProject = async () => {
+      try {
+        const res = await fetch(`/api/projects/${projectId}?full=true`);
+        const data = await res.json();
+        if (data.success && data.project) {
+          setProject(data.project);
