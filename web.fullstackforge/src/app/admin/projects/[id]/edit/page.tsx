@@ -85,3 +85,10 @@ export default function EditProjectPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.2 }}
+          className="space-y-8"
+        >
+          {loading ? (
+            <div className="flex justify-center items-center py-20">
+              <div className="text-center">
+                <Loader className="w-10 h-10 text-red-600 animate-spin mx-auto mb-3" />
+                <p className="text-gray-400">Загрузка проекта...</p>
