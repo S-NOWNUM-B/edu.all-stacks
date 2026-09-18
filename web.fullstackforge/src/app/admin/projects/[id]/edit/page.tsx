@@ -105,3 +105,10 @@ export default function EditProjectPage() {
                 </p>
               </div>
 
+              <ProjectEditor
+                project={project}
+                onSave={() => router.push("/admin")}
+              />
+            </>
+          ) : (
+            <div className="text-center py-16 bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm rounded-xl">
