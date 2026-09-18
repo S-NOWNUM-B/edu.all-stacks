@@ -92,3 +92,10 @@ export default function EditProjectPage() {
               <div className="text-center">
                 <Loader className="w-10 h-10 text-red-600 animate-spin mx-auto mb-3" />
                 <p className="text-gray-400">Загрузка проекта...</p>
+              </div>
+            </div>
+          ) : project ? (
+            <>
+              <div className="text-center sm:text-left">
+                <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+                  Редактировать проект
