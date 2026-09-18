@@ -31,3 +31,10 @@ export default function EditProjectPage() {
         setLoading(false);
       }
     };
+
+    fetchProject();
+  }, [projectId]);
+
+  if (!mounted) {
+    return null;
+  }
