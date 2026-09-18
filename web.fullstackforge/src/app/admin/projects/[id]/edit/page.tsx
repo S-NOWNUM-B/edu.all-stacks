@@ -11,3 +11,10 @@ import type { Project } from "@/types/api";
 export default function EditProjectPage() {
   const router = useRouter();
   const params = useParams();
+  const projectId = params.id as string;
+  const [project, setProject] = useState<Project | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
