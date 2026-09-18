@@ -72,3 +72,9 @@ export default function EditProjectPage() {
               onClick={() => router.back()}
               className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-300 hover:text-white bg-gray-800/50 hover:bg-gray-700/50 border border-gray-700 hover:border-gray-600 rounded-lg transition-all active:scale-95 duration-200"
             >
+              <ArrowLeft className="w-4 h-4" />
+              Назад
+            </motion.button>
+          </div>
+        </div>
+      </motion.header>
