@@ -99,3 +99,9 @@ export default function EditProjectPage() {
               <div className="text-center sm:text-left">
                 <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
                   Редактировать проект
+                </h1>
+                <p className="text-gray-400">
+                  Обновите детали проекта «{project.title}»
+                </p>
+              </div>
+
