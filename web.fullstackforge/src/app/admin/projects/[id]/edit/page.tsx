@@ -24,3 +24,10 @@ export default function EditProjectPage() {
         const data = await res.json();
         if (data.success && data.project) {
           setProject(data.project);
+        }
+      } catch (error) {
+        console.error("Ошибка загрузки проекта:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
