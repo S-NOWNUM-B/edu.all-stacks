@@ -68,3 +68,10 @@ export default function NewProjectPage() {
           className="space-y-8"
         >
           <div className="text-center sm:text-left">
+            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+              Создать новый проект
+            </h1>
+            <p className="text-gray-400">
+              Заполните информацию о вашем новом потрясающем проекте
+            </p>
+          </div>
