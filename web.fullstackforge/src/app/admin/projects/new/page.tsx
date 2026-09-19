@@ -12,3 +12,10 @@ export default function NewProjectPage() {
 
   // Предотвращаем hydration issues
   if (!mounted && typeof window !== "undefined") {
+    setMounted(true);
+  }
+
+  if (!mounted) {
+    return null;
+  }
+
