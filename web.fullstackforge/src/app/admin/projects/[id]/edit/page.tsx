@@ -119,3 +119,10 @@ export default function EditProjectPage() {
                   Вернуться в админ-панель
                 </button>
               </Link>
+            </div>
+          )}
+        </motion.div>
+      </main>
+    </div>
+  );
+}
