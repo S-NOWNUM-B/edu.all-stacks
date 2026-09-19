@@ -112,3 +112,10 @@ export default function EditProjectPage() {
             </>
           ) : (
             <div className="text-center py-16 bg-linear-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 backdrop-blur-sm rounded-xl">
+              <p className="text-gray-400 mb-4">Проект не найден</p>
+              <Link href="/admin">
+                <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-all">
+                  <ArrowLeft className="w-4 h-4" />
+                  Вернуться в админ-панель
+                </button>
+              </Link>
