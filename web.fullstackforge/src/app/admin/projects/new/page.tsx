@@ -75,3 +75,10 @@ export default function NewProjectPage() {
               Заполните информацию о вашем новом потрясающем проекте
             </p>
           </div>
+
+          <ProjectEditor project={null} onSave={() => router.push("/admin")} />
+        </motion.div>
+      </main>
+    </div>
+  );
+}
