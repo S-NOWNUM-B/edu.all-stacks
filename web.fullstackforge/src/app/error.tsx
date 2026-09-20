@@ -44,3 +44,10 @@ export default function Error({
             </p>
           </div>
         )}
+
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <Button
+            onClick={reset}
+            variant="neon"
+            size="lg"
+          >
