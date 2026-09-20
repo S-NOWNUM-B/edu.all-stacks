@@ -51,3 +51,10 @@ export default function Error({
             variant="neon"
             size="lg"
           >
+            Попробовать снова
+          </Button>
+          <Button
+            onClick={() => window.location.href = '/'}
+            variant="secondary"
+            size="lg"
+          >
