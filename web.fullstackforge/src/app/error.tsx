@@ -11,3 +11,10 @@ export default function Error({
 }: {
   error: Error & { digest?: string };
   reset: () => void;
+}) {
+  useEffect(() => {
+    console.error('Error boundary caught:', error);
+  }, [error]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-b from-gray-900 via-black to-gray-900 px-4">
