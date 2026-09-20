@@ -38,3 +38,9 @@ export default function Error({
         </p>
 
         {error.message && (
+          <div className="mb-6 p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+            <p className="text-sm text-gray-400 font-mono">
+              {error.message}
+            </p>
+          </div>
+        )}
