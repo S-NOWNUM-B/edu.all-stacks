@@ -31,3 +31,10 @@ export default function Error({
 
         <h1 className="text-3xl font-bold text-white mb-4">
           Что-то пошло не так
+        </h1>
+
+        <p className="text-gray-400 mb-8">
+          Произошла ошибка при загрузке страницы. Попробуйте перезагрузить страницу или вернуться на главную.
+        </p>
+
+        {error.message && (
