@@ -58,3 +58,10 @@ export default function Error({
             variant="secondary"
             size="lg"
           >
+            На главную
+          </Button>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
