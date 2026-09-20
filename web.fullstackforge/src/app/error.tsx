@@ -24,3 +24,10 @@ export default function Error({
         className="max-w-md w-full text-center"
       >
         <div className="mb-6 flex justify-center">
+          <div className="p-4 bg-red-600/10 rounded-full border border-red-600/20">
+            <AlertTriangle className="w-12 h-12 text-red-600" />
+          </div>
+        </div>
+
+        <h1 className="text-3xl font-bold text-white mb-4">
+          Что-то пошло не так
