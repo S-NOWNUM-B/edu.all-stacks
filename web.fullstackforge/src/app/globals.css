@@ -137,3 +137,15 @@ body[style*="overflow: hidden"] {
 * {
   scrollbar-width: thin;
   scrollbar-color: #b91010 #0a0a0a;
+}
+
+/* Оптимизированные CSS анимации */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
