@@ -160,3 +160,15 @@ body[style*="overflow: hidden"] {
   }
 }
 
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out 0.2s backwards;
+}
+
+.animate-slide-up-delay {
+  animation: slide-up 0.6s ease-out 0.4s backwards;
+}
+
