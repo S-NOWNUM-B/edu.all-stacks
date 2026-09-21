@@ -172,3 +172,14 @@ body[style*="overflow: hidden"] {
   animation: slide-up 0.6s ease-out 0.4s backwards;
 }
 
+.animate-slide-up-delay-2 {
+  animation: slide-up 0.6s ease-out 0.6s backwards;
+}
+
+/* Оптимизация для GPU ускорения */
+.transform {
+  will-change: transform;
+}
+
+.backdrop-blur-sm {
+  will-change: backdrop-filter;
