@@ -125,3 +125,15 @@ body[style*="overflow: hidden"] {
 }
 
 ::-webkit-scrollbar-thumb {
+  background: #b91010;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #960505;
+}
+
+/* Для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b91010 #0a0a0a;
