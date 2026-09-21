@@ -183,3 +183,15 @@ body[style*="overflow: hidden"] {
 
 .backdrop-blur-sm {
   will-change: backdrop-filter;
+}
+
+/* Эффект стеклянного морфизма для карточек */
+.glass-effect {
+  @apply bg-gray-900/30 backdrop-blur-md border border-gray-800/50;
+}
+
+/* Неоновое свечение */
+.neon-glow {
+  text-shadow: 0 0 10px rgba(185, 16, 16, 0.5),
+               0 0 20px rgba(185, 16, 16, 0.3),
+               0 0 30px rgba(185, 16, 16, 0.2);
