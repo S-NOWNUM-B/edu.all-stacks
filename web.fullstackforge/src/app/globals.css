@@ -195,3 +195,15 @@ body[style*="overflow: hidden"] {
   text-shadow: 0 0 10px rgba(185, 16, 16, 0.5),
                0 0 20px rgba(185, 16, 16, 0.3),
                0 0 30px rgba(185, 16, 16, 0.2);
+}
+
+.neon-border {
+  box-shadow: 0 0 10px rgba(185, 16, 16, 0.3),
+              0 0 20px rgba(185, 16, 16, 0.2),
+              inset 0 0 10px rgba(185, 16, 16, 0.1);
+}
+
+/* Анимация градиента */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
