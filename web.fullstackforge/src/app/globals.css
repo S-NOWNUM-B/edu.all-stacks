@@ -102,3 +102,15 @@ body {
   /* Предотвращаем сдвиг контента */
   width: 100%;
   overflow-x: hidden;
+}
+
+/* Предотвращение сдвига при блокировке скролла */
+body[style*="overflow: hidden"] {
+  padding-right: 8px !important;
+}
+
+/* Изоляция скролла в выпадающих меню */
+[data-radix-select-viewport] {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
