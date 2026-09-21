@@ -90,3 +90,15 @@
 /* Кастомные стили для строгого минимализма */
 html {
   scroll-behavior: smooth;
+  /* Принудительно показываем вертикальный scrollbar всегда */
+  overflow-y: scroll !important;
+  /* Для современных браузеров */
+  scrollbar-gutter: stable both-edges;
+}
+
+body {
+  @apply antialiased;
+  min-height: 100vh;
+  /* Предотвращаем сдвиг контента */
+  width: 100%;
+  overflow-x: hidden;
