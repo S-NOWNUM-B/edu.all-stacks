@@ -18,3 +18,10 @@ export const metadata: Metadata = {
   },
   description:
     "Создаю надёжные и современные веб-решения для бизнеса и людей. Fullstack разработка на React, Next.js, Node.js, Firebase.",
+  keywords: [
+    "fullstack developer",
+    "веб-разработка",
+    "React",
+    "Next.js",
+    "Node.js",
+    "TypeScript",
