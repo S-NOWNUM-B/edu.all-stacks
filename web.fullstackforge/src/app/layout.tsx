@@ -79,3 +79,10 @@ export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ru" suppressHydrationWarning>
+      <body className={`${roboto.variable} font-sans antialiased`}>
+        <SessionProvider>
+          <ThemeProvider
+            attribute="class"
