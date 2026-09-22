@@ -86,3 +86,10 @@ export default function RootLayout({
         <SessionProvider>
           <ThemeProvider
             attribute="class"
+            defaultTheme="dark"
+            enableSystem={false}
+            disableTransitionOnChange
+          >
+            <div className="relative min-h-screen flex flex-col">
+              {children}
+            </div>
