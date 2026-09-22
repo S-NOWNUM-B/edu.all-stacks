@@ -93,3 +93,10 @@ export default function RootLayout({
             <div className="relative min-h-screen flex flex-col">
               {children}
             </div>
+            <Toaster position="top-right" richColors closeButton theme="dark" />
+          </ThemeProvider>
+        </SessionProvider>
+      </body>
+    </html>
+  );
+}
