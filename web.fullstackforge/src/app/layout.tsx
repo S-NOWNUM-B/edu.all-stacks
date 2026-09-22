@@ -32,3 +32,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "FullStackForge" }],
   creator: "FullStackForge",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000",
+  ),
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
