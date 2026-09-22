@@ -11,3 +11,10 @@ const roboto = Roboto({
   weight: ["300", "400", "500", "700", "900"],
 });
 
+export const metadata: Metadata = {
+  title: {
+    default: " Главная | FullStackForge",
+    template: "%s | FullStackForge",
+  },
+  description:
+    "Создаю надёжные и современные веб-решения для бизнеса и людей. Fullstack разработка на React, Next.js, Node.js, Firebase.",
