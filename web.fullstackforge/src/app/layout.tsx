@@ -38,3 +38,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ru_RU",
+    url: "/",
+    title: "FullStackForge | Fullstack Developer",
+    description:
+      "Создаю надёжные и современные веб-решения для бизнеса и людей",
+    siteName: "FullStackForge",
+    images: [
+      {
