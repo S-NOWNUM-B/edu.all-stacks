@@ -52,3 +52,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "FullStackForge | Fullstack Developer",
+    description: "Создаю надёжные и современные веб-решения",
+    images: ["/og-image.png"],
+  },
+  icons: {
