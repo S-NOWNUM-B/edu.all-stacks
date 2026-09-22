@@ -59,3 +59,10 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
   icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
