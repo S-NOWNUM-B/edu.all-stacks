@@ -14,3 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/About`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/Projects`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
