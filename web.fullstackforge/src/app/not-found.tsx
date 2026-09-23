@@ -26,3 +26,11 @@ export default function NotFound() {
             <Button variant="secondary" size="lg" className="group">
               <Home className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
               На главную
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
