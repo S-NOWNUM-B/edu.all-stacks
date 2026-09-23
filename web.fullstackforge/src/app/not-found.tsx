@@ -12,3 +12,10 @@ export default function NotFound() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-400/10 rounded-full blur-2xl" />
 
       {/* Content */}
+      <div className="relative z-10 text-center px-4">
+        <div className="mb-8">
+          <h1 className="text-8xl font-bold text-red-600 mb-4">404</h1>
+          <h2 className="text-3xl font-bold text-white mb-4">Страница не найдена</h2>
+          <p className="text-gray-400 text-lg mb-8 max-w-md mx-auto">
+            К сожалению, запрашиваемая страница не существует или была перемещена.
+          </p>
