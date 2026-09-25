@@ -5,3 +5,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   distDir: ".next",
   output: "standalone",
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "firebasestorage.googleapis.com",
+      },
+      {
