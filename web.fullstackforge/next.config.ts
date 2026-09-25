@@ -12,3 +12,11 @@ const nextConfig: NextConfig = {
         hostname: "firebasestorage.googleapis.com",
       },
       {
+        protocol: "https",
+        hostname: "storage.googleapis.com",
+      },
+    ],
+  },
+};
+
+export default nextConfig;
