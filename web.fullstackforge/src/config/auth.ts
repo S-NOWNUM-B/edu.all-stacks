@@ -17,3 +17,10 @@ const getSecret = () => {
     // Возвращаем фиксированный fallback (НЕ безопасно для production, но позволит работать)
     return (
       "CHANGE-THIS-TO-RANDOM-SECRET-IN-PRODUCTION-" +
+      (process.env.NEXTAUTH_SECRET || "fallback-secret-key")
+    );
+  }
+
+  return secret;
+};
+
