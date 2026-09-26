@@ -19,3 +19,10 @@ export const authConfig = {
       return true;
     },
     async jwt({ token, user }: any) {
+      if (user) {
+        token.role = 'admin';
+      }
+      return token;
+    },
+    async session({ session, token }: any) {
+      if (token) {
