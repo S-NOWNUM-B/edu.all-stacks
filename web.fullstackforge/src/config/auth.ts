@@ -31,3 +31,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     Credentials({
       name: "credentials",
       credentials: {
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(credentials) {
+        if (!credentials?.password) {
+          console.log("[auth] Пароль не предоставлен");
+          return null;
