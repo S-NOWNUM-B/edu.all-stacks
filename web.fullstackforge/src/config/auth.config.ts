@@ -26,3 +26,10 @@ export const authConfig = {
     },
     async session({ session, token }: any) {
       if (token) {
+        session.user.role = token.role as 'admin';
+      }
+      return session;
+    },
+  },
+  providers: [], // Providers are defined in auth.ts for Node.js runtime
+} satisfies NextAuthConfig;
