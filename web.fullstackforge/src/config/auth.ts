@@ -44,3 +44,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           console.log(
             `[auth] Проверка пароля. Длина: ${(credentials.password as string)?.length}`,
           );
+
+          // Сравниваем введенный пароль (через сервис, который смотрит в БД или ENV)
+          const isValid = await AdminAuthService.verifyPassword(
+            credentials.password as string,
+          );
+
+          if (isValid) {
