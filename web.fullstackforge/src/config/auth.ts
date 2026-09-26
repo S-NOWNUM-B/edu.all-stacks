@@ -51,3 +51,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           );
 
           if (isValid) {
+            console.log("✅ Аутентификация успешна");
+            return {
+              id: "admin",
+              role: "admin",
+            };
+          }
