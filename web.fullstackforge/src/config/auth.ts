@@ -11,3 +11,9 @@ const getSecret = () => {
     console.warn("⚠️  WARNING: AUTH_SECRET is not set!");
     console.warn(
       "⚠️  Please set AUTH_SECRET environment variable on Render.com",
+    );
+    console.warn("⚠️  Generate one with: openssl rand -base64 32");
+
+    // Возвращаем фиксированный fallback (НЕ безопасно для production, но позволит работать)
+    return (
+      "CHANGE-THIS-TO-RANDOM-SECRET-IN-PRODUCTION-" +
