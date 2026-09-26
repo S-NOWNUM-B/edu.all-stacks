@@ -24,3 +24,10 @@ const getSecret = () => {
   return secret;
 };
 
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
+  secret: getSecret(),
+  providers: [
+    Credentials({
+      name: "credentials",
+      credentials: {
