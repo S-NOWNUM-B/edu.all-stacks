@@ -57,3 +57,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               role: "admin",
             };
           }
+
+          console.log("[auth] Неверный пароль. Сравнение вернуло false.");
+          return null;
+        } catch (error) {
+          console.error("❌ Ошибка при проверке пароля:", error);
+          if (error instanceof Error) {
+            console.error("❌ Детали ошибки:", error.message);
