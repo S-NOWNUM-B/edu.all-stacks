@@ -12,3 +12,10 @@ export const authConfig = {
       const isOnAdmin = nextUrl.pathname.startsWith('/admin');
       
       if (isOnAdmin) {
+        if (isLoggedIn) return true;
+        return false;
+      }
+      
+      return true;
+    },
+    async jwt({ token, user }: any) {
