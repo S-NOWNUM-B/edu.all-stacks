@@ -37,3 +37,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!credentials?.password) {
           console.log("[auth] Пароль не предоставлен");
           return null;
+        }
+
+        try {
+          // Диагностика (длина пароля)
+          console.log(
+            `[auth] Проверка пароля. Длина: ${(credentials.password as string)?.length}`,
+          );
