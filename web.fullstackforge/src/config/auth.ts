@@ -64,3 +64,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           console.error("❌ Ошибка при проверке пароля:", error);
           if (error instanceof Error) {
             console.error("❌ Детали ошибки:", error.message);
+          }
+          return null;
+        }
+      },
+    }),
+  ],
+});
