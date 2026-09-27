@@ -21,3 +21,11 @@ export const PROJECT_TECHNOLOGIES = [
   'GIT',
   'POSTMAN',
   'DOCKER',
+  'FIGMA',
+  'PHOTOSHOP',
+  'ILLUSTRATOR',
+  'PYTHON',
+  'FASTAPI',
+] as const;
+
+export const PROJECT_TECHNOLOGY_NAMES = [...PROJECT_TECHNOLOGIES];
