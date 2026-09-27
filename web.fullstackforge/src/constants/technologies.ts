@@ -38,3 +38,10 @@ export const TECHNOLOGIES = [
     
     // Backend
     { name: "NODE.JS", color: "bg-[#339933] hover:bg-[#339933]/90", icon: FaNodeJs },
+    { name: "NESTJS", color: "bg-[#e0234e] hover:bg-[#e0234e]/90", icon: SiNestjs },
+    { name: "SPRING BOOT", color: "bg-[#6db33f] hover:bg-[#6db33f]/90", icon: SiSpringboot },
+    
+    // Databases & Queues
+    { name: "POSTGRESQL", color: "bg-[#336791] hover:bg-[#336791]/90", icon: SiPostgresql },
+    { name: "FIREBASE", color: "bg-[#ffca28] hover:bg-[#ffca28]/90", icon: SiFirebase },
+    
