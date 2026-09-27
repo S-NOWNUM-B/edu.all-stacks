@@ -1,0 +1,7 @@
+export const PROJECT_TECHNOLOGIES = [
+  'JAVASCRIPT',
+  'TYPESCRIPT',
+  'DART',
+  'KOTLIN',
+  'SWIFT',
+  'JAVA',
