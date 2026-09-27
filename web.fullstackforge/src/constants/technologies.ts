@@ -45,3 +45,10 @@ export const TECHNOLOGIES = [
     { name: "POSTGRESQL", color: "bg-[#336791] hover:bg-[#336791]/90", icon: SiPostgresql },
     { name: "FIREBASE", color: "bg-[#ffca28] hover:bg-[#ffca28]/90", icon: SiFirebase },
     
+    // Infrastructure & Tools
+    { name: "GIT", color: "bg-[#F05032] hover:bg-[#F05032]/90", icon: FaGitAlt },
+    { name: "POSTMAN", color: "bg-[#FF6C37] hover:bg-[#FF6C37]/90", icon: SiPostman },
+    { name: "DOCKER", color: "bg-[#2496ED] hover:bg-[#2496ED]/90", icon: FaDocker },
+    
+    // Design
+    { name: "FIGMA", color: "bg-[#A259FF] hover:bg-[#A259FF]/90", icon: FaFigma },
