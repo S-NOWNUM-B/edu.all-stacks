@@ -52,3 +52,10 @@ export const TECHNOLOGIES = [
     
     // Design
     { name: "FIGMA", color: "bg-[#A259FF] hover:bg-[#A259FF]/90", icon: FaFigma },
+] as const;
+
+export const TECHNOLOGY_NAMES = TECHNOLOGIES.map(t => t.name);
+
+export const getTechData = (name: string) => {
+  return TECHNOLOGIES.find(t => t.name.toLowerCase() === name.toLowerCase());
+};
