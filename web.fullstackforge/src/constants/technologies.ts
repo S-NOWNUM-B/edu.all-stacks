@@ -11,3 +11,10 @@ import {
 
 import {
     SiFlutter,
+    SiNestjs,
+    SiTypescript,
+    SiNextdotjs,
+    SiPostgresql,
+    SiFirebase,
+    SiPostman,
+    SiReact,
