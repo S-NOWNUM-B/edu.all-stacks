@@ -18,3 +18,10 @@ import {
     SiFirebase,
     SiPostman,
     SiReact,
+    SiSpringboot,
+    SiTailwindcss,
+} from "react-icons/si";
+
+
+export const TECHNOLOGIES = [
+    // Programming languages
