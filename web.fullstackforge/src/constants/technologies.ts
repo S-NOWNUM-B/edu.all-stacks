@@ -4,3 +4,10 @@ import {
     FaHtml5,
     FaCss3Alt,
     FaDocker,
+    FaGitAlt,
+    FaFigma,
+    FaJava
+} from "react-icons/fa";
+
+import {
+    SiFlutter,
