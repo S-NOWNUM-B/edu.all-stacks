@@ -45,3 +45,12 @@ export interface ResultMetric {
 
 // Project types
 export interface Project {
+  _id: string;
+  title: string;
+  shortDescription: string;
+  fullDescription: string;
+  functionality: string;
+  thumbnail: string;
+
+  // New gallery system - replaces old images array
+  gallery: GalleryImage[];
