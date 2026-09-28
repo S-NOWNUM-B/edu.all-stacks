@@ -7,3 +7,12 @@ export interface ApiResponse<T = unknown> {
 }
 
 export interface PaginatedResponse<T> {
+  success: boolean;
+  data: T[];
+  totalPages: number;
+  currentPage: number;
+  total: number;
+}
+
+// Project Gallery Item with Description
+export interface GalleryImage {
