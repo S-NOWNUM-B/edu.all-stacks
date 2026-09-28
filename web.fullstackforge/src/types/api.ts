@@ -148,3 +148,13 @@ export interface WorkInfo {
   headline: string;
   subheadline: string;
   description: string;
+  availability: string;
+  minBudget: string;
+  workingHours: string;
+  responseTime: string;
+  pricingPlans: Pricing[];
+  workProcess: WorkProcess[];
+  benefits: Benefit[];
+  faqs: FAQ[];
+  email: string;
+  phone?: string;
