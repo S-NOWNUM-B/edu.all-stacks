@@ -82,3 +82,13 @@ export interface Project {
   viewsCount?: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface ProjectsResponse {
+  projects: Project[];
+  totalPages: number;
+  currentPage: number;
+  total: number;
+}
+
+// Config types
