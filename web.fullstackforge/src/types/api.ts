@@ -64,3 +64,12 @@ export interface Project {
   technologies: string[];
   category: string;
   githubUrl?: string;
+  demoUrl?: string;
+
+  // Project metadata
+  status: "draft" | "published";
+  featured: boolean;
+  startedAt?: string;
+  completedAt?: string;
+  clientName?: string;
+  projectDuration?: string;
