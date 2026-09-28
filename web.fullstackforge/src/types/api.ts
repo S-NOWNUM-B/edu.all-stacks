@@ -26,3 +26,12 @@ export interface GalleryImage {
 export interface ProcessStep {
   id: string;
   title: string;
+  description: string;
+  startDate?: string;
+  endDate?: string;
+  image?: string;
+  status: "completed" | "in-progress" | "planned";
+}
+
+// Project Result Metric
+export interface ResultMetric {
