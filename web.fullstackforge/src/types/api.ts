@@ -111,3 +111,12 @@ export interface AdminCredentials {
 export interface AuthSession {
   user: {
     id: string;
+    role: "admin";
+  };
+  expires: string;
+}
+
+// WorkInfo types
+export interface Pricing {
+  title: string;
+  description: string;
