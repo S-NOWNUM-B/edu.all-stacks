@@ -130,3 +130,12 @@ export interface WorkProcess {
   title: string;
   description: string;
   duration?: string;
+}
+
+export interface Benefit {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface FAQ {
