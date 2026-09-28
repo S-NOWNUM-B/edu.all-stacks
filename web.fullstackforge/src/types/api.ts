@@ -16,3 +16,13 @@ export interface PaginatedResponse<T> {
 
 // Project Gallery Item with Description
 export interface GalleryImage {
+  url: string;
+  description: string;
+  title?: string;
+  type?: "screenshot" | "design" | "result" | "process";
+}
+
+// Project Development Process Step
+export interface ProcessStep {
+  id: string;
+  title: string;
