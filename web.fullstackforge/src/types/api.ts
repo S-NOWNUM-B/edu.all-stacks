@@ -139,3 +139,12 @@ export interface Benefit {
 }
 
 export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export interface WorkInfo {
+  _id: string;
+  headline: string;
+  subheadline: string;
+  description: string;
