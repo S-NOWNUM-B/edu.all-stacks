@@ -73,3 +73,12 @@ export interface Project {
   completedAt?: string;
   clientName?: string;
   projectDuration?: string;
+
+  // Content sections
+  challenges?: string;
+  results?: string;
+
+  // Analytics
+  viewsCount?: number;
+  createdAt: string;
+  updatedAt: string;
