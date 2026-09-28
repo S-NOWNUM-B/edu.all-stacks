@@ -54,3 +54,13 @@ export interface Project {
 
   // New gallery system - replaces old images array
   gallery: GalleryImage[];
+
+  // Development process timeline
+  processSteps?: ProcessStep[];
+
+  // Results and metrics
+  resultMetrics?: ResultMetric[];
+
+  technologies: string[];
+  category: string;
+  githubUrl?: string;
