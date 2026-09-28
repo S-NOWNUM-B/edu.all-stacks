@@ -101,3 +101,13 @@ export interface Config {
   subtitle: string;
   content: string;
   updatedAt: string;
+}
+
+// Auth types
+export interface AdminCredentials {
+  password: string;
+}
+
+export interface AuthSession {
+  user: {
+    id: string;
