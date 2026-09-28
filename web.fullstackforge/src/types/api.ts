@@ -120,3 +120,13 @@ export interface AuthSession {
 export interface Pricing {
   title: string;
   description: string;
+  price: string;
+  features: string[];
+  highlighted: boolean;
+}
+
+export interface WorkProcess {
+  step: number;
+  title: string;
+  description: string;
+  duration?: string;
