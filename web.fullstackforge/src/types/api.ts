@@ -92,3 +92,12 @@ export interface ProjectsResponse {
 }
 
 // Config types
+export type ConfigKey = "home" | "about";
+
+export interface Config {
+  _id: string;
+  key: ConfigKey;
+  title: string;
+  subtitle: string;
+  content: string;
+  updatedAt: string;
