@@ -35,3 +35,13 @@ export interface ProcessStep {
 
 // Project Result Metric
 export interface ResultMetric {
+  id: string;
+  label: string;
+  value: string;
+  unit?: string;
+  icon?: string;
+  type?: "percentage" | "number" | "time" | "currency";
+}
+
+// Project types
+export interface Project {
