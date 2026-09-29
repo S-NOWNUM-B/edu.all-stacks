@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "outputDirectory": ".next",
+  "github": {
+    "silent": true
+  },
+  "regions": ["arn1"]
+}

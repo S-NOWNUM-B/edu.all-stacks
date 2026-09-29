@@ -1,0 +1,82 @@
+# dependencies
+node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env and local secrets
+.env
+.env.*
+!.env.example
+!.env*.example
+.envrc
+.envrc.local
+.env.local.backup
+
+# personal secret dumps/backups
+*.secret
+*.secrets
+*.bak
+*.backup
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+.firebase/
+.vercel/
+
+# personal/private data
+personal/
+private/
+secrets/
+public/private/
+public/personal/
+src/data/private/
+
+# cloud/service credentials
+.firebaserc
+firebase-debug.log*
+serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+google-credentials*.json
+gcp-credentials*.json
+credentials.json
+credentials-*.json
+
+# private keys and certificates
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
