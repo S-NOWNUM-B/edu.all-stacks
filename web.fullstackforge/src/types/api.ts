@@ -158,3 +158,12 @@ export interface WorkInfo {
   faqs: FAQ[];
   email: string;
   phone?: string;
+  location: string;
+  timezone: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// SocialLinks types
+export interface SocialLink {
+  platform: string;
