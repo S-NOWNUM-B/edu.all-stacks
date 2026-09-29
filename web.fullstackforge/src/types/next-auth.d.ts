@@ -7,3 +7,13 @@ declare module 'next-auth' {
     } & DefaultSession['user'];
   }
 
+  interface User {
+    role: 'admin';
+  }
+}
+
+declare module 'next-auth/jwt' {
+  interface JWT {
+    role: 'admin';
+  }
+}
