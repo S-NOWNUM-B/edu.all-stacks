@@ -186,3 +186,13 @@ export interface SocialLinks {
 
 // Technology types
 export interface Technology {
+  _id?: string;
+  name: string;
+  color: string;
+  iconName: string;
+  group: string;
+  showInAbout: boolean;
+  isProjectTech: boolean;
+  order: number;
+  updatedAt?: string;
+}
