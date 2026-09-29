@@ -24,3 +24,10 @@ const iconLibraries: Record<string, unknown> = {
  * Поддерживает библиотеки: si, fa, di, bi, md, io5, ri, tb.
  * Пример: "SiReact", "FaNodeJs", "DiPython", "BiGitBranch"
  */
+export const getIconByName = (iconName: string): IconType => {
+  if (iconName && iconName in iconLibraries) {
+    return iconLibraries[iconName] as IconType;
+  }
+
+  // Если иконка не найдена — выводим подсказку в консоли
+  if (iconName) {
