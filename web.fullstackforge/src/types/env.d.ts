@@ -12,3 +12,11 @@ declare namespace NodeJS {
     // Application URLs
     NEXT_PUBLIC_BASE_URL?: string;
     
+    // Cron Jobs
+    CRON_SECRET?: string;
+    
+    // UploadThing
+    UPLOADTHING_SECRET?: string;
+    UPLOADTHING_APP_ID?: string;
+  }
+}
