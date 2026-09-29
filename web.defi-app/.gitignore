@@ -1,0 +1,17 @@
+.idea/
+.DS_Store
+node_modules/
+app/dist/
+target/
+.env
+.env.*
+!.env.example
+*-keypair.json
+id.json
+wallet.json
+*.pem
+*.key
+.local/
+
+.playwright-cli/
+output/

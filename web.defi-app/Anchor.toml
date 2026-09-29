@@ -1,0 +1,21 @@
+[toolchain]
+anchor_version = "1.1.2"
+solana_version = "3.1.10"
+
+[features]
+resolution = true
+skip-lint = false
+
+# Наличие localnet предотвращает автоматическую замену ID при первом anchor build.
+[programs.localnet]
+amm = "FwsExd3P3uUXGhLjBjd7d28r31ovwTyrfbi7YgfhQaC2"
+
+[programs.devnet]
+amm = "FwsExd3P3uUXGhLjBjd7d28r31ovwTyrfbi7YgfhQaC2"
+
+[provider]
+cluster = "Devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test --workspace --locked"
