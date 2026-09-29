@@ -18,3 +18,9 @@ const iconLibraries: Record<string, unknown> = {
   ...RiIcons,
   ...TbIcons,
 };
+
+/**
+ * Возвращает компонент иконки по её строковому названию.
+ * Поддерживает библиотеки: si, fa, di, bi, md, io5, ri, tb.
+ * Пример: "SiReact", "FaNodeJs", "DiPython", "BiGitBranch"
+ */
