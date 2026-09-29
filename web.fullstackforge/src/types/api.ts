@@ -177,3 +177,12 @@ export interface SocialLink {
 export interface SocialLinks {
   _id: string;
   links: SocialLink[];
+  showOnHeader: boolean;
+  showOnFooter: boolean;
+  showOnWorkPage: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Technology types
+export interface Technology {
