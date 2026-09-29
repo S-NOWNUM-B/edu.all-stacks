@@ -167,3 +167,13 @@ export interface WorkInfo {
 // SocialLinks types
 export interface SocialLink {
   platform: string;
+  url: string;
+  username: string;
+  icon: string;
+  enabled: boolean;
+  order: number;
+}
+
+export interface SocialLinks {
+  _id: string;
+  links: SocialLink[];
