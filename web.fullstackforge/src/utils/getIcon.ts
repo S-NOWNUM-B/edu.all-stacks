@@ -31,3 +31,10 @@ export const getIconByName = (iconName: string): IconType => {
 
   // Если иконка не найдена — выводим подсказку в консоли
   if (iconName) {
+    console.warn(
+      `[getIconByName] Icon "${iconName}" not found. Using default.`,
+    );
+  }
+
+  return FaIcons.FaCode;
+};
