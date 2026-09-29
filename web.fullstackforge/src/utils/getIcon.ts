@@ -11,3 +11,10 @@ import { IconType } from "react-icons";
 const iconLibraries: Record<string, unknown> = {
   ...SiIcons,
   ...FaIcons,
+  ...DiIcons,
+  ...BiIcons,
+  ...MdIcons,
+  ...Io5Icons,
+  ...RiIcons,
+  ...TbIcons,
+};
