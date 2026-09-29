@@ -5,3 +5,10 @@ declare namespace NodeJS {
     ADMIN_PASSWORD_HASH: string;
     NODE_ENV: 'development' | 'production' | 'test';
     
+    // NextAuth
+    AUTH_SECRET: string;
+    NEXTAUTH_URL?: string;
+    
+    // Application URLs
+    NEXT_PUBLIC_BASE_URL?: string;
+    
