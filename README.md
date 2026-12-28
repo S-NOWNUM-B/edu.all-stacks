@@ -4,121 +4,76 @@
 
 **Сборник учебных материалов и практических заданий по разным языкам и технологиям**
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-6-F7DF1E?logo=javascript&logoColor=white)](https://developer.mozilla.org/ru/docs/Web/JavaScript)
-[![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Node.js](https://img.shields.io/badge/Node.js-18-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://reactjs.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-13-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
-
 </div>
 
 ---
 
 ## Содержание
 
-- [О проекте](#о-проекте)
+- [Учебные курсы](#учебные-курсы)
+- [Веб-проекты](#веб-проекты)
+- [Solana-курс](#solana-курс)
 - [Быстрый старт](#быстрый-старт)
 
 ---
 
-## О проекте
+## Учебные курсы
 
-### Назначение
+| Папка | Что внутри |
+| :-- | :-- |
+| [edu.javascript](edu.javascript/) | Упражнения на чистом JavaScript |
+| [edu.typescript](edu.typescript/) | Упражнения по типизации и итоговый консольный проект |
+| [edu.layout](edu.layout/) | Практика вёрстки: Flexbox, Grid, макеты |
+| [edu.react](edu.react/) | Теория и практические проекты на React |
+| [edu.react.2025](edu.react.2025/) | Аудиторные, домашние и рубежные работы по React |
+| [edu.front-react.2026](edu.front-react.2026/) | Лабораторные по React, TypeScript, Vite, Next.js и мобильной разработке |
+| [edu.js-advanced.2026](edu.js-advanced.2026/) | Лабораторные по продвинутому JavaScript и паттернам |
+| [edu.next-js](edu.next-js/) | Теория и практический проект на Next.js |
+| [edu.java](edu.java/) | Теория и задания на Java 17: от основ до Spring |
+| [edu.python](edu.python/) | Десять консольных программ на Python |
+| [edu.solana-it-startup.2026](edu.solana-it-startup.2026/) | Задания по Solana: Rust, Anchor, клиенты и программы |
 
-Репозиторий с практических заданий и теоретических материалов по множеству технологий: JavaScript, TypeScript, React, Next.js, Node.js, Java, Python и др
+## Веб-проекты
+
+| Папка | Что внутри | Основной стек |
+| :-- | :-- | :-- |
+| [web.cinema](web.cinema/) | Онлайн-кинотеатр | Next.js, React, TypeScript, Tailwind CSS |
+| [web.defi-app](web.defi-app/) | FluxPool: учебный AMM в Solana Devnet | Anchor, Rust, React, Vite |
+| [web.fullstackforge](web.fullstackforge/) | Сайт-портфолио | Next.js, React, TypeScript, Firebase |
+
+---
+
+## Solana-курс
+
+Задания курса Superteam KZ. Каждая папка собирается отдельно.
+
+| Папка | Задания | README |
+| :-- | :-- | :-- |
+| `platform_01-03` | Задания платформы: тесты токен-программы, сжигание, escrow | [открыть](edu.solana-it-startup.2026/platform_01-03/README.md) |
+| `task_03_rust-cli` | Консольный учёт кошельков на стандартной библиотеке Rust | [открыть](edu.solana-it-startup.2026/task_03_rust-cli/README.md) |
+| `task_04_hello-devnet` | Первая программа в Devnet | [открыть](edu.solana-it-startup.2026/task_04_hello-devnet/README.md) |
+| `task_05-14_vault` | Счётчик, профиль, SPL-токен, DeFi, RPC-дашборд, CPI, платежи и liquidity vault | [открыть](edu.solana-it-startup.2026/task_05-14_vault/README.md) |
+
+Курс перенесён из форка [edu.solana-it-startup.2026](https://github.com/S-NOWNUM-B/edu.solana-it-startup.2026) вместе с историей коммитов и авторами. Исходный starter-проект принадлежит [SuperteamKZ/education](https://github.com/SuperteamKZ/education); отдельной лицензии в нём нет.
+
+Команды внутри README курса ссылаются на ветки исходного форка.
 
 ---
 
 ## Быстрый старт
 
-### Требования
-
-<div align="center">
-
-| Компонент | Минимум | Рекомендуется |
-| :-------: | :-----: | :-----------: |
-|  Node.js  | 18.18+  |      20+      |
-|   pnpm    |   8+    |      10+      |
-| Python    | 3.10+   |     3.11+     |
-| Java (JDK)| 11+     |     17+       |
-| Maven/Gradle | -    |   По необходимости |
-| Docker    | 20.10+  |      24+      |
-
-</div>
-
-### Клонирование репозитория
-
 ```bash
-git clone https://github.com/your-org/edu.all-stacks.git
+git clone https://github.com/S-NOWNUM-B/edu.all-stacks.git
 cd edu.all-stacks
 ```
 
-### Установка зависимостей
+Общей сборки у репозитория нет: зависимости ставятся в папке конкретного проекта, подробности — в его README.
 
-- JavaScript / TypeScript / React / Next.js
+| Стек | Что нужно | Пример |
+| :-- | :-- | :-- |
+| JavaScript, TypeScript, React, Next.js | Node.js, pnpm | `cd web.cinema/web && pnpm install && pnpm dev` |
+| Java | JDK 17, установленный Gradle | `cd edu.java/practical-tasks/01-basics && gradle build` |
+| Python | Python 3 | `python3 edu.python/001_calculator/main.py` |
+| Solana | Rust, Solana CLI, Anchor | `cd edu.solana-it-startup.2026/task_05-14_vault && anchor build --ignore-keys` |
 
-```bash
-# установка в корне
-pnpm install
-
-# или в конкретной папке с проектом
-cd name-project && pnpm install
-```
-
-- Node.js backend
-
-```bash
-cd path/to/backend && pnpm install
-```
-
-- TypeScript
-
-```bash
-pnpm install
-pnpm --filter <package> run build # если нужно собрать TS-пакет
-```
-
-- Python
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-- Java (Maven / Gradle)
-
-```bash
-# Maven
-cd edu.java && mvn clean install
-
-# Gradle
-cd edu.java && ./gradlew build
-```
-
-### Запуск
-
-```bash
-# В проектах на Node/React/Next: pnpm dev или pnpm --filter <pkg> dev
-pnpm dev
-
-# В Python-проектах: запускать скрипты через venv, например
-python run.py
-
-# В Java — примеры сборки и запуска:
-
-# Сборка (Maven):
-cd edu.java && mvn clean package
-
-# Запуск собранного JAR-файла (замените <artifact-name>.jar на фактическое имя):
-java -jar edu.java/target/<artifact-name>.jar
-
-# Быстрый запуск (Maven Spring Boot):
-cd edu.java && mvn spring-boot:run
-
-# Gradle (если используется):
-cd edu.java && ./gradlew bootRun
-```
+Секреты в репозиторий не добавляются: настройки задаются локально в `.env`-файлах.
