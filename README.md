@@ -21,7 +21,7 @@
 
 ---
 
-<h2 align="center">О проекте</h2>
+## О проекте
 
 Репозиторий собирает в одном месте учебные курсы и веб-проекты: от первых упражнений на JavaScript до программ для Solana. Каждая папка самостоятельна и описана в собственном README, где он есть. Задания по Solana перенесены вместе с историей коммитов; их исходный starter-проект принадлежит [SuperteamKZ/education](https://github.com/SuperteamKZ/education).
 
@@ -35,7 +35,7 @@
 - **Solana:** [edu.solana-it-startup.2026](edu.solana-it-startup.2026/) — задания платформы, консольный учёт на Rust, первая программа в Devnet и liquidity vault
 - **Веб-проекты:** [web.cinema](web.cinema/) (онлайн-кинотеатр), [web.defi-app](web.defi-app/) (учебный AMM FluxPool), [web.fullstackforge](web.fullstackforge/) (сайт-портфолио)
 
-<h2 align="center">Архитектура</h2>
+## Архитектура
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 Общей сборки и зависимостей между папками нет.
 
-<h2 align="center">Запуск</h2>
+## Запуск
 
 Требования зависят от папки: Node.js 20.9+ и pnpm, JDK 17 и Gradle, Python 3, для Solana — Rust, Solana CLI и Anchor. Команды выполняются из корня репозитория.
 
