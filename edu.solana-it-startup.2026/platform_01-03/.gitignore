@@ -1,0 +1,9 @@
+/target
+/.anchor
+/.keys
+**/*.json
+!package.json
+.env
+.env.*
+*.pem
+*.key
