@@ -1,0 +1,19 @@
+# зависимости и артефакты сборки
+node_modules/
+dist/
+target/
+.next/
+__pycache__/
+*.log
+
+# системное и IDE
+.DS_Store
+.idea/
+.vscode/
+
+# секреты
+.env
+.env.*
+!.env.example
+*-keypair.json
+.keys/
